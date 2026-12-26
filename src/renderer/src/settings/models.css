@@ -314,7 +314,7 @@
   flex: none;
   width: 14px;
   height: 14px;
-  border: 1px solid var(--line-2);
+  border: 1px solid var(--field-line, var(--line-2));
   border-radius: var(--radius-xs);
 }
 

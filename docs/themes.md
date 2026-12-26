@@ -73,6 +73,7 @@ Each value left out keeps what the app draws without it, so a theme of colors al
   Each value is a custom property of its own (`LOOK_INPUTS`), which the token sheets read with today's value as the fallback, such as `calc(16px * var(--corners, 1))`.
   A theme's rule clears every one of them before it sets its own, so no look outlasts the theme that set it.
   A new corner uses a `--radius-*` token, and a new field's outline `var(--field-line, var(--line-1))`, so a look reaches it.
+  So does anything a person sees by its line alone, such as an empty checkbox or the unfilled part of a bar, and a focus outline uses `var(--focus-line, var(--line-2))`.
 - **In Settings.**
   A tile under Yours draws its theme's corners and lines, and one line under the worn theme names each value it sets.
 

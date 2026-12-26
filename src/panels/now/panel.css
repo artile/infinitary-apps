@@ -437,7 +437,7 @@
   background: var(--accent);
 }
 [data-now-part="rest"]::before {
-  box-shadow: inset 0 0 0 1px var(--line-2);
+  box-shadow: inset 0 0 0 1px var(--field-line, var(--line-2));
 }
 :is([data-now-item]:hover, [data-now-item]:has(:focus-visible)) .key {
   opacity: 0;
