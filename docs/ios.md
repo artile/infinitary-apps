@@ -1382,7 +1382,17 @@ While the box is empty, Send's place holds Call (`call-start`, ⌥⌘C) for a co
 Both keys are UIKit key commands on the window's root view controller that never repeat (`PhoneCallKeys`), as the pager's are, because a SwiftUI shortcut on one of the box's buttons reaches the keyboard only while the box holds focus.
 Both stay registered while the workspace shows and do nothing when there is no call to start, end or mute, because a chord added after the app's commands were last published can stay unknown to the keyboard.
 A call ends as the app leaves the screen, since Infinitary plays no sound in the background.
-During a call the voice moves through Home's cards and opens a card's record tabs as the person's own chevrons, minus, card turn and tabs do, and lights the button it waits on the person's yes for (`PhoneVoiceMoves.swift`, `PhoneCardFoot.swift`; `docs/live-voice.md`, "From a phone").
+During a call the voice moves through Home's cards and opens a card's record tabs as the person's own chevrons,
+minus,
+card turn and tabs do,
+brings a section of the card in front to its top (`docs/live-voice/sections.md`,
+"On a phone";
+the phone has no command search,
+so Go to a section stays on the computer and a finger's scroll is the way by hand),
+and lights the button it waits on the person's yes for (`PhoneVoiceMoves.swift`,
+`PhoneCardFoot.swift`;
+`docs/live-voice.md`,
+"From a phone").
 Photos uses the system library picker, converts selected images to orientation-correct JPEG thumbnails up to 2,048 pixels, and bounds each attachment and turn by the published limits.
 Each box opens the system picker itself (`photoLibrary`) and reads a chosen photo with `loadObject(ofClass:)` into a class of its own (`pickedPhotoBytes`), never through SwiftUI's PhotosPicker or the item provider's data and file loads: Photos' item provider watches those loads' progress and can remove its observer before adding it, which ends the app (INF-13217).
 A computer whose welcome lists `message-picture-sets` takes a whole set per message, so the message box, a card's field and a task's steer box let the picker hand over any number and keep each photo that still fits 25 MB together (`PhoneLimits.messagePictures`), saying so in the Mac's words when one does not; a computer without it takes four, as before (`PhonePictureBudget` in the kit, `addPickedPhotos`; `docs/composer.md`, "Paste and limits").

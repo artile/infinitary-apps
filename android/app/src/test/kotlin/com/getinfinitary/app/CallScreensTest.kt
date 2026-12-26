@@ -103,6 +103,21 @@ class CallScreensTest : PhoneScreenFixture() {
         assertEquals(mapOf("ran" to false, "refusal" to PhoneVoiceMoveRefusal.noThread), moved(computer, "move-2"))
     }
 
+    /**
+     * INF-16689's plan, part section-moves-phones: a section read on another card, or on another version of the one in front,
+     * moves nothing, and the phone answers why in its own words. `CallJourney` shows a section on a real web view.
+     */
+    @Test fun showsNoSectionOfAnotherCardOrVersion() {
+        val (computer, session) = liveCall()
+        until { session.call.shown.value.stage == PhoneCall.Stage.Live && chartShows() }
+        for ((move, card, version) in listOf(Triple("move-1", "c-buoys", null), Triple("move-2", "c-chart", "a version of its own/"))) {
+            val section = listOfNotNull("cardId" to card, version?.let { "version" to it }, "kind" to "heading", "name" to "Soundings", "nth" to 1, "of" to 1)
+            says(computer, "kind" to "move", "moveId" to move, "move" to "cards.show-section", "section" to section.toMap())
+            until { computer.answer(); moved(computer, move) != null }
+            assertEquals(mapOf("ran" to false, "refusal" to PhoneVoiceMoveRefusal.sectionCardChanged), moved(computer, move))
+        }
+    }
+
     /** The button the voice got ready waits lit for the captain's yes, and goes out when the home puts it out. */
     @Test fun lightsTheButtonTheVoiceGotReady() {
         val (computer, session) = liveCall()

@@ -168,8 +168,7 @@ export async function showCardSection(wanted: SectionWanted): Promise<SectionSho
   if (!here()) return CHANGED;
   if (!box) return NOT_DRAWN;
   const within = box.words;
-  const match =
-    words && read && within ? matchInSection(read.text, words, within) : undefined;
+  const match = words && read && within ? matchInSection(read.text, words, within) : undefined;
   // Ready before the page draws the phrase, so whatever overtakes the move takes it away.
   const settled = match && lightUntilMoved(frame, controller);
   const phrase =

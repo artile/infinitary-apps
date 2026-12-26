@@ -51,6 +51,7 @@ object PhoneContract {
     const val callVoiceHeldPresses = "call-voice-held-presses"
     const val callOutput = "call-output"
     const val callVoiceCardIds = "call-voice-card-ids"
+    const val callVoiceSections = "call-voice-sections"
     const val callBetweenParts = "call-between-parts"
     const val callTurns = "call-turns"
     const val callTurnsKept = 6
@@ -238,7 +239,6 @@ enum class PhoneRequest(val raw: String) {
 /** What the phone answers a call's voice when a move moves nothing, served to the voice and so in English (src/shared/voiceMoves.ts). */
 object PhoneVoiceMoveRefusal {
     const val sayWhichSection = "Name the section by its handle from the card note"
-    const val noSectionsHere = "The card overlay shows no section; the card's window does"
     const val scrollsNoFurther = "The card scrolls no further that way"
     const val nothingPutAside = "No card is put aside"
     const val sayWhichCard = "Say which card to show"
@@ -256,6 +256,7 @@ object PhoneVoiceMoveRefusal {
     const val noTask = "The card in front belongs to no task, so it has no tabs"
     const val noTab = "The card's task has no such tab on the phone"
     const val noBrowserTab = "The phone has no Browser tab; the task's browser shows on the computer"
+    const val cardStillDrawing = "The card in front is still drawing; press again in a moment"
 }
 
 object PhoneLimits {

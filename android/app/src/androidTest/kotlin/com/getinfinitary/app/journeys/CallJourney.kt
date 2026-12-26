@@ -71,6 +71,8 @@ class CallJourney : TalkJourney() {
 
         voiceGoesTo(JOIN_CARD)
         voiceGoesTo(other)
+        voiceShowsASection()
+        voiceGoesTo(other)
 
         muteAndOpen()
         callElsewhere()
@@ -397,6 +399,29 @@ class CallJourney : TalkJourney() {
         callReads("The voice hears that $title came to the front") {
             "The card in front now: \"$title\"" in it.pressed && cardInFront(title) in it.instructions
         }
+    }
+
+    /**
+     * INF-16689's approved plan, part section-moves-phones, from the ask to "scroll more precisely to a specific section of a
+     * card": the storage format, inside a closed fold in another closed fold far down the card, comes to the top of the card
+     * with no touch, both folds open, and the voice hears that the words it named are lit there. The same words also open the
+     * card, outside every section, so a card that went to the first match would still show its start.
+     */
+    private fun voiceShowsASection() {
+        val plan = home("call-plan-card").getString("title")
+        callReads("The cards list names the plan") { "\"$plan\"" in it.instructions }
+        voiceGoesTo(plan)
+        val rows = By.text("One row per marker, kept beside the chapter it stands in.")
+        requireAbsent(rows, "The storage format starts folded away")
+        callReads("The voice reads the plan by section") { "folded section \"Storage format\"" in it.instructions }
+        home("call-show-section", body = "Storage format")
+        callReads("The voice hears the section is in view with its words lit") {
+            "the section \"Storage format\" of the card in front is in view. The words you named are lit there." in it.pressed
+        }
+        requireVisible(rows, "the storage format's words")
+        val top = requireVisible(By.text("Storage format"), "the section's name").visibleBounds.top
+        requireThat(top < device.displayHeight / 2, "The section stands at $top of ${device.displayHeight}, not at the top of the card")
+        appearances("call-section", By.res("call-row"), "the call's row")
     }
 
     /** Reads the computer's side of the call once a second until it holds. */

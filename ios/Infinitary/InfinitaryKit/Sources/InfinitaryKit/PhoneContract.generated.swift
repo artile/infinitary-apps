@@ -44,6 +44,7 @@ public enum PhoneContract {
     public static let callVoiceMoves = "call-voice-moves"
     public static let callVoiceHeldPresses = "call-voice-held-presses"
     public static let callVoiceCardIds = "call-voice-card-ids"
+    public static let callVoiceSections = "call-voice-sections"
     public static let callOutput = "call-output"
     public static let callBetweenParts = "call-between-parts"
     public static let callTurns = "call-turns"
@@ -217,7 +218,6 @@ public enum PhoneRequest: String, Sendable {
 /// What the phone answers a call's voice when a move moves nothing, served to the voice and so in English (src/shared/voiceMoves.ts).
 public enum PhoneVoiceMoveRefusal {
     public static let sayWhichSection = "Name the section by its handle from the card note"
-    public static let noSectionsHere = "The card overlay shows no section; the card's window does"
     public static let scrollsNoFurther = "The card scrolls no further that way"
     public static let nothingPutAside = "No card is put aside"
     public static let sayWhichCard = "Say which card to show"
@@ -235,6 +235,7 @@ public enum PhoneVoiceMoveRefusal {
     public static let noTask = "The card in front belongs to no task, so it has no tabs"
     public static let noTab = "The card's task has no such tab on the phone"
     public static let noBrowserTab = "The phone has no Browser tab; the task's browser shows on the computer"
+    public static let cardStillDrawing = "The card in front is still drawing; press again in a moment"
 }
 
 public enum PhoneLimits {

@@ -641,7 +641,13 @@ While the message box is out of sight a small chip stands for the row.
 A message said on a call wears a voice mark before its bubble.
 
 **Cards.**
-A phone's hello lists `call-voice-moves` and `call-voice-held-presses`, so its call's voice moves through the phone's own cards and answers the card in front ("Moving through the cards", "Answering the card in front").
+A phone's hello lists `call-voice-moves`,
+`call-voice-held-presses` and `call-voice-sections`,
+so its call's voice moves through the phone's own cards,
+answers the card in front and shows a section of it ("Moving through the cards",
+"Answering the card in front";
+`docs/live-voice/sections.md`,
+"On a phone").
 `PhoneCall` runs each move it hears, one at a time, through the app's `mover`, and answers on `inf:call:moved`, unless the call ended meanwhile; with no Home drawn it answers that no card is in front.
 Each app runs a move as the person's own chevron, New, minus, card turn, scroll or record tab does (`PhoneVoiceMoves.swift` on iOS, `PhoneVoiceMover` in `PhoneVoiceMoves.kt` on Android), and brings Home forward first.
 Its hello lists `call-voice-card-ids` too,
