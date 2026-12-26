@@ -1,5 +1,5 @@
 import type { CardSection } from "@shared/cardSectionName";
-import { afterEach, beforeEach, expect, test, vi } from "vitest";
+import { afterEach, beforeAll, expect, test, vi } from "vitest";
 import { commands } from "vitest/browser";
 import { drawnNow, OUTSIDE, SECTION_BODY, SECTIONS, section } from "./sectionCard";
 
@@ -154,7 +154,8 @@ async function givesWay(): Promise<void> {
   await expect.poll(async () => (await pageNow()).lit).toBeNull();
 }
 
-beforeEach(mounted);
+// Once for the file: a card page draws one card for as long as it is loaded, and never hears a second one's frame.
+beforeAll(mounted);
 afterEach(() => vi.unstubAllGlobals());
 
 /** About 100 ms an ask, over a sweep's 46 asks and a loaded machine. */
