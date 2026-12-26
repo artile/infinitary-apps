@@ -158,8 +158,8 @@ async function givesWay(): Promise<void> {
 beforeAll(mounted);
 afterEach(() => vi.unstubAllGlobals());
 
-/** About 100 ms an ask, over a sweep's 46 asks and a loaded machine. */
-const SWEEP_MS = 60_000;
+/** A sweep of 46 asks took up to 40 s on a loaded runner. */
+const SWEEP_MS = 120_000;
 
 test(
   "the phone's card page finds the section the voice named and no other, its folds open and its words lit",
