@@ -43,7 +43,8 @@
       min-height: 32px;
       border: 0 solid transparent;
       border-inline-start-width: calc(12px - var(--bar-width, 3px));
-      background: linear-gradient(var(--bar-color, var(--fg-3)), var(--bar-color, var(--fg-3))) no-repeat;
+      background: linear-gradient(var(--bar-color, var(--fg-3)), var(--bar-color, var(--fg-3)))
+        no-repeat;
     }
     :where(
         :root[data-bars-take-room],
