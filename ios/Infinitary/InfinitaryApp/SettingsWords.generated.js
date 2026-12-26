@@ -32875,6 +32875,19 @@ ${events}` : prompt;
     period: usagePeriodSchema,
     scope: usageScopeSchema
   });
+  const USAGE_TASKS_MAX = 5e3;
+  const usageTaskSortSchema = _enum(["newest", "highest-cost"]);
+  const usageTasksQuerySchema = strictObject({
+    period: usagePeriodSchema,
+    scope: usageScopeSchema,
+    limit: number().int().min(1).max(USAGE_TASKS_MAX),
+    sort: usageTaskSortSchema.optional()
+  });
+  const usageTaskCostsQuerySchema = strictObject({ period: usagePeriodSchema });
+  const USAGE_WRAPPED_PERIODS = ["year", "30d", "all"];
+  strictObject({
+    period: _enum(USAGE_WRAPPED_PERIODS)
+  });
   _enum(["tokens", "usd"]);
   const categoriesSchema = (value) => object({ input: value, output: value, cacheRead: value, cacheWrite: value });
   const usageAmountSchema = object({
@@ -32981,14 +32994,6 @@ ${events}` : prompt;
     /** Why that connection's last send did not get through, until one does or it is saved again. */
     connectionRefusal: usageReportingRefusalReasonSchema.optional()
   });
-  const USAGE_TASKS_MAX = 5e3;
-  const usageTaskSortSchema = _enum(["newest", "highest-cost"]);
-  const usageTasksQuerySchema = strictObject({
-    period: usagePeriodSchema,
-    scope: usageScopeSchema,
-    limit: number().int().min(1).max(USAGE_TASKS_MAX),
-    sort: usageTaskSortSchema.optional()
-  });
   const usageTaskSchema = object({
     task: object({ key: string(), title: string(), project: string().nullable() }),
     /** When the task was created: the list's order, newest first. */
@@ -33004,7 +33009,6 @@ ${events}` : prompt;
     /** How many tasks have recorded usage in the period and work. */
     matching: number()
   });
-  const usageTaskCostsQuerySchema = strictObject({ period: usagePeriodSchema });
   const usageTaskCostSchema = object({
     /** When it closed done: where it falls on the chart. */
     closedAt: number(),
@@ -33107,6 +33111,15 @@ ${events}` : prompt;
       text: known ? `${Math.round(percentRemaining)}%` : "–",
       ...typeof clockPercent === "number" ? { clock: Math.max(0, Math.min(100, clockPercent)) } : {}
     };
+  }
+  function formatDurationShort(ms) {
+    const totalMinutes = Math.max(0, Math.round(ms / 6e4));
+    const days = Math.floor(totalMinutes / (60 * 24));
+    const hours = Math.floor(totalMinutes % (60 * 24) / 60);
+    const minutes = totalMinutes % 60;
+    if (days > 0) return hours > 0 ? `${days}d ${hours}h` : `${days}d`;
+    if (hours > 0) return minutes > 0 ? `${hours}h ${minutes}m` : `${hours}h`;
+    return `${minutes}m`;
   }
   const PACE_DEADBAND = 1;
   const EARLY_ELAPSED_PERCENT = 10;
@@ -33291,15 +33304,6 @@ ${events}` : prompt;
       })
     );
     return { combined, ...allModels ? { allModels } : {}, scopes };
-  }
-  function formatDurationShort(ms) {
-    const totalMinutes = Math.max(0, Math.round(ms / 6e4));
-    const days = Math.floor(totalMinutes / (60 * 24));
-    const hours = Math.floor(totalMinutes % (60 * 24) / 60);
-    const minutes = totalMinutes % 60;
-    if (days > 0) return hours > 0 ? `${days}d ${hours}h` : `${days}d`;
-    if (hours > 0) return minutes > 0 ? `${hours}h ${minutes}m` : `${hours}h`;
-    return `${minutes}m`;
   }
   const SUBSCRIPTIONS_WORDS = {
     /** First-run copy when the machine has no Claude login yet (CD-1=B). */
