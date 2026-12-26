@@ -5,9 +5,6 @@ import SwiftUI
 /// captain's own chevron, "N new", minus, card turn, scroll or record tab does here, and says what it came to, with the
 /// card in front once the move landed. A move this phone has no view for is refused in English words the voice hears.
 extension PhoneCards {
-    /// How long a move's answer waits for its card to come forward, as the Mac's window waits for a go-to's.
-    static var voiceLandWait: Duration { .seconds(2) }
-
     /// The card in front, by the id the computer knows; a panel's own card is this phone's alone.
     var voiceFront: String? { card.flatMap { $0.panelEntryID == nil ? $0.id : nil } }
 
@@ -111,10 +108,10 @@ extension PhoneCards {
         return .ran(card: card, from: from)
     }
 
-    /// Waits for a move to land, up to `voiceLandWait`, then answers with the card in front.
+    /// Waits for a move to land, up to `PhoneVoiceHooks.landWait`, then answers with the card in front.
     private func landed(_ done: () -> Bool) async -> PhoneVoiceMoved {
         let clock = ContinuousClock()
-        let until = clock.now + Self.voiceLandWait
+        let until = clock.now + PhoneVoiceHooks.landWait
         while !done() && clock.now < until { try? await Task.sleep(for: .milliseconds(50)) }
         return .ran(card: voiceFront)
     }

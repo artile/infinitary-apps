@@ -576,7 +576,7 @@ struct PhoneCardPane: View {
     func showSectionByVoice(_ move: PhoneVoiceMove, refusal: @escaping @MainActor () -> String?) async -> PhoneVoiceMoved {
         guard let section = move.section else { return .refused(PhoneVoiceMoveRefusal.sayWhichSection) }
         if showsBack { turnOver(back: false) }
-        let clock = ContinuousClock(), until = clock.now + PhoneCards.voiceLandWait
+        let clock = ContinuousClock(), until = clock.now + PhoneVoiceHooks.landWait
         while !(host.drawn && host.cardReady && host.card.version == section.version), host.failure == nil, clock.now < until {
             try? await Task.sleep(for: .milliseconds(50))
         }
