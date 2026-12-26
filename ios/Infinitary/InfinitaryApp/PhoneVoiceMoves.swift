@@ -30,6 +30,12 @@ extension PhoneCards {
             guard let front = voiceFront, voiceHooks.card == front, let scroll = voiceHooks.scroll else { return .refused(No.noCard) }
             messageContext.showOnHome = front
             return scroll(move.move == "message.scroll-card-down" ? 1 : -1) ? .ran(card: front) : .refused(No.scrollsNoFurther)
+        case "cards.show-section":
+            let refusal = { PhoneVoiceMoves.sectionRefusal(move, front: voiceFront == nil ? nil : card) }
+            if let why = refusal() { return .refused(why) }
+            guard let front = voiceFront, voiceHooks.card == front, let show = voiceHooks.showSection else { return .refused(No.noCard) }
+            messageContext.showOnHome = front
+            return await show(move, refusal)
         case "cards.maximize":
             guard let front = voiceFront else { return .refused(No.noCard) }
             guard messageContext.cardSizeOffered, let appearance else { return .refused(No.fullSize) }
@@ -101,7 +107,7 @@ extension PhoneCards {
         let from = target.minimized ? "aside" : stack.contains(where: { $0.id == id }) ? nil : "held-back"
         messageContext.openCard(id, in: session)
         let ran = await landed { voiceFront == id }
-        guard case .ran(let card, _) = ran else { return ran }
+        guard case .ran(let card, _, _) = ran else { return ran }
         return .ran(card: card, from: from)
     }
 

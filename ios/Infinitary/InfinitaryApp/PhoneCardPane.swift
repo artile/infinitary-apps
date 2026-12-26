@@ -526,6 +526,8 @@ struct PhoneCardPane: View {
         if bounces != bouncesUntilRest { bouncesUntilRest = bounces }
         // INF-2568, the captain: "scrolling a card should dismiss the keyboard if keyboard is up".
         if phase == .interacting && messageContext.keyboardUp { dismissPhoneKeyboard() }
+        // A phrase the voice lit in a section goes with the captain's own scroll.
+        if phase == .interacting { host.unlight() }
         if shown {
             messageContext.readerScrolls = phase == .tracking || phase == .interacting || phase == .decelerating
         }
@@ -554,6 +556,7 @@ struct PhoneCardPane: View {
         guard let voice else { return }
         voice.card = card.id
         voice.scroll = { way in scrollByVoice(way) }
+        voice.showSection = { move, refusal in await showSectionByVoice(move, refusal: refusal) }
         voice.putAside = { putAside() }
     }
 
@@ -562,8 +565,36 @@ struct PhoneCardPane: View {
         let at = voiceScroll
         let to = min(max(at.offset + CGFloat(way) * at.room * 0.8, at.top), at.end)
         guard abs(to - at.offset) >= 1 else { return false }
+        host.unlight()
         withAnimation(reduceMotion ? nil : PhoneTheme.surfaceMove) { voicePosition.scrollTo(y: to) }
         return true
+    }
+
+    /// Brings a section of the card to the top of its scroller, its folds open, with a phrase lit in it
+    /// (docs/live-voice/sections.md). The card turns to its face first. `refusal` says why the section is no longer the
+    /// front card's, asked again after each wait, so a card or a version that came meanwhile never scrolls.
+    func showSectionByVoice(_ move: PhoneVoiceMove, refusal: @escaping () -> String?) async -> PhoneVoiceMoved {
+        guard let section = move.section else { return .refused(PhoneVoiceMoveRefusal.sayWhichSection) }
+        if showsBack { turnOver(back: false) }
+        let clock = ContinuousClock(), until = clock.now + PhoneCards.voiceLandWait
+        while !(host.drawn && host.cardReady && host.card.version == section.version), host.failure == nil, clock.now < until {
+            try? await Task.sleep(for: .milliseconds(50))
+        }
+        if let why = refusal() { return .refused(why) }
+        guard host.failure == nil else { return .refused(PhoneVoiceMoves.sectionNotDrawn(section)) }
+        guard host.drawn, host.cardReady, host.card.version == section.version else { return .refused(PhoneVoiceMoveRefusal.cardStillDrawing) }
+        let shown = await host.section(section, words: move.words)
+        if let why = refusal() { host.unlight(); return .refused(why) }
+        switch shown {
+        case .notDrawn: return .refused(PhoneVoiceMoves.sectionNotDrawn(section))
+        case .overtaken: return .refused(PhoneVoiceMoveRefusal.sectionCardChanged)
+        case .shown(let top, let height, let words):
+            guard await host.showAtTop(top, height: height, animated: !reduceMotion, here: { refusal() == nil }) else {
+                host.unlight()
+                return .refused(refusal() ?? PhoneVoiceMoves.sectionNotDrawn(section))
+            }
+            return .ran(card: section.cardID, words: words)
+        }
     }
 
     /// Chat on a secret ask's face: the card turns to its back with the caret in the back's field.
