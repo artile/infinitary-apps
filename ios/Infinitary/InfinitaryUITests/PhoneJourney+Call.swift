@@ -442,7 +442,8 @@ extension PhoneJourney {
     /// card with no touch, both folds open, and the voice hears that the words it named are lit there. The same words also
     /// open the card, outside every section, so a card that went to the first match would still show its start.
     private func voiceShowsASection() async throws {
-        let plan = try XCTUnwrap(try await home("call-plan-card")["title"] as? String)
+        let shown = try await home("call-plan-card")
+        let plan = try XCTUnwrap(shown["title"] as? String)
         try await callReads("The cards list names the plan") { $0.instructions.contains("\"\(plan)\"") }
         try await voiceGoesTo(plan)
         waitForShownBodyRevealed()
