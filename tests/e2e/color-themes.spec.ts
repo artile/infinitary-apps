@@ -3,6 +3,7 @@ import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
 import type { Card } from "../../src/shared/cards";
 import { BUILT_IN_THEME_IDS } from "../../src/shared/colorThemes";
+import { formatList } from "../../src/shared/i18n/format";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { scratchDir } from "../helpers/scratchDirs";
 import { askFirstmate } from "./lastTurn";
@@ -386,7 +387,13 @@ test("one message squares corners, takes the glow and whitens card text, until i
     await app.page.getByRole("tab", { name: m.panelSettingsAppearance(), exact: true }).click();
     const row = settingRow(app.page, "theme");
     await expect(row.locator("[data-theme-look]")).toHaveText(
-      "This theme also sets: corners, glow, quiet text.",
+      m.settingsAppearanceThemeLook({
+        values: formatList([
+          m.settingsAppearanceThemeLookCorners(),
+          m.settingsAppearanceThemeLookGlow(),
+          m.settingsAppearanceThemeLookQuietText(),
+        ]),
+      }),
     );
     await pressKey(
       row.getByRole("button", { name: m.settingsAppearanceThemeOwnRemove(), exact: true }),

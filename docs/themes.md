@@ -98,7 +98,8 @@ Each value left out keeps what the app draws without it, so a theme of colors al
 - **The wash.**
   `--material-tint` is the theme's background, so the Mac's wash shows it at the strength the person chose.
 
-`src/shared/colorThemes.test.ts` holds each built-in theme to typed values and to every floor and distance, and `src/shared/colorThemes.property.test.ts` holds the hover fill's floor over seeded themes of any six colors and the look's floors over seeded looks on them.
+`src/shared/colorThemes.test.ts` holds each built-in theme to typed values and to every floor and distance,
+and `src/shared/colorThemes.property.test.ts` holds the hover fill's floor over seeded themes of any six colors and the look's floors over seeded looks on them.
 
 ## Where the choice lives
 
@@ -107,11 +108,19 @@ The look's optional `colorTheme` holds the chosen theme, and `theme` keeps its b
 Picking Dark or Light is a look with no color theme, which removes the row.
 The look's optional `ownColorThemes` holds the saved own themes, each as its six colors were asked, and `SettingsStore` keeps them in a row of their own, `own-color-themes`, which an empty list removes.
 A joined view keeps them in its own `own-color-themes.json`.
-Their looks are kept apart, by theme id, in the `own-theme-looks` row and a joined view's `own-theme-looks.json`, since an older build reads the themes strictly: it draws their colors, and the looks come back with a build that knows them.
+Their looks are kept apart,
+by theme id,
+in the `own-theme-looks` row and a joined view's `own-theme-looks.json`,
+since an older build reads the themes strictly:
+it draws their colors,
+and the looks come back with a build that knows them.
 An older build writes only the `appearance` row, so when the saved base no longer matches it, the base wins and the window shows plain Dark or Light.
 A theme name this build does not know stays saved and shows the base (`shownTheme`).
 
-A view that does not list the `color-theme` contract change is never sent the field, and one that does not list `own-color-themes` is never sent `ownColorThemes` (`viewHello.ts`), nor one that does not list `theme-looks` a theme's look, so it never saves a look it cannot read back.
+A view that does not list the `color-theme` contract change is never sent the field,
+and one that does not list `own-color-themes` is never sent `ownColorThemes` (`viewHello.ts`),
+nor one that does not list `theme-looks` a theme's look,
+so it never saves a look it cannot read back.
 A view keeps its own look, color theme included.
 
 ## Drawing it
@@ -145,8 +154,14 @@ Device, Dark, Light and the launch screen keep their colors.
 The person's own themes reach the phone worked out: `inf:settings:own-themes:get` answers each saved theme's id, name, base and every token `workOutTheme` gives, `--on-accent` included (`workedOwnThemes`, contract change `own-themes-worked`), so the phone holds none of the math.
 The phone reads it when the computer comes in reach and on each `inf:shell:preferences` push, keeps the last list in its own defaults by the computer's pin (`PhoneOwnThemes`, written only by `PhoneAppearance`), and lists every kept computer's lists together under Yours, after the built-in themes, in the same group of tiles.
 A home that lists no `own-themes-worked` is never asked, and the phone keeps the list it last had from it; a forgotten computer's list goes with it.
-An own theme's palette is built once from its tokens (`PhoneOwnPalettes`), and the window's color theme trait carries the theme's id with a fingerprint of its tokens and look, so a theme saved again under its name is a new trait value and every view resolves its colors again.
-A theme's look comes beside its tokens as properties of its own, `look` (contract change `theme-looks`): cards and panels wear it, and the app's own tabs, rows and sheets keep their shapes and take the colors alone.
+An own theme's palette is built once from its tokens (`PhoneOwnPalettes`),
+and the window's color theme trait carries the theme's id with a fingerprint of its tokens and look,
+so a theme saved again under its name is a new trait value and every view resolves its colors again.
+A theme's look comes beside its tokens as properties of its own,
+`look` (contract change `theme-looks`):
+cards and panels wear it,
+and the app's own tabs,
+rows and sheets keep their shapes and take the colors alone.
 Cards and panels get the tokens with the look over them (`frameTokens`) in place of an id, and `phoneThemeRule` (`CardRuntime/themeRule.ts`) writes them with `themeRule`.
 A pick no kept computer lists any longer, as when the computer that sent it removes it or is forgotten, goes back to its base, Dark or Light, as the computer's own window keeps its base; showing another computer keeps it.
 
