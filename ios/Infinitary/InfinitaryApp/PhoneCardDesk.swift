@@ -87,7 +87,7 @@ enum PhoneCardPart: Int, CaseIterable, Comparable {
 @MainActor final class PhoneVoiceHooks {
     var card: String?
     var scroll: ((Int) -> Bool)?
-    var showSection: ((PhoneVoiceMove, @escaping () -> String?) async -> PhoneVoiceMoved)?
+    var showSection: (@MainActor (PhoneVoiceMove, @escaping @MainActor () -> String?) async -> PhoneVoiceMoved)?
     var putAside: (() -> Void)?
 }
 

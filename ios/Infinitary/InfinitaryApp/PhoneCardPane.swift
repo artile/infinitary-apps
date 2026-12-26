@@ -573,7 +573,7 @@ struct PhoneCardPane: View {
     /// Brings a section of the card to the top of its scroller, its folds open, with a phrase lit in it
     /// (docs/live-voice/sections.md). The card turns to its face first. `refusal` says why the section is no longer the
     /// front card's, asked again after each wait, so a card or a version that came meanwhile never scrolls.
-    func showSectionByVoice(_ move: PhoneVoiceMove, refusal: @escaping () -> String?) async -> PhoneVoiceMoved {
+    func showSectionByVoice(_ move: PhoneVoiceMove, refusal: @escaping @MainActor () -> String?) async -> PhoneVoiceMoved {
         guard let section = move.section else { return .refused(PhoneVoiceMoveRefusal.sayWhichSection) }
         if showsBack { turnOver(back: false) }
         let clock = ContinuousClock(), until = clock.now + PhoneCards.voiceLandWait

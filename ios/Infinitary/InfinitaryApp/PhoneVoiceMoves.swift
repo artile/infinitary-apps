@@ -31,7 +31,7 @@ extension PhoneCards {
             messageContext.showOnHome = front
             return scroll(move.move == "message.scroll-card-down" ? 1 : -1) ? .ran(card: front) : .refused(No.scrollsNoFurther)
         case "cards.show-section":
-            let refusal = { PhoneVoiceMoves.sectionRefusal(move, front: voiceFront == nil ? nil : card) }
+            let refusal: @MainActor () -> String? = { PhoneVoiceMoves.sectionRefusal(move, front: voiceFront == nil ? nil : card) }
             if let why = refusal() { return .refused(why) }
             guard let front = voiceFront, voiceHooks.card == front, let show = voiceHooks.showSection else { return .refused(No.noCard) }
             messageContext.showOnHome = front

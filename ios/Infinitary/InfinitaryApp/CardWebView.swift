@@ -465,7 +465,7 @@ import SwiftUI
     }
     /// Brings a place in the body to the top of the room its scroller shows, once the body's view stands `height` tall: a
     /// fold that opened makes the body taller, and a scroll before the view has grown would stop at its old end.
-    func showAtTop(_ top: CGFloat, height: CGFloat, animated: Bool, here: () -> Bool) async -> Bool {
+    func showAtTop(_ top: CGFloat, height: CGFloat, animated: Bool, here: @MainActor () -> Bool) async -> Bool {
         let clock = ContinuousClock(), until = clock.now + .seconds(1)
         while let view, view.bounds.height + 1 < height, clock.now < until { try? await Task.sleep(for: .milliseconds(16)) }
         guard here(), let view = view as? CardBodyView else { return false }
