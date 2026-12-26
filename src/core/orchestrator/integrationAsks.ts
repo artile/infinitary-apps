@@ -27,6 +27,7 @@ import { offeredAsks, readerApprovalCard, readerAskCall } from "./forgeApprovalC
 import type { WriteAskSent } from "./githubGateway";
 import { integrationAheadCard } from "./integrationAheadCard";
 import { askKey, integrationApprovalCard } from "./integrationApprovalCard";
+import { sharedAnswers } from "./sharedAnswers";
 import type { TypedWake } from "./wakes";
 
 /** What the integration asks reach of the supervisor beyond its options. */
@@ -869,11 +870,12 @@ export function writeAnsweredOf(
   first: { id: string; sent: WriteAskSent },
   rest: readonly { id: string; sent: WriteAskSent }[],
 ): WriteAnswered {
+  const [head = first, ...others] = sharedAnswers([first, ...rest]);
   return {
-    ...writeAnsweredFacts(first.id, first.sent),
-    ...(rest.length > 0
+    ...writeAnsweredFacts(head.id, head.sent),
+    ...(others.length > 0
       ? {
-          also: rest.map((one) => {
+          also: others.map((one) => {
             const { kind: _kind, ...facts } = writeAnsweredFacts(one.id, one.sent);
             return facts;
           }),
