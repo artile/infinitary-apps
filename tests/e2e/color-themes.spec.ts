@@ -11,6 +11,7 @@ import { promptInput } from "./prompt";
 import { readSavedData } from "./savedData";
 import {
   OWN_THEME_BLUE_PROMPT,
+  OWN_THEME_LOOK_PROMPT,
   OWN_THEME_ORANGE_PROMPT,
   OWN_THEME_PROMPT,
   OWN_THEME_REMOVE_PROMPT,
@@ -275,5 +276,131 @@ test("the first mate saves, changes and removes a theme of the person's own", as
     expect(savedOwnThemes(userDataDir)).toEqual([]);
   } finally {
     await close();
+  }
+});
+
+/** What a theme's look moves, as the window and each open card or panel draws it. */
+type Drawn = { corner: string; pill: string; quiet: string; text: string; halo: number };
+
+async function drawn(page: Page): Promise<{ window: Drawn; frames: Drawn[] }> {
+  const read = () => {
+    const probe = document.createElement("div");
+    probe.style.cssText = "position:absolute;visibility:hidden";
+    document.body.append(probe);
+    const as = (property: string, value: string) => {
+      probe.style.setProperty(property, value);
+      return getComputedStyle(probe).getPropertyValue(property);
+    };
+    const seen = {
+      corner: as("border-top-left-radius", "var(--radius-l)"),
+      pill: as("border-top-left-radius", "var(--radius-pill)"),
+      quiet: as("color", "var(--fg-2)"),
+      text: as("color", "var(--fg-1)"),
+      halo: Number(getComputedStyle(document.body).getPropertyValue("--halo-boost")),
+    };
+    probe.remove();
+    return seen;
+  };
+  const frames: Drawn[] = [];
+  for (const frame of page.frames()) {
+    if (frame === page.mainFrame()) continue;
+    const themed = await frame
+      .evaluate(() => Boolean(document.body?.dataset.theme))
+      .catch(() => false);
+    if (themed) frames.push(await frame.evaluate(read));
+  }
+  return { window: await page.evaluate(read), frames };
+}
+
+// Dark's own words and quiet text (src/renderer/src/design/tokens/colors.css), and the plan's look on them.
+const DARK_TEXT = "rgb(233, 238, 248)";
+const DARK_QUIET = "rgb(152, 164, 189)";
+const SQUARE_DRAWN: Drawn = {
+  corner: "0px",
+  pill: "0px",
+  quiet: DARK_TEXT,
+  text: DARK_TEXT,
+  halo: 0,
+};
+const DARK_DRAWN: Drawn = {
+  corner: "16px",
+  pill: "999px",
+  quiet: DARK_QUIET,
+  text: DARK_TEXT,
+  halo: 1.2,
+};
+
+async function drawnEverywhere(page: Page, look: Drawn): Promise<void> {
+  await expect
+    .poll(async () => {
+      const seen = await drawn(page);
+      return { ...seen, frames: seen.frames.length > 0 ? seen.frames : ["none open"] };
+    })
+    .toEqual({ window: look, frames: expect.arrayContaining([look]) });
+  const { frames } = await drawn(page);
+  expect(frames).toEqual(frames.map(() => look));
+}
+
+// The approved plan for a theme's look: "square corners, no glow, whiter card text" in one
+// message is worn at once by the window and every open card and panel, on the colors of the
+// Dark the window wore; it is there after a restart, Settings names what it sets, and removing
+// the theme brings Dark's own look back in the card already open.
+// Data: a fresh profile and one card. Completion: corners, quiet text and halo as each document
+// draws them, and the card's own paragraph. No network.
+test("one message squares corners, takes the glow and whitens card text, until its theme is removed", async () => {
+  const userDataDir = scratchDir("infinitary-theme-look-");
+  seedCard(userDataDir);
+  const launch = () =>
+    launchApp({ userDataDir, withMockProvider: true, scenarios: [ownColorTheme] });
+  const paragraphColor = async (page: Page) => {
+    for (const frame of page.frames()) {
+      const words = frame.getByText("The chart reaches every dock.");
+      if ((await words.count()) > 0)
+        return words.first().evaluate((node) => getComputedStyle(node).color);
+    }
+    return "no card open";
+  };
+  let app = await launch();
+  try {
+    await showCard(app.page, TITLE);
+    await drawnEverywhere(app.page, DARK_DRAWN);
+    await expect.poll(() => paragraphColor(app.page)).toBe(DARK_QUIET);
+
+    await askFirstmate(app.page, OWN_THEME_LOOK_PROMPT);
+    await expect
+      .poll(() => app.page.evaluate(() => document.body.dataset.colorTheme))
+      .toBe("own-square");
+    await showCard(app.page, TITLE);
+    await drawnEverywhere(app.page, SQUARE_DRAWN);
+    await expect.poll(() => paragraphColor(app.page)).toBe(DARK_TEXT);
+    // The colors stay the ones the window wore, and an older version's reading of them is unchanged.
+    await everywhere(app.page, DARK_ACCENT);
+    expect(savedOwnThemes(userDataDir)[0]).not.toHaveProperty("look");
+
+    await app.close();
+    app = await launch();
+    await showCard(app.page, TITLE);
+    await drawnEverywhere(app.page, SQUARE_DRAWN);
+
+    await app.page.getByRole("button", { name: m.shellTopBarSettings(), exact: true }).click();
+    await app.page.getByRole("tab", { name: m.panelSettingsAppearance(), exact: true }).click();
+    const row = settingRow(app.page, "theme");
+    await expect(row.locator("[data-theme-look]")).toHaveText(
+      "This theme also sets: corners, glow, quiet text.",
+    );
+    await pressKey(
+      row.getByRole("button", { name: m.settingsAppearanceThemeOwnRemove(), exact: true }),
+      "Enter",
+    );
+    await expect
+      .poll(() => app.page.evaluate(() => document.body.dataset.colorTheme))
+      .toBeUndefined();
+    await expect(row.locator("[data-theme-look]")).toHaveCount(0);
+    await app.page.keyboard.press("Escape");
+    await showCard(app.page, TITLE);
+    await drawnEverywhere(app.page, DARK_DRAWN);
+    await expect.poll(() => paragraphColor(app.page)).toBe(DARK_QUIET);
+  } finally {
+    await app.close();
   }
 });

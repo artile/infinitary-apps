@@ -10,6 +10,9 @@ export const OWN_THEME_ORANGE_PROMPT = "make it all orange like a pumpkin";
 /** Their ask to remove it. */
 export const OWN_THEME_REMOVE_PROMPT = "remove my old terminal theme";
 
+/** The approved plan's one message for a theme's look. */
+export const OWN_THEME_LOOK_PROMPT = "square corners, no glow, whiter card text";
+
 /** The old green terminal the plan's trial first mate wrote from one sentence. */
 export const TERMINAL: OwnThemeAsk = {
   name: "Old terminal",
@@ -26,6 +29,13 @@ export const TERMINAL_BLUE: OwnThemeAsk = {
   ...TERMINAL,
   colors: { ...TERMINAL.colors, accent: "#7fd6ff" },
 };
+/** The look that message asks for, on the colors of the Dark the window wears. */
+export const SQUARE: OwnThemeAsk = {
+  name: "Square",
+  like: "dark",
+  colors: {},
+  look: { corners: 0, glow: 0, quietText: "text" },
+};
 /** The trial's all-orange ask, whose hot and danger sit too close to its accent. */
 export const PUMPKIN: OwnThemeAsk = {
   name: "Pumpkin",
@@ -37,18 +47,18 @@ export const PUMPKIN: OwnThemeAsk = {
  * call; a new theme is then worn in a second call, since saving keeps it in the list alone.
  */
 export const ownColorTheme: Scenario = () => {
-  let wear: string | undefined;
+  let wear: { theme: string; evidence: string } | undefined;
   return ({ isFirstmate, wantsStream, latestUserTail, hasToolResults }) => {
     if (!isFirstmate || !wantsStream) return undefined;
     if (hasToolResults) {
-      const theme = wear;
+      const worn = wear;
       wear = undefined;
-      return theme
+      return worn
         ? {
             calls: [
               {
                 name: "app_change",
-                args: { action: "theme", value: { theme }, evidence: OWN_THEME_PROMPT },
+                args: { action: "theme", value: { theme: worn.theme }, evidence: worn.evidence },
               },
             ],
           }
@@ -56,12 +66,14 @@ export const ownColorTheme: Scenario = () => {
     }
     for (const [words, value] of [
       [OWN_THEME_PROMPT, { save: TERMINAL }],
+      [OWN_THEME_LOOK_PROMPT, { save: SQUARE }],
       [OWN_THEME_BLUE_PROMPT, { save: TERMINAL_BLUE }],
       [OWN_THEME_ORANGE_PROMPT, { save: PUMPKIN }],
       [OWN_THEME_REMOVE_PROMPT, { remove: TERMINAL.name }],
     ] as const)
       if (latestUserTail.includes(words)) {
-        if (words === OWN_THEME_PROMPT) wear = ownThemeId(TERMINAL.name);
+        if (words === OWN_THEME_PROMPT || words === OWN_THEME_LOOK_PROMPT)
+          wear = { theme: ownThemeId(value.save.name), evidence: words };
         return {
           calls: [{ name: "app_change", args: { action: "own-theme", value, evidence: words } }],
         };
