@@ -64,7 +64,7 @@ async function mounted(): Promise<void> {
     actions: [],
     width: "regular",
   });
-  await expect.poll(() => place("changes").catch(() => null)).not.toBeNull();
+  await vi.waitFor(async () => expect(await place("changes")).not.toBeNull(), 5_000);
 }
 
 /** Every section by every kind of words; `lights` is whether this page draws lit words. */
