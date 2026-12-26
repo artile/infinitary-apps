@@ -71,9 +71,8 @@ async function mounted(): Promise<void> {
 async function sweep(lights: boolean): Promise<number> {
   let ran = 0;
   for (const { id, section: named, opens, holds } of SECTIONS)
-    for (const words of [undefined, holds, OUTSIDE])
+    for (const words of new Set([undefined, holds, OUTSIDE]))
       for (const sight of [TALL, SHORT]) {
-        if (words === undefined && holds === undefined) continue;
         ran += 1;
         const where = `${id}, words ${words}, sight ${sight}, lights ${lights}`;
         await atRest();
@@ -157,8 +156,8 @@ async function givesWay(): Promise<void> {
 
 test("the phone's card page finds the section the voice named and no other, its folds open", async () => {
   await mounted();
-  // Seven sections hold words of their own, by three kinds of words, and a figure by one, in both rooms.
-  expect(await sweep(true)).toBe((7 * 3 + 1 + 1) * 2 - 2);
+  // Seven sections by three kinds of words, and the figure, which holds none, by two, each at both heights.
+  expect(await sweep(true)).toBe((7 * 3 + 2) * 2);
   await movesNothingForASectionNotDrawn();
   await givesWay();
 
