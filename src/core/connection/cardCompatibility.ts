@@ -708,11 +708,6 @@ function without(appearance: unknown, unread: readonly string[]): unknown {
   );
 }
 
-/**
- * The look a view reads: without the choices it cannot read, 100 for a size
- * below 100 it does not know, and no crew grouping, by computer, for a none it
- * does not know.
- */
 /** The answers that carry own themes outside the look: the own list, a joined one and the themes worked out. */
 const THEME_LIST_CHANNELS: ReadonlySet<string> = new Set([
   "inf:settings:own-list:get",
@@ -730,6 +725,11 @@ function withoutThemeLooks(value: object): object {
     : value;
 }
 
+/**
+ * The look a view reads: without the choices it cannot read, 100 for a size
+ * below 100 it does not know, and no crew grouping, by computer, for a none it
+ * does not know.
+ */
 function appearanceFor(appearance: unknown, unread: readonly string[]): unknown {
   const read = without(appearance, unread);
   if (!read || typeof read !== "object") return read;
