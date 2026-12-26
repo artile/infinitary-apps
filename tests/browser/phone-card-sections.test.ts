@@ -1,5 +1,5 @@
 import type { CardSection } from "@shared/cardSectionName";
-import { expect, test, vi } from "vitest";
+import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { commands } from "vitest/browser";
 import { drawnNow, OUTSIDE, SECTION_BODY, SECTIONS, section } from "./sectionCard";
 
@@ -154,18 +154,31 @@ async function givesWay(): Promise<void> {
   await expect.poll(async () => (await pageNow()).lit).toBeNull();
 }
 
-test("the phone's card page finds the section the voice named and no other, its folds open", async () => {
-  await mounted();
-  // Seven sections by three kinds of words, and the figure, which holds none, by two, each at both heights.
-  expect(await sweep(true)).toBe((7 * 3 + 2) * 2);
-  await movesNothingForASectionNotDrawn();
-  await givesWay();
+beforeEach(mounted);
+afterEach(() => vi.unstubAllGlobals());
 
-  // An older Android's web view has no highlights (docs/android.md): the page's own `CSS` says so.
-  vi.stubGlobal("CSS", { escape: CSS.escape.bind(CSS), supports: CSS.supports.bind(CSS) });
-  try {
-    await sweep(false);
-  } finally {
-    vi.unstubAllGlobals();
-  }
-});
+/** About 100 ms an ask, over a sweep's 46 asks and a loaded machine. */
+const SWEEP_MS = 60_000;
+
+test(
+  "the phone's card page finds the section the voice named and no other, its folds open and its words lit",
+  async () => {
+    // Seven sections by three kinds of words, and the figure, which holds none, by two, each at both heights.
+    expect(await sweep(true)).toBe((7 * 3 + 2) * 2);
+  },
+  SWEEP_MS,
+);
+
+test(
+  "a page that cannot light words finds the same sections and says the words stay unlit",
+  async () => {
+    // An older Android's web view has no highlights (docs/android.md): the page's own `CSS` says so.
+    vi.stubGlobal("CSS", { escape: CSS.escape.bind(CSS), supports: CSS.supports.bind(CSS) });
+    expect(await sweep(false)).toBe((7 * 3 + 2) * 2);
+  },
+  SWEEP_MS,
+);
+
+test("a section the page does not draw opens and lights nothing", movesNothingForASectionNotDrawn);
+
+test("the person's scroll or a newer ask overtakes one still being found", givesWay);
