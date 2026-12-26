@@ -204,6 +204,8 @@ The product feeling: **calm, peaceful, confident, futuristic, a bit of space-tra
   **Themes:** a color theme lays its own values over every color token (the app's `docs/themes.md`), so the two families hold in it too: its accent is the calm family and its hot and danger the hot one, kept apart by the theme's distance checks.
   A view reads only the tokens and never names a color a theme would have to override; words on an accent fill use `--on-accent`, never a fixed dark.
   A theme sits on Dark or Light, its base, so a view that asks `data-theme` still gets one of the two.
+  **A theme's look:** a person's own theme may also set corners, lines, glow, quiet text and the scroll bar (the app's `docs/themes.md`, "A theme's look"), so a view takes them from tokens too: a corner is a `--radius-*` token and never a number, and a field's or checkbox's outline is `var(--field-line, var(--line-1))`, which stays at 3:1 when a look takes the lines away.
+  A status dot and a radio button are `border-radius:50%`, never `--radius-pill`, so square corners leave them round.
   One accent at a time within each thing being read - a screen's chrome, and inside a card each figure on its own, so a card with several figures may light one element per figure; large areas are the tint over the desktop - `--material-tint`, the void at 40% by default - and read against the blurred desktop rather than as a fixed opaque color.
 - **Type:** Space Grotesk (UI/display, weights 300–600); JetBrains Mono (data).
   **The font choice:** Settings → Appearance lets a person put any installed font, or the computer's own, in three places - the app (`--font-ui`), reading, what the crew writes on cards (`--font-text`, the app's face unless chosen), and code (`--font-mono`).
