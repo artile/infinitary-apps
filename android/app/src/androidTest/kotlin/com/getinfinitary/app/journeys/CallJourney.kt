@@ -21,6 +21,7 @@ import org.json.JSONObject
 import org.junit.After
 import org.junit.Test
 import org.junit.runner.RunWith
+import java.util.regex.Pattern
 import kotlin.math.PI
 import kotlin.math.sin
 
@@ -414,6 +415,18 @@ class CallJourney : TalkJourney() {
         val rows = By.text("One row per marker, kept beside the chapter it stands in.")
         requireAbsent(rows, "The storage format starts folded away")
         callReads("The voice reads the plan by section") { "folded section \"Storage format\"" in it.instructions }
+        storageFormatComesUp(rows)
+        picture("call-section-light")
+        // Android makes the window, and the card's page in it, again for each new look, its folds closed.
+        night(true)
+        requireVisible(PLAN_LINE, "the plan, drawn again in dark")
+        storageFormatComesUp(rows)
+        picture("call-section-dark")
+        night(false)
+        requireVisible(By.res("call-row"), "the call's row, back in light")
+    }
+
+    private fun storageFormatComesUp(rows: BySelector) {
         home("call-show-section", body = "Storage format")
         callReads("The voice hears the section is in view with its words lit") {
             "the section \"Storage format\" of the card in front is in view. The words you named are lit there." in it.pressed
@@ -421,7 +434,6 @@ class CallJourney : TalkJourney() {
         requireVisible(rows, "the storage format's words")
         val top = requireVisible(By.text("Storage format"), "the section's name").visibleBounds.top
         requireThat(top < device.displayHeight / 2, "The section stands at $top of ${device.displayHeight}, not at the top of the card")
-        appearances("call-section", By.res("call-row"), "the call's row")
     }
 
     /** Reads the computer's side of the call once a second until it holds. */
@@ -462,6 +474,8 @@ class CallJourney : TalkJourney() {
         val START: BySelector = By.res("call-start")
         val MUTE: BySelector = By.res("call-mute")
         val CHIP: BySelector = By.res("call-chip")
+        /** Any line of the plan (`tests/helpers/planCard.ts`), wherever its card stands. */
+        val PLAN_LINE: BySelector = By.text(Pattern.compile("(The|Each|Sharing a) marker .*|One row per marker, .*"))
     }
 }
 
