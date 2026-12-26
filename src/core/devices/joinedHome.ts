@@ -333,13 +333,15 @@ export class JoinedHome {
   join(grant: DeviceGrant, joinedAt: number, name: string | null = null): Joined {
     const joined: Joined = { version: 1, grant, name, joinedAt };
     this.writeHome(joined);
-    rmSync(join(this.dir, LEFT_FILE), { force: true });
-    rmSync(join(this.dir, OWN_LIST_JOINED_FILE), { force: true });
-    rmSync(join(this.dir, OWN_LIST_FILE), { force: true });
-    rmSync(join(this.dir, OWN_LIST_LOOKS_FILE), { force: true });
-    rmSync(join(this.dir, HOME_NUMBER_FILE), { force: true });
-    rmSync(join(this.dir, HOME_TAKE_OVER_FILE), { force: true });
-    rmSync(join(this.dir, STEPPED_DOWN_FILE), { force: true });
+    this.remove(
+      LEFT_FILE,
+      OWN_LIST_JOINED_FILE,
+      OWN_LIST_FILE,
+      OWN_LIST_LOOKS_FILE,
+      HOME_NUMBER_FILE,
+      HOME_TAKE_OVER_FILE,
+      STEPPED_DOWN_FILE,
+    );
     return joined;
   }
 
@@ -575,14 +577,10 @@ export class JoinedHome {
 
   /** This first mate's list as last heard here (`OWN_LIST_FILE`); null when none or unreadable. */
   ownListCopy(): OwnList | null {
-    const path = join(this.dir, OWN_LIST_FILE);
-    if (!existsSync(path)) return null;
-    try {
-      const { list } = ownListFileSchema.parse(JSON.parse(readFileSync(path, "utf8")));
-      return { ...list, themes: joinLooks(list.themes, this.themeLooks(OWN_LIST_LOOKS_FILE)) };
-    } catch {
-      return null;
-    }
+    const saved = this.saved(OWN_LIST_FILE, ownListFileSchema);
+    if (!saved) return null;
+    const themes = joinLooks(saved.list.themes, this.themeLooks(OWN_LIST_LOOKS_FILE));
+    return { ...saved.list, themes };
   }
 
   keepOwnListCopy(list: OwnList): void {
@@ -593,29 +591,25 @@ export class JoinedHome {
 
   /** The looks kept in a file beside their themes; one that cannot be read is none. */
   private themeLooks(file: string): ThemeLooks {
-    const path = join(this.dir, file);
-    if (!existsSync(path)) return {};
-    try {
-      return themeLooksFileSchema.parse(JSON.parse(readFileSync(path, "utf8"))).looks;
-    } catch {
-      return {};
-    }
+    return this.saved(file, themeLooksFileSchema)?.looks ?? {};
   }
 
   private keepThemeLooks(file: string, looks: ThemeLooks): void {
-    if (Object.keys(looks).length === 0) rmSync(join(this.dir, file), { force: true });
+    if (Object.keys(looks).length === 0) this.remove(file);
     else this.write(file, { version: 1, looks });
   }
 
   /** Deletes the grant and what belongs to it alone, as Leave does, without a note. */
   dropGrant(): void {
-    rmSync(join(this.dir, HOME_FILE), { force: true });
-    rmSync(join(this.dir, HOME_ADDRESSES_FILE), { force: true });
-    rmSync(join(this.dir, OWN_LIST_JOINED_FILE), { force: true });
-    rmSync(join(this.dir, OWN_LIST_FILE), { force: true });
-    rmSync(join(this.dir, OWN_LIST_LOOKS_FILE), { force: true });
-    rmSync(join(this.dir, HOME_NUMBER_FILE), { force: true });
-    rmSync(join(this.dir, STEPPED_DOWN_FILE), { force: true });
+    this.remove(
+      HOME_FILE,
+      HOME_ADDRESSES_FILE,
+      OWN_LIST_JOINED_FILE,
+      OWN_LIST_FILE,
+      OWN_LIST_LOOKS_FILE,
+      HOME_NUMBER_FILE,
+      STEPPED_DOWN_FILE,
+    );
   }
 
   /** Notes that this app kept its own first mate when the grant for `deviceId` came. */
@@ -856,14 +850,8 @@ export class JoinedHome {
 
   /** The saved own color themes; a file that cannot be read is none. */
   private ownThemes(): NonNullable<Appearance["ownColorThemes"]> {
-    const path = join(this.dir, OWN_THEMES_FILE);
-    if (!existsSync(path)) return [];
-    try {
-      const { themes } = ownThemesFileSchema.parse(JSON.parse(readFileSync(path, "utf8")));
-      return joinLooks(themes, this.themeLooks(OWN_THEME_LOOKS_FILE));
-    } catch {
-      return [];
-    }
+    const themes = this.saved(OWN_THEMES_FILE, ownThemesFileSchema)?.themes ?? [];
+    return joinLooks(themes, this.themeLooks(OWN_THEME_LOOKS_FILE));
   }
 
   /** Each panel's projects as saved beside the look, or null when none are. */
@@ -909,6 +897,21 @@ export class JoinedHome {
     } catch {
       return null;
     }
+  }
+
+  /** A file as its schema reads it; null when missing or unreadable. */
+  private saved<T>(file: string, schema: z.ZodType<T>): T | null {
+    const path = join(this.dir, file);
+    if (!existsSync(path)) return null;
+    try {
+      return schema.parse(JSON.parse(readFileSync(path, "utf8")));
+    } catch {
+      return null;
+    }
+  }
+
+  private remove(...files: string[]): void {
+    for (const file of files) rmSync(join(this.dir, file), { force: true });
   }
 
   private write(file: string, value: unknown): void {
