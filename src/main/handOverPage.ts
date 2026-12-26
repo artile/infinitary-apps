@@ -332,7 +332,7 @@ export const HAND_OVER_CSS = `
   .note { font-size: var(--text-sm); color: var(--fg-3); margin-top: var(--space-5); }
   .steps { list-style: none; margin: 0 0 var(--space-5); padding: 0; display: grid; gap: var(--space-2); color: var(--fg-3); }
   .steps li { display: flex; align-items: center; gap: var(--space-3); }
-  .steps li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; border: 1px solid var(--line-2); box-sizing: border-box; flex: none; }
+  .steps li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; border: 1px solid var(--field-line, var(--line-2)); box-sizing: border-box; flex: none; }
   .steps li.done::before { background: var(--ok-dim); border-color: var(--ok); }
   .steps li.current { color: var(--fg-1); }
   .steps li.current::before { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-dim); }

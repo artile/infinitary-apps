@@ -566,10 +566,10 @@ export const FRAME_BASE_STYLE = `
   th { color: var(--fg-1); font-weight: 500; }
   input, select, textarea {
     font-family: var(--font-ui); font-size: var(--text-base); color: var(--fg-1);
-    background: var(--surface-input); border: 1px solid var(--line-1);
+    background: var(--surface-input); border: 1px solid var(--field-line, var(--line-1));
     border-radius: var(--radius-m); padding: var(--space-2) var(--space-3); outline: none;
   }
-  input:focus, select:focus, textarea:focus { border-color: var(--line-2); box-shadow: var(--focus-ring); }
+  input:focus, select:focus, textarea:focus { border-color: var(--field-line, var(--line-2)); box-shadow: var(--focus-ring); }
   /* Questions in the body (inline decisions, contract 4.22): a fieldset is
      one question, its legend the ask and each option a row of its own. The
      author may present a question however it reads best; these rules only
@@ -617,7 +617,7 @@ export const FRAME_BASE_STYLE = `
     appearance: none; box-sizing: border-box; width: 13px; height: 13px;
     border: 1.5px solid var(--accent); border-radius: 50%; background: transparent;
   }
-  input[data-inf-default-ring][type="checkbox"] { border-radius: 3px; }
+  input[data-inf-default-ring][type="checkbox"] { border-radius: calc(3px * var(--corners, 1)); }
   /* What the code does now (data-inf-current, INF-3598): the same pill in
      outline only, leading the option's words, while Recommended follows them;
      each pill stays whole on its line. */
@@ -654,10 +654,10 @@ export const FRAME_BASE_STYLE = `
   }
   [data-inf-tradeoff-ring] {
     display: inline-block; box-sizing: border-box; width: 11px; height: 11px; margin-inline-end: var(--space-1);
-    border: 1.5px solid var(--line-2); border-radius: 50%; vertical-align: -1px;
+    border: 1.5px solid var(--field-line, var(--line-2)); border-radius: 50%; vertical-align: -1px;
   }
   [data-inf-tradeoff-picked] [data-inf-tradeoff-ring] { border: 3.5px solid var(--accent); }
-  [data-inf-tradeoff-ring="box"] { position: relative; border-radius: 3px; }
+  [data-inf-tradeoff-ring="box"] { position: relative; border-radius: calc(3px * var(--corners, 1)); }
   [data-inf-tradeoff-picked] [data-inf-tradeoff-ring="box"] { border: 1.5px solid var(--accent); background: var(--accent); }
   [data-inf-tradeoff-picked] [data-inf-tradeoff-ring="box"]::after {
     content: ""; position: absolute; inset-inline-start: 2.5px; inset-block-start: 0.5px; width: 3px; height: 5.5px;

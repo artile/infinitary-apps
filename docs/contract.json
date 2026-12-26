@@ -130441,6 +130441,59 @@
                     "danger",
                     "captain"
                   ]
+                },
+                "look": {
+                  "type": "object",
+                  "properties": {
+                    "corners": {
+                      "description": "px at a card, 0 square to 24; smaller corners follow in proportion; 16 is usual",
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 24
+                    },
+                    "lines": {
+                      "description": "strength of borders and dividers, 0 none to 100 strongest; 40 is usual",
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "glow": {
+                      "description": "light around the message box and the first mate, 0 none to 100, the usual",
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "quietText": {
+                      "description": "card paragraphs and other secondary words: #rrggbb, or \"text\", as bright as text",
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "const": "text"
+                        },
+                        {
+                          "type": "string",
+                          "pattern": "^#[0-9a-fA-F]{6}$"
+                        }
+                      ]
+                    },
+                    "scrollBar": {
+                      "description": "the scroll bar's width and color, where the system shows scroll bars",
+                      "type": "object",
+                      "properties": {
+                        "width": {
+                          "description": "px, 3 is usual",
+                          "type": "number",
+                          "minimum": 2,
+                          "maximum": 12
+                        },
+                        "color": {
+                          "description": "#rrggbb",
+                          "type": "string",
+                          "pattern": "^#[0-9a-fA-F]{6}$"
+                        }
+                      }
+                    }
+                  }
                 }
               },
               "required": [
@@ -132378,6 +132431,15 @@
                   "additionalProperties": {
                     "type": "string"
                   }
+                },
+                "look": {
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string"
+                  },
+                  "additionalProperties": {
+                    "type": "string"
+                  }
                 }
               },
               "required": [
@@ -134166,6 +134228,59 @@
                     "danger",
                     "captain"
                   ]
+                },
+                "look": {
+                  "type": "object",
+                  "properties": {
+                    "corners": {
+                      "description": "px at a card, 0 square to 24; smaller corners follow in proportion; 16 is usual",
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 24
+                    },
+                    "lines": {
+                      "description": "strength of borders and dividers, 0 none to 100 strongest; 40 is usual",
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "glow": {
+                      "description": "light around the message box and the first mate, 0 none to 100, the usual",
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "quietText": {
+                      "description": "card paragraphs and other secondary words: #rrggbb, or \"text\", as bright as text",
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "const": "text"
+                        },
+                        {
+                          "type": "string",
+                          "pattern": "^#[0-9a-fA-F]{6}$"
+                        }
+                      ]
+                    },
+                    "scrollBar": {
+                      "description": "the scroll bar's width and color, where the system shows scroll bars",
+                      "type": "object",
+                      "properties": {
+                        "width": {
+                          "description": "px, 3 is usual",
+                          "type": "number",
+                          "minimum": 2,
+                          "maximum": 12
+                        },
+                        "color": {
+                          "description": "#rrggbb",
+                          "type": "string",
+                          "pattern": "^#[0-9a-fA-F]{6}$"
+                        }
+                      }
+                    }
+                  }
                 }
               },
               "required": [
@@ -135978,6 +136093,61 @@
                         "captain"
                       ],
                       "additionalProperties": false
+                    },
+                    "look": {
+                      "type": "object",
+                      "properties": {
+                        "corners": {
+                          "description": "px at a card, 0 square to 24; smaller corners follow in proportion; 16 is usual",
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 24
+                        },
+                        "lines": {
+                          "description": "strength of borders and dividers, 0 none to 100 strongest; 40 is usual",
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 100
+                        },
+                        "glow": {
+                          "description": "light around the message box and the first mate, 0 none to 100, the usual",
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 100
+                        },
+                        "quietText": {
+                          "description": "card paragraphs and other secondary words: #rrggbb, or \"text\", as bright as text",
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "const": "text"
+                            },
+                            {
+                              "type": "string",
+                              "pattern": "^#[0-9a-fA-F]{6}$"
+                            }
+                          ]
+                        },
+                        "scrollBar": {
+                          "description": "the scroll bar's width and color, where the system shows scroll bars",
+                          "type": "object",
+                          "properties": {
+                            "width": {
+                              "description": "px, 3 is usual",
+                              "type": "number",
+                              "minimum": 2,
+                              "maximum": 12
+                            },
+                            "color": {
+                              "description": "#rrggbb",
+                              "type": "string",
+                              "pattern": "^#[0-9a-fA-F]{6}$"
+                            }
+                          },
+                          "additionalProperties": false
+                        }
+                      },
+                      "additionalProperties": false
                     }
                   },
                   "required": [
@@ -137760,6 +137930,59 @@
                     "danger",
                     "captain"
                   ]
+                },
+                "look": {
+                  "type": "object",
+                  "properties": {
+                    "corners": {
+                      "description": "px at a card, 0 square to 24; smaller corners follow in proportion; 16 is usual",
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 24
+                    },
+                    "lines": {
+                      "description": "strength of borders and dividers, 0 none to 100 strongest; 40 is usual",
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "glow": {
+                      "description": "light around the message box and the first mate, 0 none to 100, the usual",
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "quietText": {
+                      "description": "card paragraphs and other secondary words: #rrggbb, or \"text\", as bright as text",
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "const": "text"
+                        },
+                        {
+                          "type": "string",
+                          "pattern": "^#[0-9a-fA-F]{6}$"
+                        }
+                      ]
+                    },
+                    "scrollBar": {
+                      "description": "the scroll bar's width and color, where the system shows scroll bars",
+                      "type": "object",
+                      "properties": {
+                        "width": {
+                          "description": "px, 3 is usual",
+                          "type": "number",
+                          "minimum": 2,
+                          "maximum": 12
+                        },
+                        "color": {
+                          "description": "#rrggbb",
+                          "type": "string",
+                          "pattern": "^#[0-9a-fA-F]{6}$"
+                        }
+                      }
+                    }
+                  }
                 }
               },
               "required": [
@@ -139573,6 +139796,59 @@
                     "danger",
                     "captain"
                   ]
+                },
+                "look": {
+                  "type": "object",
+                  "properties": {
+                    "corners": {
+                      "description": "px at a card, 0 square to 24; smaller corners follow in proportion; 16 is usual",
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 24
+                    },
+                    "lines": {
+                      "description": "strength of borders and dividers, 0 none to 100 strongest; 40 is usual",
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "glow": {
+                      "description": "light around the message box and the first mate, 0 none to 100, the usual",
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "quietText": {
+                      "description": "card paragraphs and other secondary words: #rrggbb, or \"text\", as bright as text",
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "const": "text"
+                        },
+                        {
+                          "type": "string",
+                          "pattern": "^#[0-9a-fA-F]{6}$"
+                        }
+                      ]
+                    },
+                    "scrollBar": {
+                      "description": "the scroll bar's width and color, where the system shows scroll bars",
+                      "type": "object",
+                      "properties": {
+                        "width": {
+                          "description": "px, 3 is usual",
+                          "type": "number",
+                          "minimum": 2,
+                          "maximum": 12
+                        },
+                        "color": {
+                          "description": "#rrggbb",
+                          "type": "string",
+                          "pattern": "^#[0-9a-fA-F]{6}$"
+                        }
+                      }
+                    }
+                  }
                 }
               },
               "required": [
@@ -141385,6 +141661,61 @@
                         "captain"
                       ],
                       "additionalProperties": false
+                    },
+                    "look": {
+                      "type": "object",
+                      "properties": {
+                        "corners": {
+                          "description": "px at a card, 0 square to 24; smaller corners follow in proportion; 16 is usual",
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 24
+                        },
+                        "lines": {
+                          "description": "strength of borders and dividers, 0 none to 100 strongest; 40 is usual",
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 100
+                        },
+                        "glow": {
+                          "description": "light around the message box and the first mate, 0 none to 100, the usual",
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 100
+                        },
+                        "quietText": {
+                          "description": "card paragraphs and other secondary words: #rrggbb, or \"text\", as bright as text",
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "const": "text"
+                            },
+                            {
+                              "type": "string",
+                              "pattern": "^#[0-9a-fA-F]{6}$"
+                            }
+                          ]
+                        },
+                        "scrollBar": {
+                          "description": "the scroll bar's width and color, where the system shows scroll bars",
+                          "type": "object",
+                          "properties": {
+                            "width": {
+                              "description": "px, 3 is usual",
+                              "type": "number",
+                              "minimum": 2,
+                              "maximum": 12
+                            },
+                            "color": {
+                              "description": "#rrggbb",
+                              "type": "string",
+                              "pattern": "^#[0-9a-fA-F]{6}$"
+                            }
+                          },
+                          "additionalProperties": false
+                        }
+                      },
+                      "additionalProperties": false
                     }
                   },
                   "required": [
@@ -143174,6 +143505,59 @@
                         "danger",
                         "captain"
                       ]
+                    },
+                    "look": {
+                      "type": "object",
+                      "properties": {
+                        "corners": {
+                          "description": "px at a card, 0 square to 24; smaller corners follow in proportion; 16 is usual",
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 24
+                        },
+                        "lines": {
+                          "description": "strength of borders and dividers, 0 none to 100 strongest; 40 is usual",
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 100
+                        },
+                        "glow": {
+                          "description": "light around the message box and the first mate, 0 none to 100, the usual",
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 100
+                        },
+                        "quietText": {
+                          "description": "card paragraphs and other secondary words: #rrggbb, or \"text\", as bright as text",
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "const": "text"
+                            },
+                            {
+                              "type": "string",
+                              "pattern": "^#[0-9a-fA-F]{6}$"
+                            }
+                          ]
+                        },
+                        "scrollBar": {
+                          "description": "the scroll bar's width and color, where the system shows scroll bars",
+                          "type": "object",
+                          "properties": {
+                            "width": {
+                              "description": "px, 3 is usual",
+                              "type": "number",
+                              "minimum": 2,
+                              "maximum": 12
+                            },
+                            "color": {
+                              "description": "#rrggbb",
+                              "type": "string",
+                              "pattern": "^#[0-9a-fA-F]{6}$"
+                            }
+                          }
+                        }
+                      }
                     }
                   },
                   "required": [
@@ -143302,6 +143686,61 @@
                         "danger",
                         "captain"
                       ],
+                      "additionalProperties": false
+                    },
+                    "look": {
+                      "type": "object",
+                      "properties": {
+                        "corners": {
+                          "description": "px at a card, 0 square to 24; smaller corners follow in proportion; 16 is usual",
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 24
+                        },
+                        "lines": {
+                          "description": "strength of borders and dividers, 0 none to 100 strongest; 40 is usual",
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 100
+                        },
+                        "glow": {
+                          "description": "light around the message box and the first mate, 0 none to 100, the usual",
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 100
+                        },
+                        "quietText": {
+                          "description": "card paragraphs and other secondary words: #rrggbb, or \"text\", as bright as text",
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "const": "text"
+                            },
+                            {
+                              "type": "string",
+                              "pattern": "^#[0-9a-fA-F]{6}$"
+                            }
+                          ]
+                        },
+                        "scrollBar": {
+                          "description": "the scroll bar's width and color, where the system shows scroll bars",
+                          "type": "object",
+                          "properties": {
+                            "width": {
+                              "description": "px, 3 is usual",
+                              "type": "number",
+                              "minimum": 2,
+                              "maximum": 12
+                            },
+                            "color": {
+                              "description": "#rrggbb",
+                              "type": "string",
+                              "pattern": "^#[0-9a-fA-F]{6}$"
+                            }
+                          },
+                          "additionalProperties": false
+                        }
+                      },
                       "additionalProperties": false
                     }
                   },
@@ -145305,6 +145744,59 @@
                     "danger",
                     "captain"
                   ]
+                },
+                "look": {
+                  "type": "object",
+                  "properties": {
+                    "corners": {
+                      "description": "px at a card, 0 square to 24; smaller corners follow in proportion; 16 is usual",
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 24
+                    },
+                    "lines": {
+                      "description": "strength of borders and dividers, 0 none to 100 strongest; 40 is usual",
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "glow": {
+                      "description": "light around the message box and the first mate, 0 none to 100, the usual",
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "quietText": {
+                      "description": "card paragraphs and other secondary words: #rrggbb, or \"text\", as bright as text",
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "const": "text"
+                        },
+                        {
+                          "type": "string",
+                          "pattern": "^#[0-9a-fA-F]{6}$"
+                        }
+                      ]
+                    },
+                    "scrollBar": {
+                      "description": "the scroll bar's width and color, where the system shows scroll bars",
+                      "type": "object",
+                      "properties": {
+                        "width": {
+                          "description": "px, 3 is usual",
+                          "type": "number",
+                          "minimum": 2,
+                          "maximum": 12
+                        },
+                        "color": {
+                          "description": "#rrggbb",
+                          "type": "string",
+                          "pattern": "^#[0-9a-fA-F]{6}$"
+                        }
+                      }
+                    }
+                  }
                 }
               },
               "required": [
@@ -147961,6 +148453,59 @@
                         "danger",
                         "captain"
                       ]
+                    },
+                    "look": {
+                      "type": "object",
+                      "properties": {
+                        "corners": {
+                          "description": "px at a card, 0 square to 24; smaller corners follow in proportion; 16 is usual",
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 24
+                        },
+                        "lines": {
+                          "description": "strength of borders and dividers, 0 none to 100 strongest; 40 is usual",
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 100
+                        },
+                        "glow": {
+                          "description": "light around the message box and the first mate, 0 none to 100, the usual",
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 100
+                        },
+                        "quietText": {
+                          "description": "card paragraphs and other secondary words: #rrggbb, or \"text\", as bright as text",
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "const": "text"
+                            },
+                            {
+                              "type": "string",
+                              "pattern": "^#[0-9a-fA-F]{6}$"
+                            }
+                          ]
+                        },
+                        "scrollBar": {
+                          "description": "the scroll bar's width and color, where the system shows scroll bars",
+                          "type": "object",
+                          "properties": {
+                            "width": {
+                              "description": "px, 3 is usual",
+                              "type": "number",
+                              "minimum": 2,
+                              "maximum": 12
+                            },
+                            "color": {
+                              "description": "#rrggbb",
+                              "type": "string",
+                              "pattern": "^#[0-9a-fA-F]{6}$"
+                            }
+                          }
+                        }
+                      }
                     }
                   },
                   "required": [
@@ -213235,6 +213780,59 @@
                         "danger",
                         "captain"
                       ]
+                    },
+                    "look": {
+                      "type": "object",
+                      "properties": {
+                        "corners": {
+                          "description": "px at a card, 0 square to 24; smaller corners follow in proportion; 16 is usual",
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 24
+                        },
+                        "lines": {
+                          "description": "strength of borders and dividers, 0 none to 100 strongest; 40 is usual",
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 100
+                        },
+                        "glow": {
+                          "description": "light around the message box and the first mate, 0 none to 100, the usual",
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 100
+                        },
+                        "quietText": {
+                          "description": "card paragraphs and other secondary words: #rrggbb, or \"text\", as bright as text",
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "const": "text"
+                            },
+                            {
+                              "type": "string",
+                              "pattern": "^#[0-9a-fA-F]{6}$"
+                            }
+                          ]
+                        },
+                        "scrollBar": {
+                          "description": "the scroll bar's width and color, where the system shows scroll bars",
+                          "type": "object",
+                          "properties": {
+                            "width": {
+                              "description": "px, 3 is usual",
+                              "type": "number",
+                              "minimum": 2,
+                              "maximum": 12
+                            },
+                            "color": {
+                              "description": "#rrggbb",
+                              "type": "string",
+                              "pattern": "^#[0-9a-fA-F]{6}$"
+                            }
+                          }
+                        }
+                      }
                     }
                   },
                   "required": [

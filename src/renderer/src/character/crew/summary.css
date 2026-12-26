@@ -170,7 +170,7 @@
 .fm-crew-summary .parts-bar i {
   flex-basis: 0;
   min-width: 3px;
-  border-radius: 2px;
+  border-radius: calc(2px * var(--corners, 1));
 }
 .fm-crew-summary .parts-bar [data-part="finished"] {
   background: var(--fg-3);
