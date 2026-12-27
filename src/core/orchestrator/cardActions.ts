@@ -866,9 +866,9 @@ export class CardActions {
             head: associated?.delivery?.validationHead ?? "",
             ticked: tickedRequests(answers),
           });
-        if (allowanceOffer && card.taskId)
+        if (allowanceOffer && allowed && card.taskId)
           this.core.options.tasks.delivery.recordAllowance(card.taskId, {
-            words: choiceWords(chosen.label, card.title, anythingElseOf(answers)),
+            words: choiceWords(chosen.label, card.title, allowed.words),
             covers: allowanceOffer.covers,
             card: card.id,
             at: this.core.now(),

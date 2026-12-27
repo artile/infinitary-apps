@@ -21069,10 +21069,11 @@ ${FRAME_KEYBOARD_SCRIPT}
     "data-inf-review-advice",
     "data-inf-review-advice-block"
   ];
+  const PLACE_QUESTION = "data-inf-place-question";
   const PICTURE_PREFIX = `${APP_FRAME_SCHEME}://${CARD_PICTURE_HOST}/`;
   const MEDIA_PREFIX = `${APP_FRAME_SCHEME}://${CARD_MEDIA_HOST}/`;
   function isPart(node2, name) {
-    if (PART_TAGS.has(name)) return true;
+    if (PART_TAGS.has(name) || node2.attribs?.[PLACE_QUESTION] !== void 0) return true;
     const role = node2.attribs?.role?.trim().toLowerCase();
     return role !== void 0 && QUESTION_ROLES.has(role);
   }
@@ -21091,6 +21092,8 @@ ${FRAME_KEYBOARD_SCRIPT}
     const name = node2.name?.toLowerCase() ?? "";
     if (HOST_FRAGMENTS.some((attribute) => node2.attribs?.[attribute] !== void 0)) return "";
     if (!includeScripts && NON_COPY.has(name)) return "";
+    const question = node2.attribs?.[PLACE_QUESTION];
+    if (question !== void 0) return `${PLACE_QUESTION}="${question}"`;
     const attributes = Object.entries(node2.attribs ?? {}).map(
       ([key, value]) => [key.toLowerCase(), attributeValue(key.toLowerCase(), value)]
     ).sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0).map(([key, value]) => `${key}="${value}"`).join(" ");
@@ -21162,7 +21165,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     const result = [];
     const blocks = [];
     const headings = [];
-    const words2 = (node2) => node2.type === Text$1 ? node2.data ?? "" : NON_COPY.has(node2.name ?? "") || isHostFragment(node2) ? "" : (node2.children ?? []).map((child) => words2(child)).join(" ");
+    const words2 = (node2) => node2.type === Text$1 ? node2.data ?? "" : NON_COPY.has(node2.name ?? "") || isHostFragment(node2) || node2.attribs?.[PLACE_QUESTION] !== void 0 ? "" : (node2.children ?? []).map((child) => words2(child)).join(" ");
     const walk = (nodes, ownerId) => {
       for (const node2 of nodes) {
         if (!ELEMENT_TYPES.has(node2.type)) continue;
@@ -22906,8 +22909,23 @@ ${CARD_MAXIMIZED_STYLE}`;
       ...note.span ? { span: { ...note.span, ...endPart !== void 0 ? { endPart } : {} } } : {}
     };
   }
+  function onQuestion(parts, target) {
+    const question = parts.find((part) => part.key.startsWith(PLACE_QUESTION));
+    if (!question) return void 0;
+    if (target) {
+      const from = parts.find((part) => part.start === target.start);
+      const to = target.span?.endPart ?? target.start;
+      const holds = target.start === BODY_PART_START || from?.key.includes(PLACE_QUESTION) || target.start <= question.start && to >= question.start;
+      if (!holds) return void 0;
+    }
+    return {
+      target: { start: question.start, kind: "question", excerpt: m.integrationsConfirmShown() },
+      key: question.key
+    };
+  }
   function pickedNote(input2) {
-    const { picked, parts, source, originalToRendered } = input2;
+    const { parts, source, originalToRendered } = input2;
+    const picked = onQuestion(parts, input2.picked)?.target ?? input2.picked;
     const part = parts.find((candidate) => candidate.start === picked.start);
     if (!part) return void 0;
     const sourceParts = cardNoteParts(source);
@@ -23756,6 +23774,13 @@ ${startersHtml()}`;
     /** This computer's name on the local network, such as `kuns-macbook-pro.local`, when it has one. */
     name: string().min(1).max(253).optional(),
     firewall: deviceFirewallSchema.optional(),
+    /**
+     * On a Linux home whose browser door serves the Tailscale app's name, its
+     * firewall that may keep browsers on other devices out, with the door's
+     * port (docs/browser-door.md); absent when none is known to, and while no
+     * other device dials that port.
+     */
+    browserFirewall: deviceFirewallSchema.optional(),
     /** On a Windows home, its firewall that may keep devices out; absent when none is known to. */
     windowsFirewall: windowsFirewallSchema.optional(),
     /**
@@ -35542,7 +35567,7 @@ ${startersHtml()}`;
         welcome = void 0;
         schedule();
       };
-      const heard = (moves) => {
+      const heard2 = (moves) => {
         if (moves(hasValue ? current : void 0)) refresh();
         else if (inFlight) passedOver.push(moves);
       };
@@ -35561,7 +35586,7 @@ ${startersHtml()}`;
       }
       if (invalidate.events) {
         const accepts = invalidate.events;
-        detach.push(this.api.onEvent((event) => heard((held) => accepts(event, args, held))));
+        detach.push(this.api.onEvent((event) => heard2((held) => accepts(event, args, held))));
       }
       for (const channel of invalidate.pushes ?? []) {
         detach.push(this.api.onPush(channel, refresh));
@@ -35572,7 +35597,7 @@ ${startersHtml()}`;
           this.api.onPush(channel, (payload) => {
             const before = last;
             last = payload;
-            heard((held) => moves(payload, args, held, before));
+            heard2((held) => moves(payload, args, held, before));
           })
         );
       }
@@ -36825,6 +36850,14 @@ svg { ${pinned} }
   const reads = phoneReads((channel, args) => native({ type: "ask", channel, args }));
   let reuseReads = false;
   const subscriptions = new FrameSubscriptions(reads.executor, (message) => frame?.contentWindow?.postMessage(message, "*"), () => reuseReads);
+  const retired = /* @__PURE__ */ new Set();
+  let heard;
+  function reborn(gone) {
+    retired.add(gone);
+    const oldest = retired.size > 32 ? retired.values().next().value : void 0;
+    if (oldest !== void 0) retired.delete(oldest);
+    subscriptions.drop();
+  }
   let declaration = declared({});
   function declared(value) {
     return { pluginId: "host", ...frameReads(value.reads ?? [], value.sql ?? []) };
@@ -36844,12 +36877,13 @@ svg { ${pinned} }
       return;
     }
     if (message.type === "ready") {
-      if (documentID || !message.document) return;
+      if (!message.document || message.document === documentID || retired.has(message.document)) return;
+      if (documentID) reborn(documentID);
       documentID = message.document;
       reuseReads = message.reuseReads === true;
       void native({ type: "ready" }).catch(() => {
       });
-      send({ type: "form", fill: cardAnswersSchema.parse(input.fill ?? []), readOnly: input.readOnly });
+      send({ type: "form", fill: heard ?? cardAnswersSchema.parse(input.fill ?? []), readOnly: input.readOnly });
       send({ type: "keys", pictures: true, escape: false, expand: true, addresses: true, ...input.readOnly || input.expanded ? {} : { sound: true } });
       send({ type: "width", width: input.width });
       send({ type: "text-scale", scale });
@@ -36867,6 +36901,8 @@ svg { ${pinned} }
         const answers = { ...reading, ...questions.success ? { questions: questions.data } : { questionsGap: "invalid" } };
         void native({ type: "answers", reading: answers }).catch(() => {
         });
+        const kept = cardAnswersSchema.safeParse(reading.answers);
+        if (kept.success) heard = kept.data;
         if (message.seq !== void 0) {
           const collection = collections.get(message.seq);
           if (collection) {
@@ -37079,6 +37115,7 @@ svg { ${pinned} }
     if (!value.votes) voteInput = void 0;
     scale = textScale(value.textScale);
     subscriptions.drop();
+    heard = void 0;
     declaration = declared(value);
     const split = value.card && takesTaskFacts(value.card) ? splitSettleFacts(value.body) : void 0;
     const marks = (value.marks ?? []).map((mark) => split && mark > split.at ? mark - split.facts.length : mark);
@@ -37216,6 +37253,7 @@ svg { ${pinned} }
         input = { ...input, fill: answers.data };
         return false;
       }
+      heard = answers.data;
       send({ type: "fill", answers: answers.data });
       return true;
     },
