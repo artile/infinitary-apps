@@ -12,6 +12,7 @@ import { type Said, saidPart } from "@shared/i18n/said";
 import type { RepoView } from "@shared/repos";
 import { Batches, type BatchesOptions } from "../batches/batches";
 import { headHere } from "../batches/combine";
+import { unread } from "../batches/stackReplay";
 import { StalledBatches } from "../batches/stalled";
 import type { WorkflowRun } from "../forge";
 import { currentRequest } from "../session/requestLimit";
@@ -264,7 +265,9 @@ export function createOwnBatches(owners: {
       const { branch, head } = change;
       if (!(await headHere({ repoDir, branch, head, ...(origin ? { remote: origin } : {}) })))
         return null;
-      return unnamedBase(tasks, record, repoDir, head, owners.repos);
+      // The version is here by now, so git failing in this folder is no dropped connection: the
+      // same failure would come back each pass and end every batch.
+      return unnamedBase(tasks, record, repoDir, head, owners.repos).catch(unread);
     },
     unmergedBase: (change) => {
       const recorded = tasks.graph.unmergedBuiltOn(tasks.get(change.taskId));

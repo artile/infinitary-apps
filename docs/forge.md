@@ -2027,8 +2027,9 @@ A request stacked on another task's branch, the change's own included, goes wher
 What a batch's version under the change's branch carried is left to the rules for a change rebuilt on one, below.
 Each pass reads it too, so a change's place names the task it waits for.
 A pass asks again about a change found to sit on nothing only once the line or the open batch changes,
-and goes on without an answer that timed out, so the open batch is still followed and merged;
-a combine reads every such change again, and one read that times out ends it before a batch forms.
+and goes on without an answer it could not read, so the open batch is still followed and merged;
+a combine reads every such change again, and one read that times out,
+or whose connection still drops when tried again, ends it before a batch forms (`UnnamedBases.mark`).
 A repair's approved version is read by the same owner (`otherVersionsUnder`; docs/delivery-rigor.md, "Repairs").
 The change is then marked with that task and its branch, as one whose record names them is, and every rule below holds for it.
 A branch that holds the commit that landed that task was brought up to date with it and goes as a change of its own;
@@ -2140,6 +2141,7 @@ so the combine asks the host to list the branch,
 leaves the change out only when the list does not hold it,
 and otherwise fetches it once more before the pass fails (`fetchedCommit`,
 `src/core/batches/stackReplay.ts`).
+What a waiting change sits on and the commit a project's checks added on a batch are read the same way (`headHere`, `generatedOnTop`).
 The combined version is pushed with a lease to a branch the app owns, `infinitary-batch/<id>` (`BATCH_BRANCH_PREFIX`), and opened as one pull request with the captain's sign-in.
 A batch of one carries its change's own title and story, so it reads as that change's pull request would.
 So confirming a story on the pushed branch counts it, the words around it included, against the host's limit on a description, as a pull request of the change's own is counted before publishing, and refuses one the limit cannot hold (`ChangePresentations.confirmBranch`).
