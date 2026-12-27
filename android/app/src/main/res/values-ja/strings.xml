@@ -1820,6 +1820,7 @@
     <string name="commandNoticeMacLogUnreadable">一等航海士を開始できませんでした。このアカウントでは、理由が記録されている可能性があるmacOSのログを読めません。</string>
     <string name="commandNoticeMacNeverRan">macOSに一等航海士の開始を依頼しましたが、一度も実行されませんでした。ここで開始すると、このウィンドウで実行します。</string>
     <string name="commandNoticeMacReason">macOSは一等航海士を開始できませんでした: %1$s</string>
+    <string name="commandNoticeMacSetting">macOSがInfinitaryのバックグラウンドでの実行を許可していない可能性があります。システム設定 › 一般 › ログイン項目 でInfinitaryがオフの場合は、オンにしてください。</string>
     <string name="commandNoticeNotAnsweringRetry">一等航海士は動いていますが応答しません。応答を待つか、ここで開始してもう一度つなぎ直します。</string>
     <string name="commandNoticePrivacy">共有する前にコピーしたログに個人情報がないか確認してください。GitHub の公開用の下書きにはログが含まれません。</string>
     <string name="commandNoticeRepeat">再起動しても同じ段階で止まりました。このウインドウで一等航海士を起動してみてください。</string>
@@ -1851,6 +1852,7 @@
     <string name="commandNoticeTitle">Infinitary が応答しません</string>
     <string name="commandNoticeUnreachable">起動は完了しましたが、このウインドウから接続できません。セキュリティソフトで Infinitary のローカル接続が許可されているか確認してください。</string>
     <string name="commandNoticeWait">そのままお待ちください。このウインドウが自動的に接続します。</string>
+    <string name="commandNoticeWindowBackground">一等航海士はバックグラウンドで実行を続けられませんでした。ここで開始すると、このウインドウで実行します。</string>
     <string name="commandNoticeWindowCrashed">一等航海士が理由を告げずに停止し、まだ開始していません。ここで開始すると、もう一度開始します。</string>
     <string name="commandNoticeWindowHeld">このコンピュータの何かが 1 時間以内に Infinitary を何度も停止させたため、停止したままになっています。原因を確かめてから、ここで開始してください。</string>
     <string name="commandNoticeWindowNotAnswering">一等航海士は動いていますが応答しません。もう一度開始すると、停止してから開始し直します。または応答を待ちます。</string>

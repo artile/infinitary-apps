@@ -1992,6 +1992,7 @@
     <string name="commandNoticeMacLogUnreadable">Tu primer oficial no pudo iniciarse. Esta cuenta no puede leer el registro de macOS que podría explicar por qué.</string>
     <string name="commandNoticeMacNeverRan">Se pidió a macOS que iniciara a tu primer oficial, pero nunca lo ejecutó. Inícialo aquí para ejecutarlo en esta ventana.</string>
     <string name="commandNoticeMacReason">macOS no pudo iniciar a tu primer oficial: %1$s</string>
+    <string name="commandNoticeMacSetting">Es posible que macOS no permita que Infinitary funcione en segundo plano. Si Infinitary está desactivado en Configuración del Sistema › General › Ítems de inicio, actívalo.</string>
     <string name="commandNoticeNotAnsweringRetry">Tu primer oficial está en marcha pero no responde. Espéralo, o inícialo aquí para volver a conectarte con él.</string>
     <string name="commandNoticePrivacy">Revisa los registros copiados antes de compartir datos privados. El borrador público de GitHub no incluye el registro.</string>
     <string name="commandNoticeRepeat">El reinicio se detuvo en el mismo paso. Prueba a iniciarlo aquí para que se ejecute en esta ventana.</string>
@@ -2023,6 +2024,7 @@
     <string name="commandNoticeTitle">Infinitary no responde</string>
     <string name="commandNoticeUnreachable">El inicio terminó, pero esta ventana no puede conectarse. Comprueba si el software de seguridad permite conexiones locales a Infinitary.</string>
     <string name="commandNoticeWait">Dale tiempo. Esta ventana se conectará automáticamente.</string>
+    <string name="commandNoticeWindowBackground">Tu primer oficial no pudo seguir funcionando en segundo plano. Inícialo aquí para ejecutarlo en esta ventana.</string>
     <string name="commandNoticeWindowCrashed">Tu primer oficial se detuvo sin decir por qué y no se ha vuelto a iniciar. Inícialo aquí para volver a iniciarlo.</string>
     <string name="commandNoticeWindowHeld">Algo en esta computadora detuvo Infinitary demasiadas veces en una hora, así que sigue detenido. Averigua qué lo detiene y luego inícialo aquí para volver a iniciarlo.</string>
     <string name="commandNoticeWindowNotAnswering">Tu primer oficial está en marcha pero no responde. Reinícialo para detenerlo e iniciarlo de nuevo, o espéralo.</string>

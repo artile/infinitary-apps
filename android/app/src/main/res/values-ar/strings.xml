@@ -2250,6 +2250,7 @@
     <string name="commandNoticeMacLogUnreadable">تعذّر بدء نائب القبطان. لا يستطيع هذا الحساب قراءة سجل macOS الذي قد يوضح السبب.</string>
     <string name="commandNoticeMacNeverRan">طُلب من macOS بدء نائب القبطان لكنه لم يشغّله أبدًا. ابدأه هنا لتشغيله في هذه النافذة.</string>
     <string name="commandNoticeMacReason">لم يتمكن macOS من بدء نائب القبطان: %1$s</string>
+    <string name="commandNoticeMacSetting">قد لا يسمح macOS لـInfinitary بالعمل في الخلفية. إذا كان Infinitary متوقفًا في إعدادات النظام › عام › عناصر تسجيل الدخول، ففعّله.</string>
     <string name="commandNoticeNotAnsweringRetry">نائب القبطان يعمل لكنه لا يجيب. انتظره، أو ابدأه هنا لتتصل به من جديد.</string>
     <string name="commandNoticePrivacy">راجع السجل المنسوخ بحثًا عن بيانات خاصة قبل مشاركته. لا تتضمن مسودة البلاغ العام على GitHub السجل.</string>
     <string name="commandNoticeRepeat">توقفت إعادة التشغيل عند الخطوة نفسها. جرّب تشغيل نائب القبطان هنا في هذه النافذة.</string>
@@ -2281,6 +2282,7 @@
     <string name="commandNoticeTitle">لا يستجيب Infinitary</string>
     <string name="commandNoticeUnreachable">اكتمل بدء التشغيل لكن تعذّر اتصال هذه النافذة. تحقق مما إذا كان برنامج الحماية يسمح بالاتصالات المحلية لتطبيق Infinitary.</string>
     <string name="commandNoticeWait">انتظر قليلاً. ستتصل هذه النافذة تلقائيًا.</string>
+    <string name="commandNoticeWindowBackground">تعذّر على نائب القبطان مواصلة العمل في الخلفية. ابدأه هنا لتشغيله في هذه النافذة.</string>
     <string name="commandNoticeWindowCrashed">توقف نائب القبطان دون أن يذكر السبب ولم يبدأ من جديد. ابدأه هنا ليبدأ من جديد.</string>
     <string name="commandNoticeWindowHeld">أوقف شيء ما على هذا الكمبيوتر Infinitary مرات كثيرة خلال ساعة، لذلك بقي متوقفًا. اكتشف ما يوقفه، ثم ابدأه هنا ليبدأ من جديد.</string>
     <string name="commandNoticeWindowNotAnswering">نائب القبطان يعمل لكنه لا يجيب. أعد تشغيله لإيقافه وبدئه من جديد، أو انتظره.</string>

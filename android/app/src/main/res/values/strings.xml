@@ -1906,6 +1906,7 @@
     <string name="commandNoticeMacLogUnreadable">Your first mate could not start. This account cannot read the macOS log that may say why.</string>
     <string name="commandNoticeMacNeverRan">macOS was asked to start your first mate and never ran it. Start it here to run it in this window.</string>
     <string name="commandNoticeMacReason">macOS could not start your first mate: %1$s</string>
+    <string name="commandNoticeMacSetting">macOS may not be letting Infinitary run in the background. If Infinitary is off in System Settings › General › Login Items, turn it on.</string>
     <string name="commandNoticeNotAnsweringRetry">Your first mate is running but not answering. Wait for it, or start it here to connect to it again.</string>
     <string name="commandNoticePrivacy">Check copied logs for private information before sharing. The public GitHub draft leaves out the log.</string>
     <string name="commandNoticeRepeat">Restarting stopped at the same step. Try Start it here to run your first mate in this window.</string>
@@ -1937,6 +1938,7 @@
     <string name="commandNoticeTitle">Infinitary is not answering</string>
     <string name="commandNoticeUnreachable">Startup finished, but this window can’t connect. Check whether security software allows Infinitary to connect on this computer.</string>
     <string name="commandNoticeWait">Give it time. This window will connect automatically.</string>
+    <string name="commandNoticeWindowBackground">Your first mate could not keep running in the background. Start it here to run it in this window.</string>
     <string name="commandNoticeWindowCrashed">Your first mate stopped without saying why and has not started again. Start it here to start it again.</string>
     <string name="commandNoticeWindowHeld">Something on this computer stopped Infinitary too often within an hour, so it stays stopped. Find what stops it, then start it here to start it again.</string>
     <string name="commandNoticeWindowNotAnswering">Your first mate is running but not answering. Restart it to stop it and start it again, or wait for it.</string>

@@ -2078,6 +2078,7 @@
     <string name="commandNoticeMacLogUnreadable">Váš první důstojník se nemohl spustit. Tento účet nemůže číst log macOS, který by mohl uvádět důvod.</string>
     <string name="commandNoticeMacNeverRan">macOS byl požádán o spuštění vašeho prvního důstojníka, ale nikdy ho nespustil. Spusťte ho tady a poběží v tomto okně.</string>
     <string name="commandNoticeMacReason">macOS nemohl spustit vašeho prvního důstojníka: %1$s</string>
+    <string name="commandNoticeMacSetting">macOS možná aplikaci Infinitary nedovoluje běžet na pozadí. Pokud je Infinitary v Nastavení systému › Obecné › Položky po přihlášení vypnutá, zapněte ji.</string>
     <string name="commandNoticeNotAnsweringRetry">Váš první důstojník běží, ale neodpovídá. Počkejte na něj, nebo ho spusťte tady a znovu se k němu připojte.</string>
     <string name="commandNoticePrivacy">Než zkopírovaný log nasdílíte, zkontrolujte, zda neobsahuje soukromé údaje. Návrh veřejného hlášení na GitHubu log neobsahuje.</string>
     <string name="commandNoticeRepeat">Spouštění se po restartu zastavilo ve stejném kroku. Zkuste volbu „Spustit tady“. První důstojník pak poběží v tomto okně.</string>
@@ -2109,6 +2110,7 @@
     <string name="commandNoticeTitle">Infinitary neodpovídá</string>
     <string name="commandNoticeUnreachable">Spouštění skončilo, ale toto okno se nemůže připojit. Zkontrolujte, zda bezpečnostní software na tomto počítači povoluje aplikaci Infinitary navázat spojení.</string>
     <string name="commandNoticeWait">Ještě chvíli počkejte. Toto okno se připojí automaticky.</string>
+    <string name="commandNoticeWindowBackground">Váš první důstojník se nemohl udržet v běhu na pozadí. Spusťte ho tady a poběží v tomto okně.</string>
     <string name="commandNoticeWindowCrashed">Váš první důstojník se bez udání důvodu zastavil a znovu se nespustil. Spusťte ho znovu tady.</string>
     <string name="commandNoticeWindowHeld">Něco na tomto počítači zastavilo Infinitary během hodiny příliš často, proto aplikace zůstává zastavená. Zjistěte, co ji zastavuje, a pak ji tady znovu spusťte.</string>
     <string name="commandNoticeWindowNotAnswering">Váš první důstojník běží, ale neodpovídá. Restartujte ho, tím se zastaví a znovu spustí, nebo na něj počkejte.</string>

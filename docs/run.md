@@ -450,7 +450,13 @@ While the first mate is out of reach the window reads the command's own records 
   A start entry a person wrote by hand is not recognised, so the notice offers Start it here at once.
 - **Start it here.**
   Where no entry will start it again, the notice offers Start it here beside Quit at once.
-  Where the window can start the command it starts it again through the service manager and waits for it as above; otherwise, or where the command could not start, it starts the app again as this computer's own first mate (`--start-here`), which takes the data folder's lock as every start does, and only while the records still say no command runs.
+  Where the window can start the command, and its last start lasted until it welcomed the window, it starts it again through the service manager and waits for it as above.
+  Where a start the window asked for did not last, it runs the first mate in this window instead, since the same start would only end again (issue #2940): the start failed or never came, a stop signal or a crash ended it before it welcomed the window, or two runs in a row ended that way (`EndedStarts`, `src/main/endedStarts.ts`).
+  It lets the service manager's job go first, waits until the run that job left lets the data folder go, and only then starts the app again with `--start-here`; a run that keeps the folder keeps the window waiting instead, so two first mates never hold one folder (`leaveBackground`, `src/main/besideWindow.ts`).
+  Where the job would not go, the app starting again lets it go once it holds the folder (`--let-go-job`).
+  Two runs in a row that ended before they welcomed the window bring the notice up at once, and it stays while the job starts the next.
+  The next ordinary launch asks for the background run again.
+  Where the window cannot start the command, or where the command could not start, it starts the app again as this computer's own first mate (`--start-here`), which takes the data folder's lock as every start does, and only while the records still say no command runs.
   That start notes which ended command the person answered (`run-started-here.json` in the data folder), so no later launch waits for that same end again.
 - **The notice.**
   It covers the whole window; Escape does not close it, Tab moves between its buttons, and Quit is always there (`CommandStopped`, `src/renderer/src/devices/CommandStopped.tsx`; the design skill's `components/devices/CommandStopped.prompt.md`).
@@ -459,6 +465,9 @@ While the first mate is out of reach the window reads the command's own records 
   Beside the program the window started itself, where the person never ran a command, the notice carries `byWindow` and its line speaks of their first mate instead, from the message catalog; a command the person set up keeps the words above.
   On a Mac, if that start never produces a run, the window reads launchd's log for this account's job since that start and shows launchd's own line when macOS supplies one it knows: a start failure, or a start held in on-demand-only mode (`macStartReason`, `src/main/macStartReason.ts`).
   A standard account may not be allowed to read the log; the notice says so instead of presenting that refusal as the start's cause.
+  Where a background start did not last (`background`), the line says the first mate could not keep running in the background and that Start it here runs it in this window; on a Mac a second paragraph says macOS may not be letting Infinitary run in the background and names System Settings › General › Login Items (`COMMAND_NOTICE_WORDS.setting`).
+  It says "may" because the app cannot read that permission.
+  On macOS 27.2, turning it off (Background App Activity, under the name Infinitary Labs, Inc.) stops the run there and then with a stop signal it records as a clean one, while later starts still run; the list holds Infinitary only once Start at login has been on.
   Before the stopped notice for a run its agent owes a start - a crash,
   an update's or a restart's exit 75,
   an unasked stop's 143,

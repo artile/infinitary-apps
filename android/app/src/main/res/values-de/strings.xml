@@ -1906,6 +1906,7 @@
     <string name="commandNoticeMacLogUnreadable">Dein erster Offizier konnte nicht starten. Dieses Konto kann das macOS-Protokoll, das den Grund nennen könnte, nicht lesen.</string>
     <string name="commandNoticeMacNeverRan">macOS wurde gebeten, deinen ersten Offizier zu starten, hat ihn aber nie ausgeführt. Starte ihn hier, um ihn in diesem Fenster auszuführen.</string>
     <string name="commandNoticeMacReason">macOS konnte deinen ersten Offizier nicht starten: %1$s</string>
+    <string name="commandNoticeMacSetting">macOS lässt Infinitary möglicherweise nicht im Hintergrund laufen. Wenn Infinitary in Systemeinstellungen › Allgemein › Anmeldeobjekte ausgeschaltet ist, schalte es ein.</string>
     <string name="commandNoticeNotAnsweringRetry">Dein erster Offizier läuft, antwortet aber nicht. Warte auf ihn, oder starte ihn hier, um dich erneut mit ihm zu verbinden.</string>
     <string name="commandNoticePrivacy">Prüfe kopierte Protokolle vor dem Teilen auf private Angaben. Der öffentliche GitHub-Entwurf enthält kein Protokoll.</string>
     <string name="commandNoticeRepeat">Der Neustart blieb beim selben Schritt hängen. Mit „Hier starten“ läuft dein erster Offizier in diesem Fenster.</string>
@@ -1937,6 +1938,7 @@
     <string name="commandNoticeTitle">Infinitary antwortet nicht</string>
     <string name="commandNoticeUnreachable">Der Start ist abgeschlossen, aber dieses Fenster kann keine Verbindung herstellen. Prüfe, ob deine Sicherheitssoftware lokale Verbindungen für Infinitary zulässt.</string>
     <string name="commandNoticeWait">Gib ihm Zeit. Dieses Fenster verbindet sich automatisch.</string>
+    <string name="commandNoticeWindowBackground">Dein erster Offizier konnte nicht im Hintergrund weiterlaufen. Starte ihn hier, um ihn in diesem Fenster auszuführen.</string>
     <string name="commandNoticeWindowCrashed">Dein erster Offizier hat ohne Angabe von Gründen angehalten und ist nicht wieder gestartet. Starte ihn hier, um ihn wieder zu starten.</string>
     <string name="commandNoticeWindowHeld">Etwas auf diesem Computer hat Infinitary innerhalb einer Stunde zu oft gestoppt, daher bleibt es gestoppt. Finde heraus, was es stoppt, und starte es dann hier wieder.</string>
     <string name="commandNoticeWindowNotAnswering">Dein erster Offizier läuft, antwortet aber nicht. Starte ihn neu, um ihn anzuhalten und wieder zu starten, oder warte auf ihn.</string>

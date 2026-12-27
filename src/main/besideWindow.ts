@@ -43,6 +43,7 @@ import {
   startsOverOnStop,
 } from "./besideRun";
 import type { CommandStarter } from "./commandStarter";
+import { EndedStarts } from "./endedStarts";
 import { launchMarks } from "./launchMarks";
 import { type OwnedRun, sameRun } from "./runCommand";
 import type { RunStatus } from "./runStatus";
@@ -228,6 +229,7 @@ export class BesideWindow {
   private joined: JoinedRun | null;
   /** When the window first saw that no command runs, for an end whose record names no time. */
   private stoppedAt: number | null = null;
+  private readonly endedStarts = new EndedStarts();
   /** Since when a command that runs has not answered this window; null once it answers or ends. */
   private unansweredSince: number | null = null;
   /**
@@ -258,8 +260,8 @@ export class BesideWindow {
   private closed = false;
   /** Start it here is stopping a command that does not answer: nothing else is sent until the app starts again. */
   private recovering = false;
-  /** Whether the notice Start it here is stopping a run under was the window's own. */
-  private recoveringByWindow = false;
+  /** The notice while Start it here is letting a run or its job go, before the app starts again. */
+  private recoveringNotice: CommandNotice = { state: "waiting", ending: "not-answering" };
   /** The app was to start again on its own while a recovery could still act: it does once that settled. */
   private relaunchDeferred = false;
   /** Reads the records again while they say nothing of whose run a silent one is (`notAnswering`). */
@@ -580,9 +582,21 @@ export class BesideWindow {
       if (!this.stillStalled()) return false;
       const byWindow = this.shown.byWindow === true;
       this.recovering = true;
-      this.recoveringByWindow = byWindow;
+      this.recoveringNotice = {
+        state: "waiting",
+        ending: "not-answering",
+        ...(byWindow ? { byWindow } : {}),
+      };
       this.show(this.wanted);
       void this.stopUnanswered(byWindow);
+      return true;
+    }
+    // Asked for in the background again, the run would only end or fail as it just did.
+    if (this.shown.background || this.shown.macStartDiagnostic?.kind === "never-ran") {
+      this.recovering = true;
+      this.recoveringNotice = { state: "waiting", ending: this.shown.ending, byWindow: true };
+      this.show(this.wanted);
+      void this.leaveBackground();
       return true;
     }
     if (this.options.beside.status().running !== false) return false;
@@ -629,6 +643,7 @@ export class BesideWindow {
     // started again.
     const outgoing = this.unansweredRun;
     this.restarts++;
+    this.endedStarts.startOver(outgoing);
     this.lastStall =
       outgoing && this.shown.start?.phase === "stalled"
         ? { run: outgoing, step: this.shown.start.step }
@@ -1213,6 +1228,39 @@ export class BesideWindow {
     this.options.relaunch({ startHere: true, ...(forced ? { letGoJob: true } : {}) });
   }
 
+  /**
+   * Start it here once the background start did not last: the job is let go
+   * first, since its next start would take the folder this window is about to
+   * open, and the app starts again as this computer's own first mate only once
+   * the agent's run let the folder go. Which program holds the folder is
+   * decided by its lock either way. A job that would not go is let go again by
+   * the window starting here, once it holds the folder.
+   */
+  private async leaveBackground(): Promise<void> {
+    const { starter, stopCommand, status, ownedRun } = this.options.beside;
+    let kept = false;
+    await starter?.stop({ forget: false, run: null }).catch((error: unknown) => {
+      kept = true;
+      console.warn(`[shell] could not let the background job go: ${(error as Error).message}`);
+    });
+    // launchd answers before the run it stops has gone, and Task Scheduler stops none.
+    const now = status();
+    const left = now.running === true ? (ownedRun?.(now) ?? null) : null;
+    if (left && stopCommand?.(left)) {
+      await this.released(left);
+      // systemd forces a run out only after 20 s, and so may launchd: longer than one such wait.
+      if (!this.letGo(status(), left)) await this.released(left);
+    }
+    if (this.closed) return;
+    if (left && !this.letGo(status(), left)) {
+      this.recovering = false;
+      if (this.relaunchAfterRecovery()) return;
+      this.show(this.wanted);
+      return;
+    }
+    this.options.relaunch({ startHere: true, ...(kept ? { letGoJob: true } : {}) });
+  }
+
   /** Whether Restart it or Start it here sent a stop or start that can still act. */
   private recoveryPending(): boolean {
     return this.restart?.settled === false || this.recovering;
@@ -1273,6 +1321,7 @@ export class BesideWindow {
     // A start, or Restart it, ends only on a welcome from the run it started, through the door that
     // run opened: never the run replaced, or one started by hand meanwhile.
     this.welcomedOn = this.window.connection();
+    this.endedStarts.startOver(this.welcomedOn?.run ?? null);
     const status = this.options.beside.status();
     this.settleRestart(status);
     this.settleStart(status);
@@ -1474,6 +1523,19 @@ export class BesideWindow {
       this.options.relaunch();
       return;
     }
+    this.endedStarts.read(status, beside.ownedRun?.(status) ?? null);
+    // Up through the starts still to come, each of which would otherwise take it down: only a
+    // welcome does.
+    if (beside.starter && this.endedStarts.keepsEnding && !this.window.connection()) {
+      this.unansweredSince = null;
+      this.show({
+        state: "stopped",
+        ending: "crashed",
+        byWindow: true,
+        background: this.backgroundOn(),
+      });
+      return;
+    }
     let end = runEnd(status, this.joined);
     // The command this window started has not welcomed it yet: an end
     // recorded before it started is an earlier command's, and the window
@@ -1566,12 +1628,27 @@ export class BesideWindow {
       neverStarted && this.macStartDiagnostic?.startedAt === started
         ? this.macStartDiagnostic.result
         : null;
+    // A start this window asked for that ended, or never came, before it welcomed the window.
+    const didNotLast =
+      notice?.state === "stopped" &&
+      (owesStart(end) || end.ending === "signal") &&
+      (started !== null || this.endedStarts.any);
     // Beside the program this window starts, the notice speaks of the person's first mate.
     this.show(
       notice && beside.starter
-        ? { ...notice, byWindow: true, ...(diagnostic ? { macStartDiagnostic: diagnostic } : {}) }
+        ? {
+            ...notice,
+            byWindow: true,
+            ...(diagnostic ? { macStartDiagnostic: diagnostic } : {}),
+            ...(didNotLast ? { background: this.backgroundOn() } : {}),
+          }
         : notice,
     );
+  }
+
+  /** Only launchd's starter asks for a direct start (`CommandStarter.kick`), so it alone names a Mac. */
+  private backgroundOn(): NonNullable<CommandNotice["background"]> {
+    return this.options.beside.starter?.kick ? "mac" : "other";
   }
 
   private show(shown: CommandNotice | null): void {
@@ -1583,11 +1660,7 @@ export class BesideWindow {
       this.restart?.settled === false
         ? this.restartingNotice()
         : this.recovering
-          ? {
-              state: "waiting" as const,
-              ending: "not-answering" as const,
-              ...(this.recoveringByWindow ? { byWindow: true as const } : {}),
-            }
+          ? this.recoveringNotice
           : shown;
     this.wanted = shown;
     const was = this.shown;
@@ -1598,6 +1671,7 @@ export class BesideWindow {
       was?.held === notice?.held &&
       was?.byWindow === notice?.byWindow &&
       was?.retries === notice?.retries &&
+      was?.background === notice?.background &&
       JSON.stringify(was?.macStartDiagnostic) === JSON.stringify(notice?.macStartDiagnostic)
     )
       return;

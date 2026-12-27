@@ -69,6 +69,14 @@ export const commandNoticeSchema = z.strictObject({
    */
   retries: z.literal(true).optional(),
   /**
+   * Set once a start this window's own service manager gave the first mate did
+   * not last: it failed, never came, or its runs kept ending before one
+   * welcomed the window. Start it here then runs the first mate in this window
+   * instead of asking for the same start again. `mac` has the line name the
+   * permission macOS keeps for the background.
+   */
+  background: z.enum(["mac", "other"]).optional(),
+  /**
    * Why a start this window asked of macOS ran nothing: launchd's own reason from its log, a log
    * this account cannot read, or `never-ran`, where launchd took the job, was asked to start it
    * directly too and never ran it, which writes no reason (`kickRunAgent`).
@@ -94,16 +102,16 @@ function byWindowLine(notice: CommandNotice): string {
     return notice.ending === "updated"
       ? m.commandNoticeWindowUpdating()
       : m.commandNoticeWindowRestarting();
-  if (notice.macStartDiagnostic?.kind === "never-ran") return m.commandNoticeMacNeverRan();
+  const { macStartDiagnostic: mac } = notice;
+  if (mac?.kind === "never-ran") return m.commandNoticeMacNeverRan();
+  if (mac?.kind === "reason") return m.commandNoticeMacReason({ reason: mac.text });
+  if (mac?.kind === "unreadable") return m.commandNoticeMacLogUnreadable();
+  if (notice.background) return m.commandNoticeWindowBackground();
   if (notice.held) return m.commandNoticeWindowHeld();
   switch (notice.ending) {
     case "updated":
       return m.commandNoticeWindowUpdated();
     case "crashed":
-      if (notice.macStartDiagnostic?.kind === "reason")
-        return m.commandNoticeMacReason({ reason: notice.macStartDiagnostic.text });
-      if (notice.macStartDiagnostic?.kind === "unreadable")
-        return m.commandNoticeMacLogUnreadable();
       return m.commandNoticeWindowCrashed();
     case "not-answering":
       return m.commandNoticeWindowNotAnswering();
@@ -154,6 +162,12 @@ export const COMMAND_NOTICE_WORDS = {
         return "Infinitary started by a command was stopped, so your first mate is not running. Start it here to carry on in this window.";
     }
   },
+  /** Where a Mac keeps the permission that may explain a background start that did not last. */
+  setting: (notice: CommandNotice): string | null =>
+    notice.state === "stopped" &&
+    (notice.background === "mac" || notice.macStartDiagnostic?.kind === "never-ran")
+      ? m.commandNoticeMacSetting()
+      : null,
   get startHere() {
     return m.commandNoticeStartHere();
   },

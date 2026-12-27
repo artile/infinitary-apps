@@ -1992,6 +1992,7 @@
     <string name="commandNoticeMacLogUnreadable">Seu imediato não conseguiu iniciar. Esta conta não pode ler o registro do macOS que pode explicar por quê.</string>
     <string name="commandNoticeMacNeverRan">O macOS foi solicitado a iniciar seu imediato, mas nunca o executou. Inicie-o aqui para executá-lo nesta janela.</string>
     <string name="commandNoticeMacReason">O macOS não conseguiu iniciar seu imediato: %1$s</string>
+    <string name="commandNoticeMacSetting">Talvez o macOS não esteja deixando o Infinitary rodar em segundo plano. Se o Infinitary estiver desativado em Ajustes do Sistema › Geral › Itens de Início, ative-o.</string>
     <string name="commandNoticeNotAnsweringRetry">Seu imediato está em execução, mas não responde. Espere por ele, ou inicie-o aqui para se conectar a ele de novo.</string>
     <string name="commandNoticePrivacy">Confira se há dados privados no registro copiado antes de compartilhar. O rascunho público no GitHub não inclui o registro.</string>
     <string name="commandNoticeRepeat">A reinicialização parou na mesma etapa. Tente iniciar o imediato aqui, nesta janela.</string>
@@ -2023,6 +2024,7 @@
     <string name="commandNoticeTitle">O Infinitary não responde</string>
     <string name="commandNoticeUnreachable">A inicialização terminou, mas esta janela não consegue se conectar. Confira se o software de segurança permite conexões locais do Infinitary.</string>
     <string name="commandNoticeWait">Aguarde. Esta janela vai se conectar automaticamente.</string>
+    <string name="commandNoticeWindowBackground">Seu imediato não conseguiu continuar rodando em segundo plano. Inicie-o aqui para executá-lo nesta janela.</string>
     <string name="commandNoticeWindowCrashed">Seu imediato parou sem dizer por quê e não iniciou de novo. Inicie-o aqui para iniciá-lo de novo.</string>
     <string name="commandNoticeWindowHeld">Algo neste computador parou o Infinitary vezes demais em uma hora, então ele continua parado. Descubra o que o para e depois inicie-o aqui para iniciá-lo de novo.</string>
     <string name="commandNoticeWindowNotAnswering">Seu imediato está em execução, mas não responde. Reinicie-o para pará-lo e iniciá-lo de novo, ou espere por ele.</string>

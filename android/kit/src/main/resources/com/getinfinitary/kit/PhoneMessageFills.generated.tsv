@@ -1644,6 +1644,7 @@ commandNoticeCopy
 commandNoticeMacLogUnreadable		
 commandNoticeMacNeverRan		
 commandNoticeMacReason	reason	
+commandNoticeMacSetting		
 commandNoticeNotAnsweringRetry		
 commandNoticePrivacy		
 commandNoticeRepeat		
@@ -1675,6 +1676,7 @@ commandNoticeTime	seconds,total
 commandNoticeTitle		
 commandNoticeUnreachable		
 commandNoticeWait		
+commandNoticeWindowBackground		
 commandNoticeWindowCrashed		
 commandNoticeWindowHeld		
 commandNoticeWindowNotAnswering		

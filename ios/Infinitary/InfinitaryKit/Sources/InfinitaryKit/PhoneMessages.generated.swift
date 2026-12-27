@@ -1650,6 +1650,7 @@ public enum PhoneMessages {
     public static func `commandNoticeMacLogUnreadable`() -> String { PhoneWords.format("commandNoticeMacLogUnreadable", []) }
     public static func `commandNoticeMacNeverRan`() -> String { PhoneWords.format("commandNoticeMacNeverRan", []) }
     public static func `commandNoticeMacReason`(`reason`: String) -> String { PhoneWords.format("commandNoticeMacReason", [`reason`]) }
+    public static func `commandNoticeMacSetting`() -> String { PhoneWords.format("commandNoticeMacSetting", []) }
     public static func `commandNoticeNotAnsweringRetry`() -> String { PhoneWords.format("commandNoticeNotAnsweringRetry", []) }
     public static func `commandNoticePrivacy`() -> String { PhoneWords.format("commandNoticePrivacy", []) }
     public static func `commandNoticeRepeat`() -> String { PhoneWords.format("commandNoticeRepeat", []) }
@@ -1681,6 +1682,7 @@ public enum PhoneMessages {
     public static func `commandNoticeTitle`() -> String { PhoneWords.format("commandNoticeTitle", []) }
     public static func `commandNoticeUnreachable`() -> String { PhoneWords.format("commandNoticeUnreachable", []) }
     public static func `commandNoticeWait`() -> String { PhoneWords.format("commandNoticeWait", []) }
+    public static func `commandNoticeWindowBackground`() -> String { PhoneWords.format("commandNoticeWindowBackground", []) }
     public static func `commandNoticeWindowCrashed`() -> String { PhoneWords.format("commandNoticeWindowCrashed", []) }
     public static func `commandNoticeWindowHeld`() -> String { PhoneWords.format("commandNoticeWindowHeld", []) }
     public static func `commandNoticeWindowNotAnswering`() -> String { PhoneWords.format("commandNoticeWindowNotAnswering", []) }
@@ -12501,6 +12503,7 @@ extension PhoneWords {
         "commandNoticeMacLogUnreadable": [],
         "commandNoticeMacNeverRan": [],
         "commandNoticeMacReason": ["reason"],
+        "commandNoticeMacSetting": [],
         "commandNoticeNotAnsweringRetry": [],
         "commandNoticePrivacy": [],
         "commandNoticeRepeat": [],
@@ -12532,6 +12535,7 @@ extension PhoneWords {
         "commandNoticeTitle": [],
         "commandNoticeUnreachable": [],
         "commandNoticeWait": [],
+        "commandNoticeWindowBackground": [],
         "commandNoticeWindowCrashed": [],
         "commandNoticeWindowHeld": [],
         "commandNoticeWindowNotAnswering": [],
