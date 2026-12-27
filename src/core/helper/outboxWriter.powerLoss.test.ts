@@ -19,19 +19,23 @@ import { PlacedTasks } from "./placedTasks";
  */
 function powerLossDisk(dir: string) {
   type Inode = { data: string; synced: string };
-  const inodes: Inode[] = [];
-  const names = new Map<string, number>();
-  let lasting = new Map<string, number>();
-  const fds = new Map<number, number | "folder">();
-  const make = (name: string, data: string) => {
-    inodes.push({ data, synced: "" });
-    names.set(name, inodes.length - 1);
-    return inodes.length - 1;
+  const names = new Map<string, Inode>();
+  let lasting = new Map<string, Inode>();
+  const fds = new Map<number, Inode | "folder">();
+  const make = (name: string, data: string): Inode => {
+    const inode = { data, synced: "" };
+    names.set(name, inode);
+    return inode;
+  };
+  const fileAt = (fd: number): Inode => {
+    const at = fds.get(fd);
+    if (!at || at === "folder") throw new Error(`fd ${fd} is no file here`);
+    return at;
   };
   /** A file on disk before the run starts: synced, and its name too. */
   const seed = (name: string, data: string) => {
     fs.writeFileSync(join(dir, name), data);
-    inodes[make(name, data)].synced = data;
+    make(name, data).synced = data;
     lasting = new Map(names);
   };
   const io = {
@@ -39,9 +43,9 @@ function powerLossDisk(dir: string) {
     openSync: (path: fs.PathLike, flags: string, mode?: fs.Mode) => {
       const fd = fs.openSync(path, flags, mode);
       const name = basename(String(path));
+      const found = names.get(name);
       if (String(path) === dir) fds.set(fd, "folder");
-      else if (flags === "w" || !names.has(name)) fds.set(fd, make(name, ""));
-      else fds.set(fd, names.get(name) as number);
+      else fds.set(fd, flags === "w" || !found ? make(name, "") : found);
       return fd;
     },
     writeFileSync: (
@@ -50,23 +54,24 @@ function powerLossDisk(dir: string) {
       options?: fs.WriteFileOptions,
     ) => {
       fs.writeFileSync(target, text, options);
-      if (typeof target === "number") inodes[fds.get(target) as number].data += text;
+      if (typeof target === "number") fileAt(target).data += text;
       else make(basename(String(target)), text);
     },
     ftruncateSync: (fd: number, size?: number) => {
       fs.ftruncateSync(fd, size);
-      const inode = inodes[fds.get(fd) as number];
+      const inode = fileAt(fd);
       inode.data = inode.data.slice(0, size);
     },
     fsyncSync: (fd: number) => {
       fs.fsyncSync(fd);
       const at = fds.get(fd);
       if (at === "folder") lasting = new Map(names);
-      else if (at !== undefined) inodes[at].synced = inodes[at].data;
+      else if (at) at.synced = at.data;
     },
     renameSync: (from: fs.PathLike, to: fs.PathLike) => {
       fs.renameSync(from, to);
-      names.set(basename(String(to)), names.get(basename(String(from))) as number);
+      const moved = names.get(basename(String(from)));
+      if (moved) names.set(basename(String(to)), moved);
       names.delete(basename(String(from)));
     },
   } as unknown as typeof fs;
@@ -75,7 +80,7 @@ function powerLossDisk(dir: string) {
     const found = new Set<string | null>();
     for (const at of new Set([names.get(name), lasting.get(name)])) {
       if (at === undefined) found.add(null);
-      else found.add(inodes[at].synced).add(inodes[at].data);
+      else found.add(at.synced).add(at.data);
     }
     return [...found];
   };
