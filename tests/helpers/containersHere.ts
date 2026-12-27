@@ -1,9 +1,12 @@
-import { mkdirSync, symlinkSync, writeFileSync } from "node:fs";
+import { mkdirSync, realpathSync, symlinkSync, writeFileSync } from "node:fs";
 import { type AddressInfo, createServer } from "node:net";
 import { join, resolve } from "node:path";
 import { inProcess } from "../../src/core/environments/containerDriver";
 import { type Connection, DriverHost } from "../../src/core/environments/driverHost";
-import type { TaskEnvironmentsOptions } from "../../src/core/environments/taskEnvironments";
+import {
+  TaskEnvironments,
+  type TaskEnvironmentsOptions,
+} from "../../src/core/environments/taskEnvironments";
 import { configureGitRoute } from "../../src/core/hostEnv";
 import { ContainerDriver } from "../../worker-environments/drivers/container/driver.ts";
 import { MemoryComputer } from "../worker-environments/memoryRuntime";
@@ -85,4 +88,25 @@ export function gitRouteHere(port: number, key: string): void {
     fetchKey: () => key,
     operationKey: () => ({ file: "", done: () => {} }),
   });
+}
+
+/**
+ * `taskId`'s environment under `root`, open over `containersHere`. The caller
+ * disposes the answer and takes the git route back.
+ */
+export async function openEnvironmentHere(
+  root: string,
+  taskId: string,
+  provider: string | null = null,
+): Promise<TaskEnvironments> {
+  const at = realpathSync(root);
+  const key = join(at, "key");
+  writeFileSync(key, "the-tasks-key\n");
+  // An environment opens only with a git route; opening one here uses no git.
+  gitRouteHere(await freePort(), key);
+  const environments = new TaskEnvironments(containersHere(at, provider).options);
+  const cwd = join(at, taskId, "work");
+  mkdirSync(cwd, { recursive: true });
+  await environments.open({ taskId, runtime: RUNTIME_HERE, cwd, folders: [] });
+  return environments;
 }

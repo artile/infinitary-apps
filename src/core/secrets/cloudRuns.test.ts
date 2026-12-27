@@ -1,16 +1,9 @@
-import { mkdirSync, realpathSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
 import { SECRETS_WORDS } from "@shared/secrets";
 import { afterEach, describe, expect, it } from "vitest";
-import {
-  containersHere,
-  freePort,
-  gitRouteHere,
-  RUNTIME_HERE,
-} from "../../../tests/helpers/containersHere";
+import { openEnvironmentHere } from "../../../tests/helpers/containersHere";
 import { saveEarlierAllow } from "../../../tests/helpers/earlierDecision";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { TaskEnvironments } from "../environments/taskEnvironments";
+import type { TaskEnvironments } from "../environments/taskEnvironments";
 import { configureGitRoute } from "../hostEnv";
 import { SECRET_REQUEST_LIFETIME_MS } from "./requests";
 import {
@@ -50,16 +43,8 @@ afterEach(() => {
 });
 
 async function environmentsAt(provider: string | null) {
-  const root = realpathSync(scratchDir("secrets-cloud-"));
-  const key = join(root, "key");
-  writeFileSync(key, "the-tasks-key\n");
-  // An environment opens only with a git route; nothing here uses git.
-  gitRouteHere(await freePort(), key);
-  const environments = new TaskEnvironments(containersHere(root, provider).options);
+  const environments = await openEnvironmentHere(scratchDir("secrets-cloud-"), TASK, provider);
   opened.push(environments);
-  const cwd = join(root, TASK, "work");
-  mkdirSync(cwd, { recursive: true });
-  await environments.open({ taskId: TASK, runtime: RUNTIME_HERE, cwd, folders: [] });
   return environments;
 }
 
