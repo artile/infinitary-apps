@@ -1268,7 +1268,7 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
 ### By-key closing resolution
 
 A single `tasks` lookup includes `resolution` alongside the report/newest card: closing action, submitted answers, resolved time and stored card, plus an exact `offer` when interaction capture recorded it.
-Both the first mate and crewmates read the same fields.
+Both the first mate and crewmates read the same fields; the first mate's overview says each fact once ("The first mate's overview" below).
 The query view omits a closing card or offer body only when it is identical to the newest `card` body.
 Its action, submitted answers and other closing metadata remain in `resolution`; a differing historical body stays there too.
 The stored resolution is unchanged, and `taskResolutionBody` reads a closing body from its own field or the identical newest body.
@@ -1279,8 +1279,28 @@ The index then also names `resolution` with its whole size and says that field r
 A card body identical to the offer's is not repeated there, and the index says so; a body of drawings alone, whose words are empty, stays markup.
 A reader's body has its words taken from between its marks and marked again with the same fence (`servedBodyWords`).
 When the closing offer's body is the newest card, so `resolution.offer` carries none, the overview keeps `card_words`, that offer's words, at any length while the read fits, and names `card` as the offer's markup, so a reader acting on the captain's choice has what they chose from.
-A record with no longer field and no closing body in markup keeps the original heading and indented JSON byte for byte.
+A crewmate's read of a record with no longer field and no closing body in markup keeps the original heading and indented JSON byte for byte.
 It does not compress and does not cut unique content.
+
+The first mate's overview (`shortOverview`, `src/core/pi/shortOverview.ts`) says each fact once, since the first mate reads hundreds a day and acts on most of them in the same turn.
+It is the same JSON with one field a line and no indentation,
+and every field in it is as the record has it,
+or named with the `field` read that gives it whole,
+or empty and left out;
+`first_tag` stays when it is null,
+which says no tag holds the commit.
+Each time lane of a minute or more reads on one line (`working 3h05m, checks 12m`), and each policy reads as its value, with the direction behind it when there is one.
+`sessions`, `evidence_folder` and `computer` are only named, and so is `card` beside its `card_words`; when that card is the closing offer's body, its line says so.
+In `resolution`,
+the choice,
+the answers and the closing body's words stay whole;
+what the closing card repeats of its offer is said in the offer alone,
+a risk assessment reads as its levels,
+and picture files,
+digests and the app's own ids are left to the field read.
+A decision whose answers are the closing ones says `in resolution` for them.
+A crewmate's command reads the full row and shapes it itself (`docs/axi-commands.md`), so only the first mate's tool asks for this form (`createTasksQueryTool`).
+
 It also carries `card_words`, the newest card's words without its markup (`cardWords`), beside `card`, its markup; for an unsafe data reader the words are taken from the saved body before its marks go around them (`servedNewestWords`).
 `timeline` and `reports` are histories: read with no offset, each answers whole entries, newest first (`renderTaskEntries`, `src/core/pi/taskEntryPages.ts`).
 With `limit` N it gives the N newest entries, fewer where they pass a page; with none, as many of the newest as keep the answer within 8,000 characters (`TASK_ENTRIES_DEFAULT_CHARACTERS`), both as the typed tool gives it and as a shell prints it, and always at least the newest one.
