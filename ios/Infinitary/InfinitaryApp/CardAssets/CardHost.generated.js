@@ -32662,9 +32662,6 @@ ${startersHtml()}`;
   }).refine((reach) => reach.port === void 0 !== (reach.app === void 0));
   m.cardBrowserAllowOnce();
   m.cardBrowserNotNow();
-  m.cardBrowserShowChrome();
-  m.cardBrowserUsePasskey();
-  m.cardBrowserDialogFailed();
   const TASK_BROWSER_BLOCKS = ["local", "private", "insecure"];
   const taskBrowserFactSchema = discriminatedUnion("state", [
     object({
@@ -32973,12 +32970,10 @@ ${startersHtml()}`;
   });
   m.cardBrowserTakeControl();
   m.cardBrowserReturnControl();
-  m.cardBrowserClosePage();
   m.cardBrowserReturnNotice();
   m.cardBrowserRuleAsk();
   m.cardBrowserRuleAutomatic();
   m.taskBrowserStaleAttachment();
-  m.cardBrowserOpenAgain();
   m.taskTabInfo();
   m.taskTabCards();
   m.taskTabActivity();
