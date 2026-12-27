@@ -1373,7 +1373,13 @@ Once the newest round is complete on screen for 15 seconds (a completed reply, o
 A tap anywhere else on a round opens the Conversation sheet at that round, with its medium and large sizes, the page size on an iPad, and Done dismissal.
 Its Everything view draws every round oldest first with day and time marks, the captain's words whole, the first mate's whole replies, a card's tile before each act on it and the card author's answer under a line typed there; scrolling to the top reads the page before (30 rounds a page).
 Its Cards view lists the cards waiting on the captain, newest first and those put aside included, then the cards they answered, each once with their newest act on it.
-A tile opens its card on Home: one on the stage comes forward, one put aside comes back first, and an ended one opens as a past card; once Home showed the card and it left, the Conversation comes back on the view and place it was left at.
+A tile opens its card on Home:
+one on the stage comes forward,
+one put aside comes back first,
+and an ended one opens as a past card;
+once Home showed the card and it left,
+the Conversation comes back on the view and place it was left at,
+unless a call's voice brought another card forward.
 Reading the Conversation sends nothing; with a computer that refuses the read it shows the last turn's two messages and says only those could be read.
 Its component owns messages and photos; the shared shell places it at the foot of Home, or at the top while Apple Pencil is in use on an iPad (the Pencil paragraph under "Native shell").
 A send carries the visible entry’s `visibleCardId`, `pastCardId` or `taskId` through the published conversation request as a hint, never as the message’s topic.

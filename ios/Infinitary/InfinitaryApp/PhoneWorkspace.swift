@@ -39,9 +39,10 @@ extension EnvironmentValues {
     struct RecordShown: Equatable { let task: String; let tabs: [String]; let tab: String }
     var recordShown: RecordShown?
 
-    /// A call's voice moves a card, so what covers Home closes: Settings, Filter, the Conversation, a crewmate's summary and
-    /// a task's record in a sheet. A record in the panel's place covers nothing and stays, except when the voice brings a
-    /// card forward (`forCard`): while a record is open the computer hears of its task and not of the card (`fields`).
+    /// A call's voice moves a card, so what covers Home closes: Settings, Filter, the Conversation, the summary of a
+    /// crewmate or an Activity line, and a task's record in a sheet. A record in the panel's place covers nothing and
+    /// stays, except when the voice brings a card forward (`forCard`): while a record is open the computer hears of its
+    /// task and not of the card (`fields`).
     struct HomeCleared: Equatable { var times = 0; var forCard = false }
     private(set) var homeCleared = HomeCleared()
     func clearHome(forCard: Bool = false) {
@@ -1163,6 +1164,7 @@ struct PhoneActivity: View {
     /// Whether the list follows new lines: true until the reader leaves the bottom, and again once they come back.
     @State private var pinned = true
     @State private var summary: Summary?
+    @Environment(PhoneMessageContext.self) private var messageContext
 
     private struct Summary: Identifiable { let id: Int; let line: ActivityLine }
 
@@ -1193,6 +1195,7 @@ struct PhoneActivity: View {
         .onChange(of: newest) { if pinned { position.scrollTo(edge: .bottom) } }
         // Lines that came while another tab was shown are followed on the way back, too.
         .onAppear { if pinned { position.scrollTo(edge: .bottom) } }
+        .onChange(of: messageContext.homeCleared) { _, _ in summary = nil }
         .sheet(item: $summary) { shown in
             PhoneActivitySummary(line: shown.line, task: task(shown.line.taskKey), project: project(shown.line.taskKey)) {
                 summary = nil
