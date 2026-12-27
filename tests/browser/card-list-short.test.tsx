@@ -130,6 +130,13 @@ test("with the put-aside cards open on a short page, every row can be scrolled t
   expect(unreached(asideRows()), "put-aside rows out of reach").toEqual([]);
 
   console.error("DIAG roomy done", layout());
+  {
+    const first = asideRows().at(-1) as HTMLElement;
+    expect(reach(first)).toBe(9);
+    console.error("DIAG A pressing at roomy");
+    await userEvent.click(page.elementLocator(first), { timeout: 8000 } as never);
+    console.error("DIAG A clicked", JSON.stringify(bridge.requests("inf:cards:minimize")));
+  }
   for (const short of SHORT_PAGES) {
     console.error("DIAG viewport", short.name);
     // Section: on each short page, every waiting and put-aside row comes whole into view.
