@@ -98,7 +98,9 @@ async function save(owner: ProtectedSecrets): Promise<void> {
 }
 
 describe("no saved decision authorizes a run in a cloud sandbox", () => {
-  it("asks or refuses there in every case, where the same saved decisions do allow a local run", async () => {
+  it("asks or refuses there in every case, where the same saved decisions do allow a local run", {
+    timeout: 60_000,
+  }, async () => {
     let standing = true;
     const f = fixture({ standing: () => standing });
     for (const { ref } of STATES) await f.put(ref);

@@ -15,7 +15,12 @@ import { join, relative, resolve } from "node:path";
 import { text } from "node:stream/consumers";
 import type { LoadDemand } from "@shared/load";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { containersHere, RUNTIME_HERE } from "../../../tests/helpers/containersHere";
+import {
+  containersHere,
+  freePort,
+  gitRouteHere,
+  RUNTIME_HERE,
+} from "../../../tests/helpers/containersHere";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { ContainerDriver } from "../../../worker-environments/drivers/container/driver.ts";
 import { carryServices } from "../../../worker-environments/lib/carry.ts";
@@ -69,14 +74,6 @@ afterEach(async () => {
   await new Promise((done) => endpoint.close(done));
 });
 
-async function freePort(): Promise<number> {
-  const server = createServer();
-  await new Promise<void>((done) => server.listen(0, "127.0.0.1", done));
-  const { port } = server.address() as AddressInfo;
-  await new Promise((done) => server.close(done));
-  return port;
-}
-
 const RUNTIME = RUNTIME_HERE;
 
 const hostOf = (stateDir: string, owner: string) => here.hostOf(stateDir, owner);
@@ -128,15 +125,7 @@ describe.skipIf(process.platform === "win32")("a task's container", () => {
 
   beforeEach(async () => {
     relayPort = await freePort();
-    configureGitRoute({
-      endpoint: `http://127.0.0.1:${relayPort}`,
-      helper: "/unused",
-      hosts: () => ["github.com"],
-      resetHosts: () => ["github.com"],
-      taskKey: () => join(root, "key"),
-      fetchKey: () => join(root, "key"),
-      operationKey: () => ({ file: "", done: () => {} }),
-    });
+    gitRouteHere(relayPort, join(root, "key"));
   });
 
   it("runs a command where its shell stood, with its words, output and exit code unchanged", async () => {

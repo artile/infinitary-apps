@@ -1,8 +1,10 @@
 import { mkdirSync, symlinkSync, writeFileSync } from "node:fs";
+import { type AddressInfo, createServer } from "node:net";
 import { join, resolve } from "node:path";
 import { inProcess } from "../../src/core/environments/containerDriver";
 import { type Connection, DriverHost } from "../../src/core/environments/driverHost";
 import type { TaskEnvironmentsOptions } from "../../src/core/environments/taskEnvironments";
+import { configureGitRoute } from "../../src/core/hostEnv";
 import { ContainerDriver } from "../../worker-environments/drivers/container/driver.ts";
 import { MemoryComputer } from "../worker-environments/memoryRuntime";
 
@@ -62,4 +64,25 @@ export function containersHere(root: string, provider: string | null = null) {
     hostOf: hostOf(stateDir, "this-app"),
   };
   return { computer, hostOf, options };
+}
+
+export async function freePort(): Promise<number> {
+  const server = createServer();
+  await new Promise<void>((done) => server.listen(0, "127.0.0.1", done));
+  const { port } = server.address() as AddressInfo;
+  await new Promise((done) => server.close(done));
+  return port;
+}
+
+/** The git route an environment opens with, its relay at `port` and its task's key in `key`; `configureGitRoute(undefined)` takes it back. */
+export function gitRouteHere(port: number, key: string): void {
+  configureGitRoute({
+    endpoint: `http://127.0.0.1:${port}`,
+    helper: "/unused",
+    hosts: () => ["github.com"],
+    resetHosts: () => ["github.com"],
+    taskKey: () => key,
+    fetchKey: () => key,
+    operationKey: () => ({ file: "", done: () => {} }),
+  });
 }
