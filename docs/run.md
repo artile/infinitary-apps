@@ -456,8 +456,11 @@ While the first mate is out of reach the window reads the command's own records 
   since the same start would only end again (issue #2940):
   the start failed or never came,
   a stop signal or a crash ended it before it welcomed the window,
-  or two runs in a row ended that way (`EndedStarts`,
+  or two runs in a row did not last (`EndedStarts`,
   `src/main/endedStarts.ts`).
+  A run that welcomed the window did not last either where it crashed within a minute of its start (`LASTS_MS`);
+  a stop signal after the welcome is left to the run's own count,
+  which keeps it stopped at the third within an hour.
   It lets the service manager's job go first,
   waits until the run that job left lets the data folder go,
   and only then starts the app again with `--start-here`;
@@ -467,7 +470,7 @@ While the first mate is out of reach the window reads the command's own records 
   so two first mates never hold one folder (`leaveBackground`,
   `src/main/besideWindow.ts`).
   Where the job would not go, the app starting again lets it go once it holds the folder (`--let-go-job`).
-  Two runs in a row that ended before they welcomed the window bring the notice up at once, and it stays while the job starts the next.
+  Two runs in a row that did not last bring the notice up at once, and it stays while the job starts the next, until that one welcomes the window.
   The next ordinary launch asks for the background run again.
   Where the window cannot start the command,
   or where the command could not start,

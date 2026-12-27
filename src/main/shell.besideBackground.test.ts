@@ -59,6 +59,42 @@ describe("the window whose background start did not last", () => {
     expect(at.starter.start).not.toHaveBeenCalled();
   }, 15_000);
 
+  // Real launchd starts a killed run again after ten seconds, and each new one welcomes the window
+  // within one: ended seconds later every time, the window only ever offered Quit.
+  it("runs here after two runs welcomed it and crashed within seconds, and not after two that lasted a minute", async () => {
+    const crashedAt = async (livedMs: number) => {
+      const { command, at } = started({ readyMs: 60_000 });
+      void at.shell.start();
+      for (const pid of [58, 59]) {
+        const welcoming = { pid, startedAt: new Date(Date.now() - livedMs).toISOString() };
+        at.command.records = holds(welcoming);
+        const welcomes = command.there.here;
+        await command.open(welcoming).settled();
+        await expect.poll(() => command.there.here, { timeout: 8_000 }).toBe(welcomes + 1);
+        expect(notice(at)).toBeNull();
+        at.command.records = gone;
+        await command.stop();
+        await new Promise((resolve) => setTimeout(resolve, 1_500));
+      }
+      return at;
+    };
+    const [seconds, minute] = await Promise.all([crashedAt(4_000), crashedAt(61_000)]);
+    const kept = { state: "stopped", ending: "crashed", byWindow: true, background: "mac" };
+    expect(notice(seconds)).toEqual(kept);
+    expect(notice(minute)?.state).not.toBe("stopped");
+    // The job's next run is up and has not welcomed the window yet: the button is still there.
+    seconds.command.records = holds(run(60));
+    await new Promise((resolve) => setTimeout(resolve, 1_100));
+    expect(notice(seconds)).toEqual(kept);
+    seconds.starter.stop.mockImplementation(async () => {
+      seconds.command.records = gone;
+      return undefined;
+    });
+    expect(seconds.shell.startHere()).toBe(true);
+    await expect.poll(() => seconds.relaunch.mock.calls).toEqual([[{ startHere: true }]]);
+    expect(seconds.starter.start).not.toHaveBeenCalled();
+  }, 30_000);
+
   // macOS 27.2 stops a run it no longer lets run in the background this way: a stop signal, exit 0.
   it("runs here after a run stopped cleanly by a signal before it welcomed the window", async () => {
     const { at } = started({ readyMs: 60_000 });

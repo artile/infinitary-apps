@@ -1334,8 +1334,9 @@ export class BesideWindow {
     // A start, or Restart it, ends only on a welcome from the run it started, through the door that
     // run opened: never the run replaced, or one started by hand meanwhile.
     this.welcomedOn = this.window.connection();
-    this.endedStarts.startOver(this.welcomedOn?.run ?? null);
     const status = this.options.beside.status();
+    const owned = this.options.beside.ownedRun?.(status) ?? null;
+    this.endedStarts.welcome(sameRun(this.welcomedOn?.run, owned) ? owned : null);
     this.settleRestart(status);
     this.settleStart(status);
     this.restarting = false;
@@ -1536,7 +1537,7 @@ export class BesideWindow {
       this.options.relaunch();
       return;
     }
-    this.endedStarts.read(status, beside.ownedRun?.(status) ?? null);
+    this.endedStarts.read(status, beside.ownedRun?.(status) ?? null, now());
     // Up through the starts still to come, each of which would otherwise take it down: only a
     // welcome does.
     if (beside.starter && this.endedStarts.keepsEnding && !this.window.connection()) {
@@ -1645,7 +1646,7 @@ export class BesideWindow {
     const didNotLast =
       notice?.state === "stopped" &&
       (owesStart(end) || end.ending === "signal") &&
-      (started !== null || this.endedStarts.any);
+      (started !== null || this.endedStarts.endedUnwelcomed);
     // Beside the program this window starts, the notice speaks of the person's first mate.
     this.show(
       notice && beside.starter
