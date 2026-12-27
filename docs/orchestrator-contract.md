@@ -404,7 +404,34 @@ Each input the first mate is served opens with one context, and a context carrie
   `contextDelivery.bounded.test.ts` runs every order of six such events).
   An input sent before the reset and read after that complete context still counts, in read order, so a stale fact it puts back goes again in the next input.
 - **The saved sections.**
-  `project_scopes`, `repos` (by repo id), `crew` (by task id), `computers`, `computer_versions`, `secrets_locked`, `backlog_note`, `backlog` (by project), `firstmate_tasks` (by task id), `open_cards_note`, `open_cards` (by card id), `open_asks_note`, `open_asks_unlisted`, `open_asks` (by ask id), `introduction`, `schedules` (by id), `recent_fleet_outcomes` (by outcome, rolling), `directions`, `saved_knowledge`, `surfaces`, `integrations`, `models_by_intelligence_bucket`, `quota`, `project_filter`, `captain_time_zone`, `captain_language` and `self_source`.
+  `project_scopes`,
+  `repos` (by repo id),
+  `crew` (by task id),
+  `computers`,
+  `own_build_note`,
+  `computer_versions`,
+  `secrets_locked`,
+  `backlog_note`,
+  `backlog` (by project),
+  `firstmate_tasks` (by task id),
+  `open_cards_note`,
+  `open_cards` (by card id),
+  `open_asks_note`,
+  `open_asks_unlisted`,
+  `open_asks` (by ask id),
+  `introduction`,
+  `schedules` (by id),
+  `recent_fleet_outcomes` (by outcome,
+  rolling),
+  `directions`,
+  `saved_knowledge`,
+  `surfaces`,
+  `integrations`,
+  `models_by_intelligence_bucket`,
+  `quota`,
+  `project_filter`,
+  `captain_time_zone`,
+  `captain_language` and `self_source`.
   After a fold, `crew_lines` (by task key), `open_card_lines` (by card id) and `open_ask_lines` (by ask id) hold rows of `crew`, `open_cards` and `open_asks` as lines.
   `secrets_locked` points the first mate to the unlock card only while Secrets remains locked after a Linux start.
   A row carries the time a fact runs from, never an elapsed time, so it changes when its fact does and never with the clock; `as_of` says when the input was read.
@@ -412,6 +439,7 @@ Each input the first mate is served opens with one context, and a context carrie
   `saved_knowledge` says only how much the captain's collection holds, never a saved entry; the first mate searches it when a message needs it (`docs/knowledge.md`, "Knowledge as needed").
 - **The computers it reaches.**
   `computers` is served only while another computer runs work, and `computer_versions` names each computer's running version.
+  The first mate's own line adds its update channel and any newer version offered on it, and `own_build_note` says how to answer from them (`docs/devices.md`, "Running versions in first mate facts").
   A computer added by its address carries `ssh` there, its address and this computer's connection to it, and while any does, `computers` adds the rule for using that reach (`docs/devices.md`, "What the first mate knows of SSH").
 - **The facts of one input.**
   `as_of`, `captain_resolutions`, `thread_activity`, `visible_card_hint`, `about`, `captain_at` and `recovery` belong to the input they ride and are sent whenever they apply.

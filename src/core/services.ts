@@ -1270,12 +1270,14 @@ async function buildServices(
     repos,
   });
   const tagging = startTaskTagger({ ...decisionUses, broadcastEvent });
+  const updateChecker = startHomeUpdateChecker({ host, supervisor, policy });
   // The first mate's allowance line names every computer's accounts; the port is built after it.
   const firstmate = startHomeFirstmate({
     step,
     corrections,
     decisions,
     workDevices,
+    updates: updateChecker,
     computers,
     ownKeyAt: (address) => devices.ownKeyPlacedIn(address),
     homeComputerName: homeName,
@@ -1610,11 +1612,6 @@ async function buildServices(
   });
   // The daily read of each phone's box of letters (docs/phone-push.md, "Letters").
   if (!options.paused) notifier.start();
-  const updateChecker = startHomeUpdateChecker({
-    host,
-    supervisor,
-    policy,
-  });
   // Boot recovery's idle sweep runs on a turn of its own, after the rest of
   // the start above, and the quota's first reading on the turn after it: the
   // gate sweep and cards a reading moves made the first of those stretches

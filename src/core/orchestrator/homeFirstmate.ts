@@ -42,6 +42,7 @@ import type { SettingsStore } from "../storage/settingsStore";
 import type { UsageStore } from "../storage/usageStore";
 import type { KeptJobs } from "../tasks/keptJobs";
 import type { TaskService } from "../tasks/taskService";
+import type { InstalledUpdateChecker } from "../update/updateChecker";
 import type { ProjectChanges } from "../workspace/projectChanges";
 import type { ProjectSetups } from "../workspace/projectSetups";
 import type { RepoRegistry } from "../workspace/repoRegistry";
@@ -71,6 +72,7 @@ export function startHomeFirstmate({
   corrections,
   decisions,
   workDevices,
+  updates,
   computers,
   ownKeyAt,
   homeComputerName,
@@ -129,6 +131,8 @@ export function startHomeFirstmate({
   corrections: Pick<ReturnType<typeof startCorrections>, "cases">;
   decisions: Pick<DecisionModels, "active" | "allowsUse">;
   workDevices: Pick<WorkDevices, "runningVersions">;
+  /** This computer's update checker, for its channel and the version offered on it. */
+  updates: Pick<InstalledUpdateChecker, "known">;
   /** Your devices' computers, for the versions each one runs. */
   computers: Pick<Computers, "list">;
   /** Whether Infinitary let its own key in at an address, which no task's SSH can use. */
@@ -209,6 +213,7 @@ export function startHomeFirstmate({
           name: homeComputerName(),
           ownName: sourceLocation.computer,
           version: host.app.version,
+          update: updates.known(),
         },
         devices: computers.list(),
         running: workDevices.runningVersions(),

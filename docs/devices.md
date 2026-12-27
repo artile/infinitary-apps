@@ -3066,6 +3066,21 @@ The connection's `runningVersions` snapshot includes views and computers on inco
 A disconnected device, or an older client that did not say its app version, has a null version; its contract number is not an app version.
 Distinct live roles or versions on one device keep separate rows rather than picking one as the computer's only running app.
 
+The home's own line also carries `channel`, the update channel its copy follows, and `offered`, the newer version its update checker last found on that channel.
+Both come from `known()` on the home's update checker (`InstalledUpdateChecker`,
+`src/core/update/updateChecker.ts`),
+which reads only what the checker already holds,
+so building a context never asks the release source.
+`offered` is absent when nothing is newer and also before the checker has an answer, such as just after a start or a channel change, so its absence never says the copy is up to date.
+On a Mac whose first mate a command started, the window beside it makes its own checks, so the first mate names an offer only once its own checker has read the channel.
+A copy run from source follows a branch and carries neither.
+`own_build_note` (`OWN_BUILD_NOTE`,
+`src/core/orchestrator/contextComputerRules.ts`) goes with the versions:
+it tells the first mate to answer an ask for something its build does not offer,
+or one naming a page,
+release or version,
+from that line.
+
 ## Built-in Tailscale
 
 The computer app can join the person's Tailscale network as its own device (`infinitary-<computer>`) via a bundled Go helper (`tailscale-helper/`, `tsnet`, BSD-3-Clause) shipped outside `app.asar` beside bundled git (`Contents/Resources/tailscale/`) and started through `hostEnv()`.

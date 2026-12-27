@@ -343,6 +343,36 @@ describe("FirstmateAgent", () => {
     }
   });
 
+  // Intent: the approved plan for outside request #679. Asked about a page that
+  // described what only an alpha held, the first mate checked its installed
+  // version alone, so its own line's channel and offer reach it with the note
+  // that says how to answer from them.
+  it("serves its own build's channel and offered version with the note on answering from them", async () => {
+    let versions: RunningComputerVersion[] | undefined = [
+      {
+        id: "this-mac",
+        name: "Home",
+        role: "home",
+        connected: true,
+        version: "0.8.16",
+        channel: "stable",
+        offered: "0.8.17",
+      },
+    ];
+    const f = setup({ computerVersions: () => versions as RunningComputerVersion[] });
+    try {
+      const served = decodeContext(f.agent.buildContextBlock());
+      expect(served.computer_versions).toEqual(versions);
+      expect(String(served.own_build_note)).toContain(
+        "never say Infinitary cannot when only this build lacks it",
+      );
+      versions = undefined;
+      expect(decodeContext(f.agent.buildContextBlock())).not.toHaveProperty("own_build_note");
+    } finally {
+      await closeFixture(f);
+    }
+  });
+
   // Intent: INF-7554, piece 1 of the approved plan. Asked to restart
   // Infinitary on a computer its own computer reached over SSH, the first
   // mate said it could not; while a computer carries the SSH fact, the

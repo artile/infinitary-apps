@@ -63,7 +63,12 @@ import { cardEmitter } from "./cardEmit";
 import { putOffRefusal } from "./cardPutOff";
 import { firstmateSettleRefusal, firstmateSignOffRefusal } from "./cardSignOff";
 import type { ThreadOwed } from "./cardThreads";
-import { CARD_FILES_RULE, COMPUTERS_RULE, SSH_REACH_RULE } from "./contextComputerRules";
+import {
+  CARD_FILES_RULE,
+  COMPUTERS_RULE,
+  OWN_BUILD_NOTE,
+  SSH_REACH_RULE,
+} from "./contextComputerRules";
 import {
   ContextDelivery,
   type ContextRow,
@@ -1005,6 +1010,7 @@ export class FirstmateContext {
             ].join(" ")
           : undefined,
       ),
+      own_build_note: whole(computerVersions ? OWN_BUILD_NOTE : undefined),
       computer_versions: whole(computerVersions),
       secrets_locked: whole(
         this.options.secretAsks?.restartLocked?.()

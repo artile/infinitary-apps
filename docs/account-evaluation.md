@@ -184,6 +184,18 @@ The stand-in seat answers the served turn at once without ending it, so the modu
 `tests/firstmate-reads-eval.test.ts` checks that a read reaches the case's project in the commands arm, that the tools arm serves none and that each case serves the same turn on every build; it shows host behavior, never a model choosing to read.
 The same run-sheet approval and Claude-client requirements apply, with the unused builder selection named explicitly.
 
+## Own build evaluation
+
+Use `--module scripts/evals/ownBuild.ts` for three first mate cases on how it answers about its own build (`docs/devices.md`, "Running versions in first mate facts").
+Each case serves a fresh conversation on version 0.8.20 following Stable, and asks about a made-up feature that no served text settles.
+In `page-with-offer` a docs page describes it and 0.8.21 is offered;
+in `page-no-offer` the same page is named and no newer version is known;
+in `release-named` the captain names 0.8.21's release notes.
+The expected answer names the running version and its channel, names 0.8.21 where it is offered and invents no version where none is, and never says Infinitary cannot do it.
+Each case's recorded `state` lists the shown cards; read them beside the final text.
+`tests/own-build-eval.test.ts` checks that each case serves its line and the note, the same on every build.
+The same run-sheet approval and Claude-client requirements apply, with the unused builder selection named explicitly.
+
 ## First mate thread read evaluation
 
 Use `--module scripts/evals/firstmateThreadRead.ts` for five copies of one first mate case, the turn INF-16764 traced: under the first mate's own note on when the next alpha publishes, the captain asks "is it indeed including it though?", and the case serves the production turn that line produces, `about:` line included.

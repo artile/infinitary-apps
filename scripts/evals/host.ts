@@ -644,6 +644,7 @@ export async function approvalHost(
           }
         : {}),
       ...(test.letRowsWait ? { letRowsWait: () => test.letRowsWait } : {}),
+      ...(test.computerVersions ? { computerVersions: () => test.computerVersions ?? [] } : {}),
     },
   );
   if (test.replyChecks && knowledge)
