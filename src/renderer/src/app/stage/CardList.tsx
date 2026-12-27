@@ -55,6 +55,10 @@ const ROW_HEIGHT = 44;
 const QUICK_WIDTH = 28 * 2 + 4;
 /** Open, the cards put aside scroll past this many rows, so the waiting rows above keep room. */
 const ASIDE_ROWS_SHOWN = 4;
+/** The "N put aside" line that folds and opens them. */
+const ASIDE_LINE_HEIGHT = 36;
+/** Above and below the waiting rows, `--space-1`: a number, so the rows' least room can count it. */
+const ROWS_PADDING = 4;
 
 /** The note's own acknowledgement, when it is the only thing the card asks. */
 const doneOf = (card: Card) =>
@@ -221,8 +225,13 @@ export function CardList({
         style={{
           display: "grid",
           gridTemplateColumns: LIST_COLUMNS,
-          // The head, the waiting rows, and the fold: only the rows give way.
-          gridTemplateRows: "auto minmax(0, 1fr) auto",
+          // The head, the waiting rows, and the fold. On a page too short for
+          // all of them, the waiting rows keep one row and the opened fold its
+          // line and one row, each scrolling the rest, so neither list shuts
+          // the other out; the room left goes to the fold's rows first.
+          gridTemplateRows: `auto minmax(${entries.length > 0 ? ROW_HEIGHT + ROWS_PADDING * 2 : 0}px, 1fr) ${
+            asideOpen ? `minmax(${ASIDE_LINE_HEIGHT + 1 + ROW_HEIGHT}px, auto)` : "auto"
+          }`,
           columnGap: "var(--space-3)",
           boxSizing: "border-box",
           // The whole surface, its fold included, keeps within the room the
@@ -255,7 +264,7 @@ export function CardList({
             minHeight: 0,
             overflowY: "auto",
             outline: "none",
-            padding: "var(--space-1) 0",
+            padding: `${ROWS_PADDING}px 0`,
           }}
         >
           {entries.map((entry, index) => (
@@ -276,7 +285,12 @@ export function CardList({
         {aside.length > 0 && (
           <div
             data-card-list-aside=""
-            style={{ ...ROWS_OF_COLUMNS, borderTop: "1px solid var(--line-1)" }}
+            style={{
+              ...ROWS_OF_COLUMNS,
+              gridTemplateRows: "auto minmax(0, auto)",
+              minHeight: 0,
+              borderTop: "1px solid var(--line-1)",
+            }}
           >
             <button
               type="button"
@@ -290,7 +304,7 @@ export function CardList({
                 alignItems: "center",
                 gap: "var(--space-2)",
                 width: "100%",
-                height: 36,
+                height: ASIDE_LINE_HEIGHT,
                 padding: "0 var(--space-4)",
                 cursor: "pointer",
                 fontSize: "var(--text-xs)",
