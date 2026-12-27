@@ -343,12 +343,14 @@ describe("the first mate's own close, with a question the captain had seen", () 
     });
     await firstmate.tick();
     expect(drawn(f.supervisor.cards, task.id).map((card) => card.id)).toEqual(["card-charts"]);
-    expect(f.tasks.capture.getAsk("ask-charts")?.answeredAt).toBeNull();
+    const { askEnding } = f.supervisor;
+    const state = () => {
+      const thread = askEnding.thread("ask-charts");
+      return thread && askEnding.state(thread);
+    };
+    expect(state()).toEqual({ kind: "waiting", cardId: "card-charts" });
 
     f.supervisor.pressNote("card-charts");
-    expect(f.tasks.capture.getAsk("ask-charts")).toMatchObject({
-      answeredAt: expect.any(Number),
-      answerCardId: "card-charts",
-    });
+    expect(state()).toEqual({ kind: "accepted", cardId: "card-charts" });
   });
 });
