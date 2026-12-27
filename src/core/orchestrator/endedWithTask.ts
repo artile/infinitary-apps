@@ -14,7 +14,8 @@ type Tasks = Pick<TaskService, "get" | "eventsOfKinds">;
 /** How a closed record ended, as its unanswered question's line says it. */
 function endingOf(record: TaskRecord, data: Record<string, unknown>): TaskEnding {
   const reason = record.closedReason;
-  if (mergingClose(reason)) return { kind: "merged" };
+  // A release counts as a merging close too, and says more than one.
+  if (reason !== "released" && mergingClose(reason)) return { kind: "merged" };
   switch (reason) {
     case "failed":
     case "released":
