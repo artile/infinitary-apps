@@ -125,7 +125,7 @@ export function customReplyRefusal(
 
 /** The typed fact a failed turn's message carries beside its words, if there is one. */
 function turnFacts(error: CustomApiError): Pick<AssistantMessage, "diagnostics"> {
-  const carried = (type: string, details: Record<string, unknown>) => ({
+  const carried = (type: string, details: Record<string, string | boolean>) => ({
     diagnostics: [{ type, timestamp: Date.now(), details }],
   });
   if (error instanceof CustomReplyRefusedError)
