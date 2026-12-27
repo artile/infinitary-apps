@@ -80,7 +80,7 @@ export function questionsEndedWith(
  */
 export function standsForClose(
   ended: EndedCards,
-  tasks: Parameters<typeof reviewedTaskOf>[1] & Pick<TaskService, "get">,
+  tasks: Pick<TaskService, "get">,
   taskId: string,
   answering: boolean,
 ): boolean {
