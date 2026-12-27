@@ -5,6 +5,7 @@ import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performTextInput
 import com.getinfinitary.kit.PhoneRequest
 import com.getinfinitary.kit.PhoneTaskGroup
 import com.getinfinitary.kit.PhoneTaskList
@@ -71,6 +72,7 @@ class RefusalPicturesTest : PhoneScreenFixture() {
     private fun refusedChoice(name: String, dark: Boolean) {
         val computer = StandInComputer()
         inReach(computer, dark = dark)
+        compose.onNodeWithTag("card-reply").performTextInput("Print it at chart size.")
         compose.onNodeWithTag("card-action-publish").performClick()
         answerPress(computer, "inf:cards:act",
             mapOf("refusal" to "This action changed or still waits for other work. Read its current card before confirming."))
