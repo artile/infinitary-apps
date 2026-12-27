@@ -87,6 +87,7 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
     owns: (path) =>
       path === "src/core/browser/addresses.ts" ||
       path === "src/core/browser/destinations.ts" ||
+      path === "src/main/host/pageDocument.ts" ||
       path === "src/main/host/pageProtocol.ts" ||
       path === "src/shared/envSettings.ts",
     readers: [

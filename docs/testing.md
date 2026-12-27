@@ -124,6 +124,7 @@ Record the version, selection reasons, files or parts, required platforms or dev
   Every module `src/core/index.ts` imports selects the tests that start the core through `index.ts`, a hub over `TWO_HOP_IMPORTER_CAP`.
   `src/core/homeMove/outgoingRecord.ts` and `src/core/homeMove/outgoingRun.ts` select the resume and pack tests that drive interrupted copies and the record's packs through move wiring and `OutgoingHomeMove`, beyond two hops.
   What the Chrome engine and its connection guard import,
+  `src/main/host/pageDocument.ts`,
   `src/main/host/pageProtocol.ts`,
   `src/core/browser/addresses.ts`,
   `src/core/browser/destinations.ts` and `src/shared/envSettings.ts`,

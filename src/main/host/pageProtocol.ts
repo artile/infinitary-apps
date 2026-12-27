@@ -30,9 +30,9 @@ import {
   type HostPageStorage,
 } from "@core/host";
 import { TASK_BROWSER_PASTE_MAX } from "@shared/taskBrowser";
+import { furnishDocument, guardDocument, prepareDocument } from "./pageDocument";
 import { focusedField } from "./pageField";
-import { pickerGuard } from "./pageGuard";
-import { answerScript, type Holding, holdPage, holdReady, newHolding } from "./pageHold";
+import { answerScript, type Holding, holdPage, newHolding } from "./pageHold";
 import { inputsBesideStill, takeStill, WATCH_QUALITY } from "./pageStill";
 import { cropPng } from "./pngCrop";
 import { PageFrames, type SessionSend } from "./taskBrowserFrames";
@@ -223,19 +223,6 @@ function isAskKind(kind: string): kind is HostAskKind {
   return (HOST_ASK_KINDS as readonly string[]).includes(kind);
 }
 
-/**
- * Every page draws its dropdowns' lists itself, Chromium's in-page list,
- * rather than as a Mac's own menu: that menu is a window of its own, which
- * closes at once beside a hidden page and is never in the page's pictures
- * (docs/task-browser.md, "The page itself"). The rule sits in a layer and is
- * important, so a site's own styles do not win it back.
- */
-const IN_PAGE_LISTS = `(() => {
-  const sheet = new CSSStyleSheet();
-  sheet.replaceSync("@layer infinitary-lists { select, ::picker(select) { appearance: base-select !important; } }");
-  document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
-})();`;
-
 function textOfArgs(args: { value?: unknown; description?: string }[] | undefined): string {
   return (args ?? [])
     .map((arg) =>
@@ -273,6 +260,12 @@ export type ProtocolPage = {
   clipboard: PageClipboard;
   /** The clipboard the page's browser keeps to itself, where it cannot reach the computer's. */
   ownClipboard?: OwnClipboard;
+  /**
+   * Settles once every window the browser's pages are opening has its guard or
+   * is gone (`OpeningWindows`), which a page that opened one waits for
+   * (`pickerGuard`). Absent in an engine that holds each new window itself.
+   */
+  windowsReady?: () => Promise<unknown>;
 };
 
 /** What a clipboard holds, in the forms a page pastes and copies: the picture is a PNG in base64, and an absent form is empty. */
@@ -325,6 +318,8 @@ export type ProtocolState = {
   holding: Holding;
   /** Each ask let run or still waiting, by its document's session and number. */
   asking: Map<string, { context: number; sessionId?: string; end: () => void }>;
+  /** The last window each session's documents told they opened, by its session ("" for the page's own), until the stop that follows takes it. */
+  opened: Map<string, { context: number; n: number }>;
   /**
    * The dialog each frame holds open, by its session (none for the page's
    * own document): what ends it for the core once it closed, answered or not.
@@ -398,6 +393,7 @@ export function protocolState(
     answerName: `a${randomUUID().replaceAll("-", "")}`,
     holding: newHolding(),
     asking: new Map(),
+    opened: new Map(),
     dialogs: new Map(),
     copying: {
       writes: 0,
@@ -420,55 +416,6 @@ export function protocolState(
 }
 
 /**
- * What every document of the page gets before its own script runs: the
- * guard against the Mac's pickers and passkey prompts, held for the
- * clipboard while the captain holds the browser, the in-page lists, a
- * request for a file brought to the host, the belief that it is in front,
- * and its own frames from other sites attached the same way.
- */
-async function prepareDocument(
-  page: ProtocolPage,
-  state: ProtocolState,
-  sessionId?: string,
-): Promise<void> {
-  const { sendTo } = page;
-  if (sessionId) {
-    await sendTo("Page.enable", {}, sessionId);
-    await sendTo("Runtime.enable", {}, sessionId);
-    await sendTo("DOM.enable", {}, sessionId);
-  }
-  // Chromium holds each pointer move for the page's next frame, and draws a
-  // window that is never shown about once a second on Linux X11 and Windows.
-  // With its overlay domain on it hands over each move as it comes; the
-  // domain needs `DOM.enable` first and draws nothing by itself.
-  await sendTo("Overlay.enable", {}, sessionId);
-  await sendTo("Page.setInterceptFileChooserDialog", { enabled: true }, sessionId);
-  await sendTo("Runtime.addBinding", { name: state.pickerBinding }, sessionId);
-  await sendTo(
-    "Page.addScriptToEvaluateOnNewDocument",
-    {
-      source: pickerGuard(state.pickerBinding, state.answerName, state.holding.key),
-      runImmediately: true,
-    },
-    sessionId,
-  );
-  await holdReady(page, state, sessionId);
-  await sendTo(
-    "Page.addScriptToEvaluateOnNewDocument",
-    { source: IN_PAGE_LISTS, runImmediately: true },
-    sessionId,
-  );
-  // A page nobody looks at is never in front, so it would think it is in
-  // the background: no clipboard, and a site that waits to be looked at.
-  await sendTo("Emulation.setFocusEmulationEnabled", { enabled: true }, sessionId);
-  await sendTo(
-    "Target.setAutoAttach",
-    { autoAttach: true, waitForDebuggerOnStart: true, flatten: true },
-    sessionId,
-  );
-}
-
-/**
  * Hear the events every engine reports the same way: a file request, a
  * picker or passkey the page asked for, a picture, a dialog, the network
  * list, an error and the console. `sessionId` names a frame from another
@@ -488,6 +435,18 @@ export function protocolMessage(
       target: state.frames.targetOf(Number(params.backendNodeId), sessionId),
       multiple: params.mode === "selectMultiple",
     });
+    return true;
+  }
+  if (method === "Debugger.paused") {
+    // The page opened a window (`openWindow` in pageGuard.ts), or its own
+    // script has a `debugger` statement, which waits for nothing else. The
+    // answer goes first: the page has the window only if it came by then.
+    const opened = state.opened.get(sessionId ?? "");
+    state.opened.delete(sessionId ?? "");
+    void Promise.resolve(page.windowsReady?.())
+      .then(() => opened && answerPage(page, state, opened.n, true, opened.context, sessionId))
+      .then(() => sendTo("Debugger.resume", {}, sessionId))
+      .catch(() => undefined);
     return true;
   }
   if (method === "Runtime.bindingCalled" && params.name === state.pickerBinding) {
@@ -531,6 +490,11 @@ export function protocolMessage(
       page.allow({ url: address.join(" "), topLevel: where === "top" && !sessionId, page: maker });
     } else if (payload.startsWith("ask ")) {
       pageAsked(page, state, payload, Number(params.executionContextId), sessionId);
+    } else if (payload.startsWith("opened ")) {
+      state.opened.set(sessionId ?? "", {
+        context: Number(params.executionContextId),
+        n: Number(payload.slice("opened ".length)),
+      });
     } else if (payload.startsWith("done ")) {
       const n = payload.slice("done ".length);
       endAsk(state, `${sessionId ?? ""} ${Number(params.executionContextId)} ${n}`);
@@ -634,6 +598,21 @@ export function protocolMessage(
   return false;
 }
 
+/** Answers what a document's guard told by its number, in that document; one that is gone takes no answer. */
+function answerPage(
+  page: ProtocolPage,
+  state: ProtocolState,
+  n: number,
+  allow: boolean,
+  contextId: number,
+  sessionId: string | undefined,
+): Promise<unknown> {
+  const expression = answerScript(state.answerName, state.holding.key, n, allow);
+  return page
+    .sendTo("Runtime.evaluate", { expression, contextId }, sessionId)
+    .catch(() => undefined);
+}
+
 /**
  * One ask a document's guard sent (`ask <n> <kind> <origin>`): answered yes
  * at once when its site already holds what it asks for, otherwise by the
@@ -662,16 +641,7 @@ function pageAsked(
       state.holding.capturing.add(sessionId ?? "");
       void ended.then(page.grants.letCapture(kind, origin));
     }
-    void page
-      .sendTo(
-        "Runtime.evaluate",
-        {
-          expression: answerScript(state.answerName, state.holding.key, number, allow),
-          contextId: context,
-        },
-        sessionId,
-      )
-      .catch(() => undefined);
+    void answerPage(page, state, number, allow, context, sessionId);
   };
   const answer = (allow: boolean): void => {
     if (allow && kind === "clipboard" && page.ownClipboard) {
@@ -774,25 +744,29 @@ export function endAsks(state: ProtocolState): void {
 }
 
 /**
- * Ready a page's protocol: the domains its events come from, what every
- * document of it gets (`prepareDocument`), and its size.
+ * Ready a page's protocol: what every document of it gets
+ * (`prepareDocument`), the domains its events come from, and its size.
+ * `guarded` hears once its guard is in.
  */
-export async function prepareProtocolPage(page: ProtocolPage, state: ProtocolState): Promise<void> {
+export async function prepareProtocolPage(
+  page: ProtocolPage,
+  state: ProtocolState,
+  guarded: () => void = () => undefined,
+): Promise<void> {
   const send = pageSend(page);
-  await send("Page.enable");
-  await send("Runtime.enable");
+  await guardDocument(page, state);
+  guarded();
   await send("Log.enable");
   // Nothing here reads a request's body, and a large one would come whole in
   // the event that tells of its request. One byte is the least there is: zero
   // means no limit.
   await send("Network.enable", { maxPostDataSize: 1 });
-  await send("DOM.enable");
   // A page's request for a file comes here rather than to a picker of the
   // Mac's, which would attach to the page's window and put it on the
   // desktop with no way to close it (docs/task-browser.md, "A page that asks
   // for a file"); printing and the color picker never open at all. Each
   // frame from another site is prepared the same way as it starts.
-  await prepareDocument(page, state);
+  await furnishDocument(page);
   await layOut(send, state);
 }
 

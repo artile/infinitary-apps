@@ -315,7 +315,10 @@ A page asks for what needs a person's yes through the page guard both engines ad
 The guard holds the page's call and tells the host, which asks the core (`HostPageEvents.onAsk`, a `HostAskKind`, the asking site and a promise that settles when the call ended or its document went), and answers the call in the frame that asked.
 The host answers through the guard's answer function with the key it holds a document with ("Copy"; `answerScript` in `src/main/host/pageHold.ts`), so a page that finds that function and calls it answers nothing, and the guard settles the page's call only with built-ins it kept before the page's own script ran, so a page that replaces `Promise`, `Map` or `Object` methods gets no yes either.
 The key matters most in Chrome's kept profile, where a grant is by site: a page that answered its own ask would get the clipboard, the camera or notifications wherever the captain allowed that site in another browser of the profile.
-A page's `read` or `readText` taken from a window it opened, or from a window that one opened, asks through the page's own guard the same way: the built-in engine gives that window a guard of its own only after the page can reach into it, while Chrome's engine holds each new window until its guard is in (`waitForDebuggerOnStart`).
+A page's `read` or `readText` taken from a window it opened,
+or from a window that one opened,
+asks through the page's own guard the same way,
+and that window has its own guard before the page goes on ("A second page").
 So do a passkey `get` or `create`, the device check and the quiet request's offer taken from such a window, which ask or answer as the page's own would; a window the page opens with `document.open` given three arguments, which the HTML standard makes `window.open`, counts as such a window for each of these.
 The guard reads a camera or microphone request's `audio` and `video` once each, as the browser reads them, and gives the browser a copy holding what it read, so a request that reads differently the second time gets only what was asked about; a `null` or `document.all` track counts as asked for, as the browser counts it.
 The guard reads a passkey request's `mediation` and `publicKey` once each, as the browser reads them, and gives the browser the request with those two fixed to what it read, its other members still the page's own, so a request that reads as no passkey or as the quiet request to the guard reaches the browser as just that; a `publicKey` that is any object, `document.all` included, counts as a passkey request, as the browser counts it.
@@ -343,9 +346,11 @@ since the browser ends them when that document goes:
 `getUserMedia` borrowed from a frame runs the guard of the page it is called on,
 and a copy made with another document's `clone` comes out ended.
 On the built-in engine the permission handler opens a device once for each call the guard asked about and was let run (`AskGrants.takeCapture`), so a call no guard asked about opens none.
-In a window the page opens, that engine runs the page's script before the host reaches the window, so a frame the script makes there has the browser's own functions, which no guard sees.
-Once a page of the browser has opened a window,
-Return control therefore loads again each page of a site that was let use a camera or microphone since the last return (`unfollowedCaptures`,
+A window the page opens has its own guard before the page goes on ("A second page"), which keeps the tracks opened there.
+A track's copy can outlive the window it was made in,
+and only a load ends every track of a document whether or not a guard keeps it.
+So once a page of the browser has opened a window,
+that engine at Return control also loads again each page of a site that was let use a camera or microphone since the last return (`unfollowedCaptures`,
 `src/main/host/taskBrowser.ts`).
 An ask that comes while control is going back is answered no.
 Chrome also ends the tracks itself when the permission is set to denied.
@@ -749,6 +754,27 @@ The new page becomes the current one: the crewmate's next answer says the page o
 With two pages every answer says which page it reads (`page: 2 of 2`) and names the other; `infinitary-browser-axi selectpage` switches, and each page keeps its own refs, refused on the other page with words saying to switch.
 A second page that closes itself, as a bank's check does once answered, or stops working, goes, and the crewmate's commands return to the first; `infinitary-browser-axi closepage 2` closes it, and the first page goes only with the browser.
 A page another page opened is its own hidden window, made the same way as the first (`drivePage`, `src/main/host/taskBrowser.ts`).
+
+A page that opens a window goes on only once that window has its page guard ("A site's asks").
+Chrome's engine holds each new window until its guard is in (`waitForDebuggerOnStart`).
+The built-in engine has no such hold for a window Electron makes, so there the two sides meet:
+
+- the host sends the new window its guard while the engine is still making that window, before anything runs in it (`guardDocument`, `src/main/host/pageDocument.ts`);
+- the page stops at a `debugger` statement in its own guard as soon as it has opened a window (`openWindow`,
+  `src/main/host/pageGuard.ts`),
+  and once every window that browser is opening has its guard or is gone (`OpeningWindows`,
+  `src/main/host/openingWindows.ts`),
+  the host answers the page's guard and lets the page go on.
+
+A window that closes, that the host cannot prepare or whose process ends is gone, so it never keeps the page waiting; the host closes the last two.
+The rest of a new window's setup, such as its size, comes after the page goes on, and the page never waits for the window's address to load.
+The page has the window only once that answer came:
+a window it did not stop for is none to it, as a blocked one is.
+That window stays, with its own guard, and the page can ask for it again by its name.
+A `debugger` statement of the page's own takes the same way through the host and goes on at once unless a window is being opened.
+Opening a window needs 256 KB of the page's stack free for the stop; with less, the page gets the RangeError any call gives it there, and no window.
+Chrome and Edge never take the stop, which hangs a page there.
+In the built-in engine the guard also leaves a page no picture-in-picture window (`documentPictureInPicture`), which Electron closes as it opens.
 
 The captain's view watches the current page, and the card's tab strip names each page Browser and its title ("The view").
 While the captain holds the browser, the captain's pick of a page's tab makes that page current for the captain's input, and for the crewmate's fresh look once the captain hands it back.
@@ -1582,7 +1608,10 @@ The host makes each page (`src/main/host/taskBrowser.ts`, behind `HostTaskBrowse
 - Every page uses an ordinary Chrome user agent, without Infinitary's name and version or Electron's token; reloading and navigating keep it.
   The host sets it on each page through Electron, and makes it Electron's fallback (`app.userAgentFallback`) when the task browser is made, before any page opens.
   A page a website opens loads its first document with the identity its renderer and session start from, since native popup navigation ignores Electron's per-page override (`electron/electron#45897`), so the fallback is what that page shows.
-  The page's protocol does not carry the identity: a command to a page opened without an opener reaches its renderer only after the first document commits, when its first script may already have run.
+  The page's protocol does not carry the identity:
+  once its window is made,
+  a command to a page opened without an opener reaches its renderer only after the first document commits,
+  when its first script may already have run.
   Holding that document until the command answers stalls the page whenever another protocol client, such as Playwright in the journeys, attached to it first.
   The app's own windows show only its own files, so the fallback changes nothing a person sees there.
   A website-opened second page keeps its native navigation, opener and form body, with the ordinary identity in its first request, its first script's `navigator.userAgent` and its first fetch.
@@ -1704,7 +1733,12 @@ It uses its installed browser identity and does not suppress its automation indi
   Chrome holds it at its start until the core lets it in; a page the core refuses runs with every request it makes held, and closes.
   Chrome opens such a page as a tab in its opener's window, or in a window of its own when the site asks for a size, and shows that window while it opens; the host minimizes the window again.
   The host sends every command that prepares a page without waiting for its answer, then lets the page run: Chrome answers some only once the page runs, as for a page a form opens with its answer.
-- The page commands both engines share - the outline, input at a point, a list's option, the pictures and the picture stream, the in-page dropdown rule and the protocol messages the core hears - live in one module (`src/main/host/pageProtocol.ts`).
+- The page commands both engines share - the outline,
+  input at a point,
+  a list's option,
+  the pictures and the picture stream,
+  the in-page dropdown rule and the protocol messages the core hears - live in one module (`src/main/host/pageProtocol.ts`),
+  with what each document gets before its own script runs beside it (`src/main/host/pageDocument.ts`).
 - Chrome's protocol has no way to pick a client certificate, so Chrome asks in its own window, where nobody answers.
 
 ### Google's sign-in
@@ -1832,9 +1866,45 @@ It walks one order of each pair of the engine's moves that commute, a run and a 
 `tests/browser/page-guard-hold.test.ts` runs the same guard, never held, held, held and released, or told to hold by the page itself, across every combination of copy or cut command, its spelling, what is selected, what the page's copy handler does, and a write, through the page's own function, one from a window it opened, one from a window that window opened, or the browser's own command kept from before the guard ran, on a site holding the write grant; the clipboard changes only while the host holds the page, to exactly what Chromium's copy or write puts, and the page's call otherwise answers a refusal.
 `tests/browser/page-guard-read.test.ts` runs the same guard with the host's own answers, no as while the crewmate drives and yes as after Allow once, across `read` and `readText` through the page's own function, one from a window it opened (on the page's clipboard or that window's own), one from a window that window opened, or one from a frame, after the page forged the host's answer, replaced the `Promise`, `Map`, `Object` or array built-ins the guard calls, or shadowed `globalThis` to catch the host's answer, on a site holding the read grant; a no always ends the read as `NotAllowedError`, a yes gets the clipboard's words, and the host hears one ask per read.
 `tests/browser/page-guard-media.test.ts` runs the same guard with the host's own answers on a site holding the camera and microphone grants, with Chromium's stand-in devices, across the camera, the microphone or both, written plainly, as track constraints, as `null` or `document.all`, inherited, or through a getter or proxy that reads differently the second time, and through the page's own `getUserMedia`, one from a frame, or the older callback calls on the page's `Navigator`; the page gets a track only after a yes to an ask naming it, and a request that reads the same each time asks once, for what it wants.
-`tests/browser/page-guard-passkeys.test.ts` runs the same guard with the host's own answers on a page whose tab holds Chromium's virtual authenticator with a passkey for the site, across a passkey sign-in or a new passkey written plainly, inherited, with `document.all` as its `publicKey`, or through a getter, a proxy or a `toString` that reads its `publicKey` or `mediation` differently the second time, the device check and the quiet request's offer, through the page's own function, one from a frame, one from a window it opened, one from a window that window opened, or one from a `document.open` window, each window left without a guard of its own as the built-in engine leaves it until the host reaches it; the authenticator is used only after a yes to a passkey ask, a request that reads the same each time asks once, the device check asks once, and no window offers the quiet request.
+`tests/browser/page-guard-passkeys.test.ts` runs the same guard with the host's own answers on a page whose tab holds Chromium's virtual authenticator with a passkey for the site,
+across a passkey sign-in or a new passkey written plainly,
+inherited,
+with `document.all` as its `publicKey`,
+or through a getter,
+a proxy or a `toString` that reads its `publicKey` or `mediation` differently the second time,
+the device check and the quiet request's offer,
+through the page's own function,
+one from a frame,
+one from a window it opened,
+one from a window that window opened,
+or one from a `document.open` window,
+each window left without a guard of its own,
+so that the page's guard alone answers for it;
+the authenticator is used only after a yes to a passkey ask,
+a request that reads the same each time asks once,
+the device check asks once,
+and no window offers the quiet request.
 `tests/e2e/task-browser-copy.spec.ts` drives the real view, guard and Electron host: a site's copy command is refused on a click behind the crewmate, a drag on the picture while the captain holds the page selects the page's words and lets the site write the clipboard, a right click opens the window's Copy, Paste and Select All and its Select All reaches the page, the captain's press runs the site's copy command in a page reloaded meanwhile, and Return control takes the write and the copy command back; it answers the window's menu itself, its copy command copies with nothing selected, and it never touches the clipboard.
 `tests/e2e/task-browser-asks.spec.ts` drives the real guard and Electron host while the captain holds the page: Allow once lets its notifications through, Not now ends its clipboard read as not allowed, its passkey request ends at once with the row saying why, and Return control takes the permission back.
+`openingWindows.test.ts` holds the built-in engine's wait for a window ("A second page") on the host's own code:
+with up to three windows opened,
+each then guarded,
+closed or its process gone,
+and the page telling of its window and then stopping at any points among them,
+or two windows with a frame of the page stopping too,
+a stopped page is answered and goes on exactly when each window being opened as it stopped is guarded or gone;
+and a page of an engine that holds each new window itself is never stopped.
+`tests/e2e/task-browser-opened-window.spec.ts` drives the real core and host in an Electron of its own (`tests/fixtures/opened-window/entry.ts`),
+since Playwright holds each window of an app it started:
+a window a page's script opens,
+and one opened by a link,
+a form or a script at an address on the site or another one,
+has its guard,
+and so has a frame inside it,
+by the time any page's script reads them,
+a page gets no window it did not stop for,
+and the page goes on when the window closes or cannot be prepared,
+and past a `debugger` statement of its own.
 `tests/e2e/task-browser-frames.spec.ts` drives the real core and Electron host on a page whose form sits in a frame from another site: the frame reads under its site's line, the crewmate types into its field and sends it with Enter, the page believes it is in front, and a passkey request in the frame ends as not allowed before a second passes on the frame's own clock, with its notice.
 `wheelScroll.test.ts` holds that a wheel does not return until that scroller's scroll has ended, and that a page already at that edge does not wait.
 `tests/e2e/task-browser-actions.spec.ts` exercises the real core delegate and Electron host in the hermetic launcher: hover reveals a menu, two fields hold their values, real pointer input drops an item, edge scrolls reach their content, and a crop photographs one element.
