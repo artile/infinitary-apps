@@ -100,16 +100,21 @@ export class EndedCards {
     return kept;
   }
 
-  /** The card stands in for the closing note that answers the captain's message. */
-  answer(id: string): void {
+  /** The card stands in for its task's closing note, which would have answered the captain's message (`answering`). */
+  standIn(id: string, answering: boolean): void {
     const card = this.cards.get(id);
     if (!card?.ended) return;
-    const ended = { ...card.ended, answers: true as const };
+    const ended = {
+      ...card.ended,
+      note: true as const,
+      ...(answering ? { answers: true as const } : {}),
+    };
     this.store.markEnded(id, ended);
     this.cards.set(id, { ...card, ended });
+    this.open.scheduleBroadcast();
   }
 
-  /** The cards standing in for a closing note, each shaped as the note it stands in for. */
+  /** The cards standing in for a closing note that answers the captain's message, each shaped as the note it stands in for. */
   answers(): Card[] {
     return [...this.cards.values()].flatMap((card) =>
       card.ended?.answers ? [{ ...card, answering: true, actions: [] }] : [],

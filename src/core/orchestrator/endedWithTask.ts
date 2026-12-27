@@ -85,12 +85,12 @@ export function questionsEndedWith(
 
 /**
  * Whether a question the task's last close left marked ended stands in for
- * its closing note, so one ending never leaves two cards. When that note
- * would have answered the captain's message (`answering`), the newest such
- * card answers it in its place.
+ * its closing note, so one ending never leaves two cards. The newest such card
+ * takes the note's place: it notifies as the note would, and answers the
+ * captain's message when the note would have (`answering`).
  */
 export function standsForClose(
-  ended: Pick<EndedCards, "values" | "answer">,
+  ended: Pick<EndedCards, "values" | "standIn">,
   tasks: Pick<TaskService, "get">,
   taskId: string,
   answering: boolean,
@@ -105,7 +105,7 @@ export function standsForClose(
         (card.taskId === taskId || reviewedTaskOf(card, tasks) === taskId),
     )
     .toSorted((a, b) => b.createdAt - a.createdAt)[0];
-  if (newest && answering) ended.answer(newest.id);
+  if (newest) ended.standIn(newest.id, answering);
   return newest !== undefined;
 }
 

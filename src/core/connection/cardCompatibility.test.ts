@@ -1264,6 +1264,7 @@ describe("a card the app ended", () => {
     ended: {
       by: "host",
       at: 2,
+      note: true,
       line: "INF-12 failed before you answered, so nothing here was done.",
       said: { m: "cardEndedTaskFailed", a: { task: "INF-12" } },
     },
@@ -1298,6 +1299,7 @@ describe("a card the app ended", () => {
     const [listed] = legacyCardSnapshot([card], { ...reads, endedByApp: false }) as Card[];
     for (const older of [listed, pushed(false)]) {
       expect(olderEnder.parse(older?.ended?.by)).toBe("firstmate");
+      expect(older?.ended).not.toHaveProperty("note");
       expect(older?.ended?.line).toBe(
         "INF-12 failed before you answered, so nothing here was done.",
       );

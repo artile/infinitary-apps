@@ -8,6 +8,7 @@
  * CrewSupervisor, ends the task one way the app can, and reads the stack the
  * views draw.
  */
+import { cardPlaceWords } from "@shared/cardPlace";
 import type { Card, CardAction } from "@shared/cards";
 import { ENDED_CLOSE_LABEL } from "@shared/endedCard";
 import { dropReviewKeys } from "@shared/recordDrop";
@@ -25,6 +26,7 @@ import {
 } from "../../../tests/helpers/crewHarness";
 import * as firstmate from "../../../tests/helpers/firstmateHarness";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
+import { CardNotifier } from "../notifications";
 import type { TaskDelivery } from "../storage/taskRecords";
 import { seedTask } from "../tasks/seedTask";
 import type { CardService } from "./cardService";
@@ -175,6 +177,25 @@ describe("a question the captain had seen, when its task ends", () => {
       expect(up()).not.toContain(id);
       expect(up()).toHaveLength(--left);
     }
+  });
+
+  // The rule is about each question the captain had seen, not one for each task.
+  it("keeps every question they had seen, each closed on its own, and none they had not", async () => {
+    const h = await asked();
+    for (const id of ["card-berths", "card-unseen"])
+      h.stack.put(cardOn(h.taskId, { id, title: `${id}?`, createdAt: Date.now() + 5 }));
+    see(h.stack, "card-berths");
+    await h.supervisor.steer.steerCrewmate(h.taskId, "Check the charts once more.");
+    await tick();
+    h.crewmate.failPrompt("the model's connection ended");
+    await tick();
+
+    const up = () => h.stack.ended.stack().map((card) => card.id);
+    expect(up().sort()).toEqual(["card-berths", h.cardId].sort());
+    h.supervisor.pressNote("card-berths");
+    expect(up()).toEqual([h.cardId]);
+    h.supervisor.pressNote(h.cardId);
+    expect(up()).toEqual([]);
   });
 });
 
@@ -330,6 +351,65 @@ describe("the first mate's own close, with a question the captain had seen", () 
       ]);
     },
   );
+
+  // The closing note told a person who was away; the review of this change found its stand-in silent.
+  it("notifies once in the closing note's place, on the newest of two questions", async () => {
+    const { f, task, call } = await seat();
+    const { cards } = f.supervisor;
+    cards.put(
+      cardOn(task.id, { id: "card-berths", title: "Which berths?", createdAt: Date.now() + 5 }),
+    );
+    see(cards, "card-berths");
+    const show = vi.fn();
+    const notifier = new CardNotifier({ enabled: () => true, focused: () => false, show });
+    notifier.observe(cards.ended.stack());
+    await call("settle_task", {
+      mode: "discard",
+      confirm: true,
+      closing_sentence: "You no longer want it.",
+    });
+    await firstmate.tick();
+    notifier.observe(cards.ended.stack());
+    notifier.observe(cards.ended.stack());
+    expect(
+      drawn(cards, task.id)
+        .map((card) => card.id)
+        .sort(),
+    ).toEqual(["card-berths", "card-charts"]);
+    expect(show.mock.calls).toEqual([
+      [
+        {
+          kind: "card",
+          cardId: "card-berths",
+          title: "Ended",
+          body: `Which berths?\n${task.key} was dropped before you answered, so nothing here was done. Your first mate: “You no longer want it.”`,
+        },
+      ],
+    ]);
+  });
+
+  it("tells the first mate a reply under it is about a question nobody answered, not one its author withdrew", async () => {
+    const { f, call } = await seat();
+    await call("settle_task", {
+      mode: "discard",
+      confirm: true,
+      closing_sentence: "You no longer want it.",
+    });
+    await firstmate.tick();
+    f.supervisor.cardActions.replyToCard("card-charts", "Please make it public after all.");
+    await vi.waitFor(() =>
+      expect(f.session.prompts.at(-1)).toContain("Please make it public after all."),
+    );
+    const { about } = firstmate.decodeContext(f.session.prompts.at(-1) as string);
+    expect(about).toContain(
+      "its task closed before the captain answered, so nothing on it was done",
+    );
+    expect(about).not.toContain("its author ended it");
+    const place = f.supervisor.cards.place("card-charts");
+    expect(place && cardPlaceWords(place, String)).toContain(
+      "its task closed before the captain answered, so nothing on it was done",
+    );
+  });
 
   it("answers the message its closing note would have answered, on Close and not before", async () => {
     const { f, task, call } = await seat();

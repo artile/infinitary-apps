@@ -1201,7 +1201,8 @@ describe("the phone sender beside a window that has the focus", () => {
           openAsThePhone(phone.key, phonePushRelayRequestSchema.parse(JSON.parse(post.body)).sealed)
             .cardId,
       );
-    return { someoneHere, arrive, pushed };
+    const show = (cards: Card[]) => notifier.observe(cards);
+    return { someoneHere, arrive, pushed, show };
   }
 
   it("pushes at once when its own program reads nobody, and holds while it reads someone", () => {
@@ -1214,6 +1215,21 @@ describe("the phone sender beside a window that has the focus", () => {
     expect(pushed()).toEqual(["card-nobody-at-the-window"]);
     someoneHere.own(false);
     expect(pushed()).toEqual(["card-nobody-at-the-window", "card-someone-at-the-window"]);
+  });
+
+  it("holds an ended card standing in for its task's closing note until nobody is there, and drops one closed meanwhile", () => {
+    const { someoneHere, pushed, show } = focusedNotifiers();
+    const ended = (id: string) =>
+      stageCard(id, {
+        seen: true,
+        ended: { by: "host", note: true, at: 2, line: "INF-12 was dropped before you answered." },
+      });
+    someoneHere.own(true);
+    show([ended("card-closed-there"), ended("card-left-up")]);
+    show([ended("card-left-up")]);
+    expect(pushed()).toEqual([]);
+    someoneHere.own(false);
+    expect(pushed()).toEqual(["card-left-up"]);
   });
 
   it("stays quiet while focused where its own program reads nothing", () => {

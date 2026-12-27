@@ -34,9 +34,13 @@ export const cardEndedSchema = z.object({
    */
   said: saidSchema.optional(),
   /**
-   * The card stands in for the closing note that would have answered the
-   * captain's message, so its Close answers it. Saved on the row only: the
-   * stack the views draw leaves it out.
+   * The card stands in for its task's closing note, so it notifies once as
+   * that note would (`CardNotifier`).
+   */
+  note: z.literal(true).optional(),
+  /**
+   * That note would have answered the captain's message, so the card's Close
+   * answers it. Saved on the row only: the stack the views draw leaves it out.
    */
   answers: z.literal(true).optional(),
 });

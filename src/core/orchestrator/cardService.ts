@@ -962,7 +962,7 @@ export class CardService {
       open: (cardId) => this.cards.get(cardId),
       hold: (card) => this.stage.of(card),
       holder: (cardId) => this.runs.showing(cardId),
-      ended: (cardId) => this.ended.has(cardId),
+      ended: (cardId) => this.ended.get(cardId)?.ended,
     });
   }
 

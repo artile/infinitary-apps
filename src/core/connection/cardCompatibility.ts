@@ -791,7 +791,8 @@ function askedFor(asked: unknown, readsAskedReplied: boolean): unknown {
  */
 function endedFor(ended: unknown, reads: CardReads): unknown {
   if (reads.endedByApp || (ended as { by?: unknown } | undefined)?.by !== "host") return ended;
-  return { ...(ended as object), by: "firstmate" };
+  const { note: _note, ...plain } = ended as Record<string, unknown>;
+  return { ...plain, by: "firstmate" };
 }
 
 /**

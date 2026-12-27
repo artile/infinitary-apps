@@ -886,9 +886,11 @@ export class FirstmateContext {
           "; when their words ask to see this card later, however put, pass puts_off with that reply naming the moment: the same card comes back then, so never promise to raise it yourself"
         : "";
     // i18n-exempt: the about line, served only to the first mate's model
-    const endedGuide = aboutCard?.ended
-      ? "; its author ended it, and it stays on the captain's screen marked ended"
-      : "";
+    const endedGuide = !aboutCard?.ended
+      ? ""
+      : aboutCard.ended.by === "host"
+        ? "; its task closed before the captain answered, so nothing on it was done, and it stays on the captain's screen marked ended"
+        : "; its author ended it, and it stays on the captain's screen marked ended";
     const answerGuide =
       asked !== undefined
         ? ` as message ${asked}; answer it with an ${seatTool("emit_card")} reply on this id naming answers_message ${asked}, since your closing words alone leave it open; when your reads leave its question open, start the read that settles it first (a steer's response_context names this card and message), and that reply says what you started${signOffGuide}${settleGuide}${putOffGuide}`

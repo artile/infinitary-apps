@@ -1501,6 +1501,7 @@ the saved row keeps `ended.answers`,
 the message waits on it as it would on the note,
 and Close answers it as the note's Got it does.
 Close otherwise tells nobody.
+The newest one also notifies once, as the note would, with its ended line as the words (`ended.note`, `CardNotifier`).
 
 ## A card places the gate
 
