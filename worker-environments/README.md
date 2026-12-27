@@ -99,7 +99,7 @@ When its input ends, a driver finishes the requests it has begun and exits, and 
 
 | Method | Takes | Returns |
 | --- | --- | --- |
-| `initialize` | The caller's protocol version | The driver's name, version, platforms, isolation and capabilities |
+| `initialize` | The caller's protocol version | The driver's name, version, provider, platforms, isolation and capabilities |
 | `environment/create` | The caller's id and a spec | The environment |
 | `environment/get` | An id | The environment |
 | `environment/list` | An owner | That owner's environments |
@@ -115,6 +115,7 @@ An answer to `initialize`:
 {
   "protocolVersion": "0.1",
   "driver": { "name": "docker", "version": "0.1.0" },
+  "provider": null,
   "platforms": [{ "os": "linux", "arch": "amd64" }],
   "isolation": "container",
   "capabilities": {
@@ -131,6 +132,10 @@ An answer to `initialize`:
   }
 }
 ```
+
+`provider` says whose machines the environments run on, by the name a person knows, such as `E2B`.
+It is `null` when they run on the computer the driver runs on.
+What a command receives in an environment with a provider reaches that provider's machine, so an orchestrator should name the provider when it asks for consent, and a driver must never answer `null` for one.
 
 An answer to `environment/create`:
 

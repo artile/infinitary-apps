@@ -185752,6 +185752,149 @@ var PhoneCardCatalog = (function(exports) {
     }
     return `This request is no longer waiting. Check its current result in Secrets.`;
   }
+  function secretsApprovalInside() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يعمل داخل`;
+      case "cs":
+        return `Běží uvnitř`;
+      case "de":
+        return `Läuft in`;
+      case "es":
+        return `Se ejecuta en`;
+      case "fr":
+        return `S’exécute dans`;
+      case "ja":
+        return `実行場所`;
+      case "ko":
+        return `실행 위치`;
+      case "pl":
+        return `Działa w`;
+      case "pt-BR":
+        return `Roda em`;
+      case "ru":
+        return `Выполняется в`;
+      case "vi":
+        return `Chạy trong`;
+      case "zh-Hans":
+        return `运行位置`;
+      case "zh-Hant":
+        return `執行位置`;
+      case "en-XA":
+        return `[Ŕûñš îñšîðé ~~~~]`;
+      case "ar-XB":
+        return `‮Runs inside‬`;
+    }
+    return `Runs inside`;
+  }
+  function secretsApprovalInsideCloudMany(input) {
+    const provider = input.provider;
+    switch (currentLanguage()) {
+      case "ar":
+        return `جهاز المهمة الخاص لدى ${provider}، لذا تغادر الأسرار حواسيبك. يُطلب هذا في كل مرة.`;
+      case "cs":
+        return `Vlastní stroj úkolu u poskytovatele ${provider}, takže tajné údaje opustí vaše počítače. Ptáme se pokaždé.`;
+      case "de":
+        return `Die eigene Maschine der Aufgabe bei ${provider}, die Geheimnisse verlassen also deine Computer. Danach wird jedes Mal gefragt.`;
+      case "es":
+        return `La máquina propia de la tarea en ${provider}, así que los secretos salen de tus computadoras. Esto se pregunta cada vez.`;
+      case "fr":
+        return `La machine propre à la tâche chez ${provider} : les secrets quittent donc vos ordinateurs. La question est posée à chaque fois.`;
+      case "ja":
+        return `${provider} にあるこのタスク専用のマシン。これらのシークレットはあなたのコンピューターの外に出ます。毎回確認します。`;
+      case "ko":
+        return `${provider}에 있는 이 작업 전용 머신이라서 이 비밀 정보들이 내 컴퓨터 밖으로 나가요. 매번 물어봐요.`;
+      case "pl":
+        return `Własna maszyna zadania u dostawcy ${provider}, więc sekrety opuszczają Twoje komputery. Pytanie pojawia się za każdym razem.`;
+      case "pt-BR":
+        return `A máquina própria da tarefa em ${provider}, então os segredos saem dos seus computadores. Isso é perguntado toda vez.`;
+      case "ru":
+        return `Собственная машина задачи у провайдера ${provider}, поэтому секреты покидают ваши компьютеры. Вопрос задаётся каждый раз.`;
+      case "vi":
+        return `Máy riêng của tác vụ tại ${provider}, nên các bí mật rời khỏi các máy tính của bạn. Việc này được hỏi mỗi lần.`;
+      case "zh-Hans":
+        return `此任务在 ${provider} 上的专用机器，因此这些机密会离开你的电脑。每次都会询问。`;
+      case "zh-Hant":
+        return `此任務在 ${provider} 上的專用機器，因此這些機密會離開你的電腦。每次都會詢問。`;
+      case "en-XA":
+        return `[Ţĥé ţášķ’š öŵñ ɱáçĥîñé áţ ${provider}, šö ţĥé šéçŕéţš ļéáṽé ýöûŕ çöɱþûţéŕš. Ţĥîš îš ášķéð éṽéŕý ţîɱé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The task’s own machine at ‬${provider}‮, so the secrets leave your computers. This is asked every time.‬`;
+    }
+    return `The task’s own machine at ${provider}, so the secrets leave your computers. This is asked every time.`;
+  }
+  function secretsApprovalInsideCloudOne(input) {
+    const provider = input.provider;
+    switch (currentLanguage()) {
+      case "ar":
+        return `جهاز المهمة الخاص لدى ${provider}، لذا يغادر السر حواسيبك. يُطلب هذا في كل مرة.`;
+      case "cs":
+        return `Vlastní stroj úkolu u poskytovatele ${provider}, takže tajný údaj opustí vaše počítače. Ptáme se pokaždé.`;
+      case "de":
+        return `Die eigene Maschine der Aufgabe bei ${provider}, das Geheimnis verlässt also deine Computer. Danach wird jedes Mal gefragt.`;
+      case "es":
+        return `La máquina propia de la tarea en ${provider}, así que el secreto sale de tus computadoras. Esto se pregunta cada vez.`;
+      case "fr":
+        return `La machine propre à la tâche chez ${provider} : le secret quitte donc vos ordinateurs. La question est posée à chaque fois.`;
+      case "ja":
+        return `${provider} にあるこのタスク専用のマシン。シークレットはあなたのコンピューターの外に出ます。毎回確認します。`;
+      case "ko":
+        return `${provider}에 있는 이 작업 전용 머신이라서 비밀 정보가 내 컴퓨터 밖으로 나가요. 매번 물어봐요.`;
+      case "pl":
+        return `Własna maszyna zadania u dostawcy ${provider}, więc sekret opuszcza Twoje komputery. Pytanie pojawia się za każdym razem.`;
+      case "pt-BR":
+        return `A máquina própria da tarefa em ${provider}, então o segredo sai dos seus computadores. Isso é perguntado toda vez.`;
+      case "ru":
+        return `Собственная машина задачи у провайдера ${provider}, поэтому секрет покидает ваши компьютеры. Вопрос задаётся каждый раз.`;
+      case "vi":
+        return `Máy riêng của tác vụ tại ${provider}, nên bí mật rời khỏi các máy tính của bạn. Việc này được hỏi mỗi lần.`;
+      case "zh-Hans":
+        return `此任务在 ${provider} 上的专用机器，因此该机密会离开你的电脑。每次都会询问。`;
+      case "zh-Hant":
+        return `此任務在 ${provider} 上的專用機器，因此該機密會離開你的電腦。每次都會詢問。`;
+      case "en-XA":
+        return `[Ţĥé ţášķ’š öŵñ ɱáçĥîñé áţ ${provider}, šö ţĥé šéçŕéţ ļéáṽéš ýöûŕ çöɱþûţéŕš. Ţĥîš îš ášķéð éṽéŕý ţîɱé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The task’s own machine at ‬${provider}‮, so the secret leaves your computers. This is asked every time.‬`;
+    }
+    return `The task’s own machine at ${provider}, so the secret leaves your computers. This is asked every time.`;
+  }
+  function secretsApprovalInsideLocal(input) {
+    const name = input.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `حاوية ${name} الخاصة بالمهمة`;
+      case "cs":
+        return `Vlastní kontejner úkolu v ${name}`;
+      case "de":
+        return `Der eigene ${name}-Container der Aufgabe`;
+      case "es":
+        return `El contenedor de ${name} propio de la tarea`;
+      case "fr":
+        return `Le conteneur ${name} propre à la tâche`;
+      case "ja":
+        return `このタスク専用の ${name} コンテナ`;
+      case "ko":
+        return `이 작업 전용 ${name} 컨테이너`;
+      case "pl":
+        return `Własny kontener ${name} tego zadania`;
+      case "pt-BR":
+        return `O contêiner ${name} próprio da tarefa`;
+      case "ru":
+        return `Собственный контейнер задачи в ${name}`;
+      case "vi":
+        return `Container ${name} riêng của tác vụ`;
+      case "zh-Hans":
+        return `此任务自己的 ${name} 容器`;
+      case "zh-Hant":
+        return `此任務自己的 ${name} 容器`;
+      case "en-XA":
+        return `[Ţĥé ţášķ’š öŵñ ${name} çöñţáîñéŕ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The task’s own ‬${name}‮ container‬`;
+    }
+    return `The task’s own ${name} container`;
+  }
   function secretsApprovalKeepMany() {
     switch (currentLanguage()) {
       case "ar":
@@ -362154,6 +362297,10 @@ var PhoneCardCatalog = (function(exports) {
     secretsApprovalConfirmTask,
     secretsApprovalGoesIn,
     secretsApprovalGone,
+    secretsApprovalInside,
+    secretsApprovalInsideCloudMany,
+    secretsApprovalInsideCloudOne,
+    secretsApprovalInsideLocal,
     secretsApprovalKeepMany,
     secretsApprovalKeepOne,
     secretsApprovalListAllows,
@@ -371453,6 +371600,10 @@ var PhoneCardCatalog = (function(exports) {
     "secretsApprovalConfirmTask": [],
     "secretsApprovalGoesIn": [],
     "secretsApprovalGone": [],
+    "secretsApprovalInside": [],
+    "secretsApprovalInsideCloudMany": ["provider"],
+    "secretsApprovalInsideCloudOne": ["provider"],
+    "secretsApprovalInsideLocal": ["name"],
     "secretsApprovalKeepMany": [],
     "secretsApprovalKeepOne": [],
     "secretsApprovalListAllows": [],
@@ -380757,6 +380908,10 @@ var PhoneCardCatalog = (function(exports) {
     secretsApprovalConfirmTask,
     secretsApprovalGoesIn,
     secretsApprovalGone,
+    secretsApprovalInside,
+    secretsApprovalInsideCloudMany,
+    secretsApprovalInsideCloudOne,
+    secretsApprovalInsideLocal,
     secretsApprovalKeepMany,
     secretsApprovalKeepOne,
     secretsApprovalListAllows,

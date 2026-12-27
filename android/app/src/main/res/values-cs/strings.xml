@@ -7381,6 +7381,10 @@
     <string name="secretsApprovalConfirmTask">Povolit programu, který zobrazuje aplikace Infinitary, používat tyto tajné údaje po zbytek jeho úkolu.</string>
     <string name="secretsApprovalGoesIn">předá se jako</string>
     <string name="secretsApprovalGone">Tento požadavek už nečeká. Jeho aktuální výsledek najdete v Tajných údajích.</string>
+    <string name="secretsApprovalInside">Běží uvnitř</string>
+    <string name="secretsApprovalInsideCloudMany">Vlastní stroj úkolu u poskytovatele %1$s, takže tajné údaje opustí vaše počítače. Ptáme se pokaždé.</string>
+    <string name="secretsApprovalInsideCloudOne">Vlastní stroj úkolu u poskytovatele %1$s, takže tajný údaj opustí vaše počítače. Ptáme se pokaždé.</string>
+    <string name="secretsApprovalInsideLocal">Vlastní kontejner úkolu v %1$s</string>
     <string name="secretsApprovalKeepMany">Co je přijme, si je může ponechat.</string>
     <string name="secretsApprovalKeepOne">Co ho přijme, si ho může ponechat.</string>
     <string name="secretsApprovalListAllows">Na co se povolení vztahuje</string>

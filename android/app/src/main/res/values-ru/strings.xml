@@ -7381,6 +7381,10 @@
     <string name="secretsApprovalConfirmTask">Разрешить показанной в Infinitary программе использовать эти секреты до конца её задачи.</string>
     <string name="secretsApprovalGoesIn">передаётся как</string>
     <string name="secretsApprovalGone">Этот запрос больше не ждёт. Проверьте его текущий результат в Секретах.</string>
+    <string name="secretsApprovalInside">Выполняется в</string>
+    <string name="secretsApprovalInsideCloudMany">Собственная машина задачи у провайдера %1$s, поэтому секреты покидают ваши компьютеры. Вопрос задаётся каждый раз.</string>
+    <string name="secretsApprovalInsideCloudOne">Собственная машина задачи у провайдера %1$s, поэтому секрет покидает ваши компьютеры. Вопрос задаётся каждый раз.</string>
+    <string name="secretsApprovalInsideLocal">Собственный контейнер задачи в %1$s</string>
     <string name="secretsApprovalKeepMany">Получатель может их сохранить.</string>
     <string name="secretsApprovalKeepOne">Получатель может его сохранить.</string>
     <string name="secretsApprovalListAllows">Что охватывает разрешение</string>

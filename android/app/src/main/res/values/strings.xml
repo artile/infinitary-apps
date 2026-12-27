@@ -6909,6 +6909,10 @@
     <string name="secretsApprovalConfirmTask">Allow the program shown in Infinitary to use these secrets for the rest of its task.</string>
     <string name="secretsApprovalGoesIn">goes in as</string>
     <string name="secretsApprovalGone">This request is no longer waiting. Check its current result in Secrets.</string>
+    <string name="secretsApprovalInside">Runs inside</string>
+    <string name="secretsApprovalInsideCloudMany">The task’s own machine at %1$s, so the secrets leave your computers. This is asked every time.</string>
+    <string name="secretsApprovalInsideCloudOne">The task’s own machine at %1$s, so the secret leaves your computers. This is asked every time.</string>
+    <string name="secretsApprovalInsideLocal">The task’s own %1$s container</string>
     <string name="secretsApprovalKeepMany">What receives them can keep them.</string>
     <string name="secretsApprovalKeepOne">What receives it can keep it.</string>
     <string name="secretsApprovalListAllows">What allowing covers</string>

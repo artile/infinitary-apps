@@ -6673,6 +6673,10 @@
     <string name="secretsApprovalConfirmTask">Infinitary에 표시된 프로그램이 작업이 끝날 때까지 이 비밀 정보를 쓰도록 허용합니다.</string>
     <string name="secretsApprovalGoesIn">전달 위치</string>
     <string name="secretsApprovalGone">이 요청은 더 이상 기다리지 않아요. 현재 결과는 비밀 정보에서 확인하세요.</string>
+    <string name="secretsApprovalInside">실행 위치</string>
+    <string name="secretsApprovalInsideCloudMany">%1$s에 있는 이 작업 전용 머신이라서 이 비밀 정보들이 내 컴퓨터 밖으로 나가요. 매번 물어봐요.</string>
+    <string name="secretsApprovalInsideCloudOne">%1$s에 있는 이 작업 전용 머신이라서 비밀 정보가 내 컴퓨터 밖으로 나가요. 매번 물어봐요.</string>
+    <string name="secretsApprovalInsideLocal">이 작업 전용 %1$s 컨테이너</string>
     <string name="secretsApprovalKeepMany">받는 쪽은 그것들을 보관할 수 있어요.</string>
     <string name="secretsApprovalKeepOne">받는 쪽은 그것을 보관할 수 있어요.</string>
     <string name="secretsApprovalListAllows">허용 범위</string>

@@ -5962,6 +5962,10 @@
 "secretsApprovalConfirmTask" = "Разрешить показанной в Infinitary программе использовать эти секреты до конца её задачи.";
 "secretsApprovalGoesIn" = "передаётся как";
 "secretsApprovalGone" = "Этот запрос больше не ждёт. Проверьте его текущий результат в Секретах.";
+"secretsApprovalInside" = "Выполняется в";
+"secretsApprovalInsideCloudMany" = "Собственная машина задачи у провайдера %1$@, поэтому секреты покидают ваши компьютеры. Вопрос задаётся каждый раз.";
+"secretsApprovalInsideCloudOne" = "Собственная машина задачи у провайдера %1$@, поэтому секрет покидает ваши компьютеры. Вопрос задаётся каждый раз.";
+"secretsApprovalInsideLocal" = "Собственный контейнер задачи в %1$@";
 "secretsApprovalKeepMany" = "Получатель может их сохранить.";
 "secretsApprovalKeepOne" = "Получатель может его сохранить.";
 "secretsApprovalListAllows" = "Что охватывает разрешение";

@@ -5962,6 +5962,10 @@
 "secretsApprovalConfirmTask" = "Zezwól programowi pokazanemu w Infinitary na używanie tych sekretów do końca jego zadania.";
 "secretsApprovalGoesIn" = "trafia jako";
 "secretsApprovalGone" = "Ta prośba już nie czeka. Sprawdź jej aktualny wynik w Sekretach.";
+"secretsApprovalInside" = "Działa w";
+"secretsApprovalInsideCloudMany" = "Własna maszyna zadania u dostawcy %1$@, więc sekrety opuszczają Twoje komputery. Pytanie pojawia się za każdym razem.";
+"secretsApprovalInsideCloudOne" = "Własna maszyna zadania u dostawcy %1$@, więc sekret opuszcza Twoje komputery. Pytanie pojawia się za każdym razem.";
+"secretsApprovalInsideLocal" = "Własny kontener %1$@ tego zadania";
 "secretsApprovalKeepMany" = "To, co je otrzyma, może je zachować.";
 "secretsApprovalKeepOne" = "To, co go otrzyma, może go zachować.";
 "secretsApprovalListAllows" = "Co obejmuje zezwolenie";

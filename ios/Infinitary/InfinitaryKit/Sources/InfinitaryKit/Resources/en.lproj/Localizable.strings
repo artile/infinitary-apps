@@ -5962,6 +5962,10 @@
 "secretsApprovalConfirmTask" = "Allow the program shown in Infinitary to use these secrets for the rest of its task.";
 "secretsApprovalGoesIn" = "goes in as";
 "secretsApprovalGone" = "This request is no longer waiting. Check its current result in Secrets.";
+"secretsApprovalInside" = "Runs inside";
+"secretsApprovalInsideCloudMany" = "The task’s own machine at %1$@, so the secrets leave your computers. This is asked every time.";
+"secretsApprovalInsideCloudOne" = "The task’s own machine at %1$@, so the secret leaves your computers. This is asked every time.";
+"secretsApprovalInsideLocal" = "The task’s own %1$@ container";
 "secretsApprovalKeepMany" = "What receives them can keep them.";
 "secretsApprovalKeepOne" = "What receives it can keep it.";
 "secretsApprovalListAllows" = "What allowing covers";

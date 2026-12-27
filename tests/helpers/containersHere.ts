@@ -1,0 +1,65 @@
+import { mkdirSync, symlinkSync, writeFileSync } from "node:fs";
+import { join, resolve } from "node:path";
+import { inProcess } from "../../src/core/environments/containerDriver";
+import { type Connection, DriverHost } from "../../src/core/environments/driverHost";
+import type { TaskEnvironmentsOptions } from "../../src/core/environments/taskEnvironments";
+import { ContainerDriver } from "../../worker-environments/drivers/container/driver.ts";
+import { MemoryComputer } from "../worker-environments/memoryRuntime";
+
+/** Runs what follows `--`, and says which variables crossed, as the real script would pass them. */
+const EXEC = `#!/bin/sh
+state=$2
+shift 3
+crossed=
+while [ "$1" != -- ]; do
+  if [ "$1" = --env ]; then crossed="$crossed $2"; fi
+  shift
+done
+shift
+echo "$crossed" >>"$state.crossed"
+exec "$@"
+`;
+
+export const RUNTIME_HERE = "docker" as const;
+
+/**
+ * Task environments under `root` over the real container driver, whose
+ * runtime is kept in memory and whose exec face runs each command on this
+ * computer, so inside and outside are one place. With `provider` the driver
+ * says its environments are on that provider's machines, as a cloud sandbox's
+ * driver does.
+ */
+export function containersHere(root: string, provider: string | null = null) {
+  const computer = new MemoryComputer();
+  const scriptsDir = join(root, "scripts");
+  const exec = join(scriptsDir, "drivers/container/exec.sh");
+  mkdirSync(join(scriptsDir, "drivers/container"), { recursive: true });
+  writeFileSync(exec, EXEC);
+  symlinkSync(resolve("worker-environments/helpers"), join(scriptsDir, "helpers"));
+  const connect = (): Connection => {
+    const real = inProcess(new ContainerDriver(computer.runtime("app"), computer.ledger()));
+    return {
+      ...real,
+      request: async (method, params) => {
+        const answer = await real.request(method, params);
+        return method === "initialize" ? { ...answer, provider } : answer;
+      },
+    };
+  };
+  const hostOf = (stateDir: string, owner: string) => () =>
+    new DriverHost({
+      driver: { command: "/bin/sh", args: [exec, RUNTIME_HERE, join(stateDir, RUNTIME_HERE)] },
+      owner,
+      connect,
+    });
+  const stateDir = join(root, "state");
+  const options: TaskEnvironmentsOptions = {
+    stateDir,
+    scriptsDir,
+    owner: "this-app",
+    folderOf: (taskId) => join(root, taskId),
+    runsInside: () => false,
+    hostOf: hostOf(stateDir, "this-app"),
+  };
+  return { computer, hostOf, options };
+}

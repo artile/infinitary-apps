@@ -5962,6 +5962,10 @@
 "secretsApprovalConfirmTask" = "Povolit programu, který zobrazuje aplikace Infinitary, používat tyto tajné údaje po zbytek jeho úkolu.";
 "secretsApprovalGoesIn" = "předá se jako";
 "secretsApprovalGone" = "Tento požadavek už nečeká. Jeho aktuální výsledek najdete v Tajných údajích.";
+"secretsApprovalInside" = "Běží uvnitř";
+"secretsApprovalInsideCloudMany" = "Vlastní stroj úkolu u poskytovatele %1$@, takže tajné údaje opustí vaše počítače. Ptáme se pokaždé.";
+"secretsApprovalInsideCloudOne" = "Vlastní stroj úkolu u poskytovatele %1$@, takže tajný údaj opustí vaše počítače. Ptáme se pokaždé.";
+"secretsApprovalInsideLocal" = "Vlastní kontejner úkolu v %1$@";
 "secretsApprovalKeepMany" = "Co je přijme, si je může ponechat.";
 "secretsApprovalKeepOne" = "Co ho přijme, si ho může ponechat.";
 "secretsApprovalListAllows" = "Na co se povolení vztahuje";

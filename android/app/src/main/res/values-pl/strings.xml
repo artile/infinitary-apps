@@ -7381,6 +7381,10 @@
     <string name="secretsApprovalConfirmTask">Zezwól programowi pokazanemu w Infinitary na używanie tych sekretów do końca jego zadania.</string>
     <string name="secretsApprovalGoesIn">trafia jako</string>
     <string name="secretsApprovalGone">Ta prośba już nie czeka. Sprawdź jej aktualny wynik w Sekretach.</string>
+    <string name="secretsApprovalInside">Działa w</string>
+    <string name="secretsApprovalInsideCloudMany">Własna maszyna zadania u dostawcy %1$s, więc sekrety opuszczają Twoje komputery. Pytanie pojawia się za każdym razem.</string>
+    <string name="secretsApprovalInsideCloudOne">Własna maszyna zadania u dostawcy %1$s, więc sekret opuszcza Twoje komputery. Pytanie pojawia się za każdym razem.</string>
+    <string name="secretsApprovalInsideLocal">Własny kontener %1$s tego zadania</string>
     <string name="secretsApprovalKeepMany">To, co je otrzyma, może je zachować.</string>
     <string name="secretsApprovalKeepOne">To, co go otrzyma, może go zachować.</string>
     <string name="secretsApprovalListAllows">Co obejmuje zezwolenie</string>

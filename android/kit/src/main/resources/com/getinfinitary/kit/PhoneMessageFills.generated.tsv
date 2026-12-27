@@ -6197,6 +6197,10 @@ secretsApprovalConfirmRead	minutes,uses	uses
 secretsApprovalConfirmTask		
 secretsApprovalGoesIn		
 secretsApprovalGone		
+secretsApprovalInside		
+secretsApprovalInsideCloudMany	provider	
+secretsApprovalInsideCloudOne	provider	
+secretsApprovalInsideLocal	name	
 secretsApprovalKeepMany		
 secretsApprovalKeepOne		
 secretsApprovalListAllows		

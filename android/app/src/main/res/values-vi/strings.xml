@@ -6673,6 +6673,10 @@
     <string name="secretsApprovalConfirmTask">Cho phép chương trình hiển thị trong Infinitary dùng các bí mật này trong phần còn lại của tác vụ.</string>
     <string name="secretsApprovalGoesIn">được truyền vào dưới tên</string>
     <string name="secretsApprovalGone">Yêu cầu này không còn chờ nữa. Hãy xem kết quả hiện tại trong mục Bí mật.</string>
+    <string name="secretsApprovalInside">Chạy trong</string>
+    <string name="secretsApprovalInsideCloudMany">Máy riêng của tác vụ tại %1$s, nên các bí mật rời khỏi các máy tính của bạn. Việc này được hỏi mỗi lần.</string>
+    <string name="secretsApprovalInsideCloudOne">Máy riêng của tác vụ tại %1$s, nên bí mật rời khỏi các máy tính của bạn. Việc này được hỏi mỗi lần.</string>
+    <string name="secretsApprovalInsideLocal">Container %1$s riêng của tác vụ</string>
     <string name="secretsApprovalKeepMany">Bên nhận chúng có thể lưu giữ lại.</string>
     <string name="secretsApprovalKeepOne">Bên nhận nó có thể lưu giữ lại.</string>
     <string name="secretsApprovalListAllows">Phạm vi cho phép</string>

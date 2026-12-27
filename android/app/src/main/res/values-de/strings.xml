@@ -6909,6 +6909,10 @@
     <string name="secretsApprovalConfirmTask">Erlaube dem in Infinitary gezeigten Programm, diese Geheimnisse für den Rest seiner Aufgabe zu nutzen.</string>
     <string name="secretsApprovalGoesIn">geht hinein als</string>
     <string name="secretsApprovalGone">Diese Anfrage wartet nicht mehr. Ihr aktuelles Ergebnis findest du in Geheimnisse.</string>
+    <string name="secretsApprovalInside">Läuft in</string>
+    <string name="secretsApprovalInsideCloudMany">Die eigene Maschine der Aufgabe bei %1$s, die Geheimnisse verlassen also deine Computer. Danach wird jedes Mal gefragt.</string>
+    <string name="secretsApprovalInsideCloudOne">Die eigene Maschine der Aufgabe bei %1$s, das Geheimnis verlässt also deine Computer. Danach wird jedes Mal gefragt.</string>
+    <string name="secretsApprovalInsideLocal">Der eigene %1$s-Container der Aufgabe</string>
     <string name="secretsApprovalKeepMany">Was sie empfängt, kann sie behalten.</string>
     <string name="secretsApprovalKeepOne">Was es empfängt, kann es behalten.</string>
     <string name="secretsApprovalListAllows">Was Erlauben abdeckt</string>

@@ -6203,6 +6203,10 @@ public enum PhoneMessages {
     public static func `secretsApprovalConfirmTask`() -> String { PhoneWords.format("secretsApprovalConfirmTask", []) }
     public static func `secretsApprovalGoesIn`() -> String { PhoneWords.format("secretsApprovalGoesIn", []) }
     public static func `secretsApprovalGone`() -> String { PhoneWords.format("secretsApprovalGone", []) }
+    public static func `secretsApprovalInside`() -> String { PhoneWords.format("secretsApprovalInside", []) }
+    public static func `secretsApprovalInsideCloudMany`(`provider`: String) -> String { PhoneWords.format("secretsApprovalInsideCloudMany", [`provider`]) }
+    public static func `secretsApprovalInsideCloudOne`(`provider`: String) -> String { PhoneWords.format("secretsApprovalInsideCloudOne", [`provider`]) }
+    public static func `secretsApprovalInsideLocal`(`name`: String) -> String { PhoneWords.format("secretsApprovalInsideLocal", [`name`]) }
     public static func `secretsApprovalKeepMany`() -> String { PhoneWords.format("secretsApprovalKeepMany", []) }
     public static func `secretsApprovalKeepOne`() -> String { PhoneWords.format("secretsApprovalKeepOne", []) }
     public static func `secretsApprovalListAllows`() -> String { PhoneWords.format("secretsApprovalListAllows", []) }
@@ -16902,6 +16906,10 @@ extension PhoneWords {
         "secretsApprovalConfirmTask": [],
         "secretsApprovalGoesIn": [],
         "secretsApprovalGone": [],
+        "secretsApprovalInside": [],
+        "secretsApprovalInsideCloudMany": ["provider"],
+        "secretsApprovalInsideCloudOne": ["provider"],
+        "secretsApprovalInsideLocal": ["name"],
         "secretsApprovalKeepMany": [],
         "secretsApprovalKeepOne": [],
         "secretsApprovalListAllows": [],

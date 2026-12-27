@@ -6673,6 +6673,10 @@
     <string name="secretsApprovalConfirmTask">Infinitary に表示されたプログラムに、このタスクが終わるまでこれらのシークレットの使用を許可します。</string>
     <string name="secretsApprovalGoesIn">渡し先</string>
     <string name="secretsApprovalGone">このリクエストはもう待機していません。現在の結果はシークレットで確認してください。</string>
+    <string name="secretsApprovalInside">実行場所</string>
+    <string name="secretsApprovalInsideCloudMany">%1$s にあるこのタスク専用のマシン。これらのシークレットはあなたのコンピューターの外に出ます。毎回確認します。</string>
+    <string name="secretsApprovalInsideCloudOne">%1$s にあるこのタスク専用のマシン。シークレットはあなたのコンピューターの外に出ます。毎回確認します。</string>
+    <string name="secretsApprovalInsideLocal">このタスク専用の %1$s コンテナ</string>
     <string name="secretsApprovalKeepMany">受け取った側はそれらを保持できます。</string>
     <string name="secretsApprovalKeepOne">受け取った側はそれを保持できます。</string>
     <string name="secretsApprovalListAllows">許可の範囲</string>
