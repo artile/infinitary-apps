@@ -129,16 +129,21 @@ test("with the put-aside cards open on a short page, every row can be scrolled t
   expect(unreached(waitingRows()), "waiting rows out of reach").toEqual([]);
   expect(unreached(asideRows()), "put-aside rows out of reach").toEqual([]);
 
+  console.error("DIAG roomy done", layout());
   for (const short of SHORT_PAGES) {
+    console.error("DIAG viewport", short.name);
     // Section: on each short page, every waiting and put-aside row comes whole into view.
     await page.viewport(short.width, short.height);
+    console.error("DIAG viewport set", layout());
     const draft = messageBox();
     if (!draft) throw new Error("The window drew no message box");
     await userEvent.fill(
       page.elementLocator(draft),
       Array.from({ length: short.draftLines }, (_, line) => `Line ${line + 1}`).join("\n"),
     );
+    console.error("DIAG filled", layout());
     await settled();
+    console.error("DIAG settled", layout());
     expect(asideRows().length, short.name).toBe(ASIDE.length);
     expect(unreached(waitingRows()), `waiting rows out of reach on ${short.name}`).toEqual([]);
     expect(unreached(asideRows()), `put-aside rows out of reach on ${short.name}`).toEqual([]);
@@ -147,6 +152,7 @@ test("with the put-aside cards open on a short page, every row can be scrolled t
   // Section: a real press on the last put-aside row, scrolled to, brings its card back.
   const last = asideRows().at(-1) as HTMLElement;
   expect(reach(last)).toBe(9);
+  console.error("DIAG before click", JSON.stringify(last.getBoundingClientRect()), innerWidth, innerHeight);
   await userEvent.click(page.elementLocator(last));
   await expect
     .poll(() => bridge.requests("inf:cards:minimize"))
