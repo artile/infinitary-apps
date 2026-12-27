@@ -456,6 +456,10 @@ the waiting rows keep one row and the open fold its line and one row,
 each scrolling the rest,
 and the room left goes to the fold's rows first,
 up to their four.
+Both scroll only downward:
+where the system's bars take room,
+the bar narrows a box by 12 px while its subgrid rows keep the surface's columns,
+and a sideways bar for that empty last gap would cover the last row's foot.
 The whole surface keeps within `min(60vh, 528px)` and the stage's card cap (`CARD_MAX_HEIGHT`), so on a short window it never reaches the pager under it.
 Every row takes the surface's columns as a subgrid, so the key column is as wide as the widest key drawn, at least 72 px: a first mate row's projects stay whole, every title starts in line, and a card put aside widens nothing while its fold is closed.
 Each row's left 6 px cell shows an orange working dot (`StatusDot` tone `busy`, labelled "Crewmate working" on rest and in the row's description) while `entryCrewmateWorking` (`stage/entryWorking.ts`) holds for that entry (a crewmate-answered card or a task's held view whose crewmate activity is starting or running, put-aside rows included), taking precedence over the blue unread dot while keeping an unread title bright and bold; `CardLayer` passes `workingIds` beside `unreadIds`.

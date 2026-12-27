@@ -272,7 +272,7 @@ export function CardList({
             ...ROWS_OF_COLUMNS,
             boxSizing: "border-box",
             maxHeight: `max(${waitingLeast}px, calc(${ROOM_UNDER_HEAD} - ${foldHeight}px))`,
-            overflowY: "auto",
+            ...SCROLLS_DOWN_ONLY,
             outline: "none",
             padding: `${ROWS_PADDING}px 0`,
           }}
@@ -339,7 +339,7 @@ export function CardList({
                 style={{
                   ...ROWS_OF_COLUMNS,
                   maxHeight: `clamp(${ROW_HEIGHT}px, calc(${ROOM_UNDER_HEAD} - ${waitingLeast + foldLine}px), ${ASIDE_ROWS_SHOWN * ROW_HEIGHT}px)`,
-                  overflowY: "auto",
+                  ...SCROLLS_DOWN_ONLY,
                 }}
               >
                 {aside.map((card) => (
@@ -460,6 +460,14 @@ const LIST_COLUMNS = [
 ].join(" ");
 
 const SPAN_ALL: React.CSSProperties = { gridColumn: "1 / -1" };
+
+/**
+ * A box of rows that scrolls. Where the system's bars take room, the bar
+ * narrows the box by 12 px while its subgrid rows keep the surface's columns,
+ * so they overflow sideways by the last column gap, which is empty; showing
+ * that overflow would draw a sideways bar over the last row's foot.
+ */
+const SCROLLS_DOWN_ONLY: React.CSSProperties = { overflowX: "hidden", overflowY: "auto" };
 
 /** A box of rows that takes the surface's columns and passes them on to its rows. */
 const ROWS_OF_COLUMNS: React.CSSProperties = {
