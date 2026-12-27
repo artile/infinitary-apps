@@ -954,7 +954,13 @@ A watch without options, as every window's is, gets the page's stream as it come
   the browser puts back at a still's end the layout it found at its start,
   and loses most presses sent beside one or before the page is drawn again after it, so a still ends two drawn frames after its picture.
   A still waits for the pictures and inputs already sent.
-  The page's stream is asked for again after each still, since a change drawn as one began may reach it at the still's size alone.
+  The page's stream stops before a still and is asked for again after it:
+  it would catch the page drawn at the still's scale,
+  and the browser may give that frame the page's own size, so nothing on it tells.
+  A still is answered only after that stream's first picture, or a second without one,
+  so a page that changed around its still, as one that loads slowly does, is known to have:
+  that still is dropped and another is taken once the page rests,
+  and each picture of a page gets its still once (`src/main/host/pageStill.bounded.test.ts`).
   A page whose text cursor blinks rests in two pictures, and each gets one still.
   Linux and Windows send none, since a hidden window there may leave a screenshot unanswered.
 - `field` on each picture says what the page's focus is in: an editable field by its kind (`TASK_BROWSER_FIELD_KINDS`) and its box on the page, or null when it is in none.
