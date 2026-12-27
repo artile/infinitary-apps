@@ -11,9 +11,10 @@ The approved plan for styling (INF-18568, part 2; the captain's "allow styling c
 
 The `theme` line loses its sentence "A theme changes colors only.", which is no longer so; nothing else is removed.
 
-The core, in its line on personalization, now says that a look asked for with no project or screen named is the app's own, and names the own-theme line.
+The core, in its line on personalization, now says that a look asked for with no project or screen named or under way is the app's own, and names the own-theme line.
+"Under way" leaves a follow-up to a crewmate's work on a screen with that crewmate, as the workspace rule says.
 Without it, a first mate with a web app among its listed projects read "square corners, no glow, whiter card text" as one plain change to that project and started a crewmate in 8 of 10 asks; with it, all 10 saved the look, and 10 of 10 asks that named the project or its page still started one there.
 Home: the core.
 
-That sentence costs about 40 tokens of the fixed context.
+That sentence costs about 45 tokens of the fixed context.
 `app_change`'s own lines are served through `app_state` when an area is read, not in the fixed part; a read that lists the theme lines costs about 400 tokens more, by characters over four.
