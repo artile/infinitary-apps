@@ -23705,9 +23705,9 @@ ${startersHtml()}`;
   ]);
   const commandNoticeSchema = strictObject({
     /**
-     * `waiting` while its start entry is expected to start it again, or, on
-     * `not-answering`, during startup or while Start it here waits for that run to stop;
-     * `stopped` once Start it here is offered.
+     * `waiting` while its start entry is expected to start it again, during
+     * startup on `not-answering`, or while Start it here waits for a run to let
+     * the data folder go; `stopped` once Start it here is offered.
      */
     state: _enum(["waiting", "stopped"]),
     ending: commandEndingSchema,
@@ -23727,7 +23727,9 @@ ${startersHtml()}`;
     /**
      * Set when this window started the program itself (docs/run.md, "The
      * window starts it"): the person never ran a command, so the line speaks
-     * of their first mate, and Start it here starts that program again.
+     * of their first mate. Start it here starts that program again, or runs
+     * the first mate in this window where `background` is set, macOS never ran
+     * the start, or the run could not start or does not answer.
      */
     byWindow: literal(true).optional(),
     /**
@@ -23739,8 +23741,9 @@ ${startersHtml()}`;
     retries: literal(true).optional(),
     /**
      * Set once a start this window's own service manager gave the first mate did
-     * not last: it failed, never came, or its runs kept ending before one
-     * welcomed the window. Start it here then runs the first mate in this window
+     * not last: it failed, never came or ended before it welcomed the window, or
+     * two runs in a row ended that way or crashed within a minute of their start
+     * (`EndedStarts`). Start it here then runs the first mate in this window
      * instead of asking for the same start again. `mac` has the line name the
      * permission macOS keeps for the background.
      */

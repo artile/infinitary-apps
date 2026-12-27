@@ -450,7 +450,7 @@ While the first mate is out of reach the window reads the command's own records 
   A start entry a person wrote by hand is not recognised, so the notice offers Start it here at once.
 - **Start it here.**
   Where no entry will start it again, the notice offers Start it here beside Quit at once.
-  Where the window can start the command, and its last start lasted until it welcomed the window, it starts it again through the service manager and waits for it as above.
+  Where the window can start the command, and its starts lasted, it starts it again through the service manager and waits for it as above.
   Where a start the window asked for did not last,
   it runs the first mate in this window instead,
   since the same start would only end again (issue #2940):
@@ -461,12 +461,12 @@ While the first mate is out of reach the window reads the command's own records 
   A run that welcomed the window did not last either where it crashed within a minute of its start (`LASTS_MS`);
   a stop signal after the welcome is left to the run's own count,
   which keeps it stopped at the third within an hour.
-  It lets the service manager's job go first,
+  To run the first mate here, the window lets the service manager's job go first,
   waits until the run that job left lets the data folder go,
   and only then starts the app again with `--start-here`;
   a run that keeps the folder,
   or records that cannot be read,
-  keep the window waiting instead,
+  keep it waiting instead,
   so two first mates never hold one folder (`leaveBackground`,
   `src/main/besideWindow.ts`).
   Where the job would not go, the app starting again lets it go once it holds the folder (`--let-go-job`).
