@@ -12,6 +12,9 @@ It binds and starts protected runs in an environment whose commands are shells o
 `src/core/secrets/cloudRuns.test.ts` has a budget of 30 s.
 It drives the Secrets owners over the real task environments and a stand-in cloud driver, about 60 short `/bin/sh` programs a case.
 
+`tests/worker-environments/execNames.integration.test.ts` keeps the runner's 5 s.
+It starts the container driver's exec script over a stand-in runtime, about 15 short programs a case.
+
 `src/core/homeMove/joinedContainers.integration.test.ts` has a budget of 15 s.
 It lays out a work service's folder with real git and hands it over; its one case took 0.6 s on a Mac.
 

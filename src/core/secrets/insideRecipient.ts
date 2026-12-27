@@ -147,7 +147,7 @@ async function ask(
   return end.code;
 }
 
-/** Runs a command that must succeed, and answers what it printed. */
+/** Runs a command, and answers its exit code and what it printed. */
 async function printed(
   environment: RunEnvironment,
   command: readonly string[],
@@ -277,6 +277,8 @@ export async function prepareInside(
   if (line === "unbound") return { refused: "interpreter" };
   if (!line && !(native(own.head) && source.starts)) return { refused: "program" };
   const copied = source.changeable && line !== undefined;
+  // Only its first bytes say a program is native, and one starts where it is, so its copy goes at once.
+  if (!copied) await rm(kept("program"), { force: true });
   const executable: Part = {
     slot: "program",
     found: source,

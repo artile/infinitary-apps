@@ -128,8 +128,11 @@ describe.skipIf(process.platform === "win32")("a protected run inside a task's e
   it("starts nothing when a native program is another one by the start", BUDGET, async () => {
     const w = world();
     w.file("tool", readFileSync("/bin/cat"), 0o755);
-    const recipient = await bound(w.prepare(["./tool", "/dev/null"]));
+    w.file("notes.txt", "the notes");
+    const recipient = await bound(w.prepare(["./tool", "notes.txt"]));
     expect(recipient.facts.executable.copied).toBe(false);
+    // It starts where it is, so only the file argument's copy waits on the computer.
+    expect(readdirSync(join(w.runDir, "inputs"))).toEqual(["1"]);
     w.file("tool", readFileSync("/bin/ls"), 0o755);
     expect(await launch(recipient)).toBe("changed");
     expect(w.ran.some(({ values }) => Object.values(values).includes(VALUE))).toBe(false);

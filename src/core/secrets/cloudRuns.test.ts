@@ -13,7 +13,15 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { TaskEnvironments } from "../environments/taskEnvironments";
 import { configureGitRoute } from "../hostEnv";
 import { SECRET_REQUEST_LIFETIME_MS } from "./requests";
-import { ask, fixture, type ScriptFolder, scriptFolder } from "./settingsTestKit";
+import {
+  ask,
+  DEVICE,
+  enrolled,
+  fixture,
+  type ScriptFolder,
+  scriptFolder,
+  signRows,
+} from "./settingsTestKit";
 
 /**
  * Intent: INF-18983's goal, part `secret-runs-inside` of INF-18770's approved
@@ -33,6 +41,7 @@ import { ask, fixture, type ScriptFolder, scriptFolder } from "./settingsTestKit
 const BUDGET = { timeout: 30_000 };
 const PROVIDER = "Stand-in Cloud";
 const TASK = "report-task";
+const SIGNER = "approving-mac";
 
 const opened: TaskEnvironments[] = [];
 afterEach(() => {
@@ -40,7 +49,7 @@ afterEach(() => {
   configureGitRoute(undefined);
 });
 
-async function world(provider: string | null) {
+async function environmentsAt(provider: string | null) {
   const root = realpathSync(scratchDir("secrets-cloud-"));
   const key = join(root, "key");
   writeFileSync(key, "the-tasks-key\n");
@@ -51,6 +60,11 @@ async function world(provider: string | null) {
   const cwd = join(root, TASK, "work");
   mkdirSync(cwd, { recursive: true });
   await environments.open({ taskId: TASK, runtime: RUNTIME_HERE, cwd, folders: [] });
+  return environments;
+}
+
+async function world(provider: string | null) {
+  const environments = await environmentsAt(provider);
   const f = fixture({ environmentOf: (task) => environments.insideOf(task) });
   await f.put("release-key");
   return { f, w: await scriptFolder() };
@@ -130,6 +144,73 @@ describe.skipIf(process.platform === "win32")("a protected run on a provider's m
       const cloud = (await labels(PROVIDER)) ?? [];
       expect(cloud).toContain(SECRETS_WORDS.once);
       expect(cloud.filter((label) => lasting.includes(label))).toEqual([]);
+    },
+  );
+
+  it(
+    "names the provider in its own row of a card it shares, which then offers no lasting yes",
+    BUDGET,
+    async () => {
+      const local = await environmentsAt(null);
+      const cloud = await environmentsAt(PROVIDER);
+      const f = fixture({
+        environmentOf: (task) => (task === "cloud-task" ? cloud : local).insideOf(TASK),
+      });
+      await f.put("release-key");
+      const w = await scriptFolder();
+      const asked = async (task: string) =>
+        (await ask(f, w, task, task, ["/bin/sh", w.script, task])).request;
+      const [here, there] = [await asked("local-task"), await asked("cloud-task")];
+      const [card, ...others] = f.up();
+      expect(others).toEqual([]);
+      const row = (request: string) =>
+        card?.body?.split("data-secret-row=").find((one) => one.startsWith(`"${request}"`));
+      expect(row(there)).toContain(PROVIDER);
+      expect(row(here)).toContain("Docker");
+      expect(row(here)).not.toContain(PROVIDER);
+      expect(card?.actions.map(({ label }) => label).sort()).toEqual(
+        [SECRETS_WORDS.once, SECRETS_WORDS.deny].sort(),
+      );
+    },
+  );
+
+  // docs/secrets.md, "In a task's environment": "a signed Always allow for it is refused".
+  it.each([
+    { where: "a local container", provider: null, passes: true },
+    { where: "a machine at a provider", provider: PROVIDER, passes: false },
+  ])(
+    "decides a signed Always allow for a run in $where, which passes: $passes",
+    BUDGET,
+    async ({ provider, passes }) => {
+      const { f, w } = await world(provider);
+      const key = await enrolled(f);
+      // Only a device that belongs to the deciding computer signs a lasting yes.
+      const authority = f.owner().authority();
+      const proposal =
+        authority &&
+        f.owner().proposeAuthority({
+          ...authority,
+          devices: authority.devices.map((device) => ({ ...device, paired: SIGNER })),
+        });
+      if (!proposal) throw new Error("No proposal.");
+      const until = Date.now() + SECRET_REQUEST_LIFETIME_MS;
+      const proof = await f.owner().confirmAuthority(proposal.digest, until, "Pair the device");
+      expect(await f.owner().saveAuthority(proposal.authority, proof)).toBe("stored");
+
+      const { request } = await run(f, w, "signed");
+      const signed = await signRows(f, key, [request], undefined, "always");
+      const { digest = "" } = signed.approvals.waiting.find((one) => one.request === request) ?? {};
+      const { generation, signature, uses } = signed.input("", []);
+      const checked = await f
+        .owner()
+        .confirmRemoteUses(
+          { device: DEVICE, generation, signature, uses, kind: "always" },
+          [{ request, digest }],
+          SIGNER,
+        );
+      expect(checked?.refs).toEqual(passes ? ["release-key"] : undefined);
+      expect(f.owner().authority()?.alwaysAllowed ?? []).toEqual([]);
+      expect(await f.state(request)).toBe("waiting");
     },
   );
 });

@@ -1249,6 +1249,7 @@ and reaches the environment only through its driver's `exec` face.
 - **A native program runs where it is**, by the path it was found at, and is read out and compared again right before the start.
   A program or interpreter that is neither native nor a script is refused.
 - **The values** reach the one `exec` that starts the program, in its driver's own environment, so no command line holds one.
+  A variable's name that the driver cannot hand on unchanged, such as one a shell sets for itself, is refused before any card.
   The owner's last authorization check comes in the same turn as that start.
 - **The output** returns on the stream.
   The computer keeps its last bytes in memory to work out why a run failed, and writes them nowhere.

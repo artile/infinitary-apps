@@ -236,7 +236,7 @@ export async function signRows(
         device: DEVICE,
         generation: approvals.device.generation,
         uses: rows,
-        ...(kind === "task" ? { kind } : {}),
+        ...(kind === "once" ? {} : { kind }),
       }),
     ),
     key,
