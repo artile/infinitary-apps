@@ -670,6 +670,12 @@ Each inline body script runs by its hash under `default-src 'none'`, opening wit
 A card's code gets no camera or microphone on a phone:
 the page is loaded with no address, so WebKit gives the body no `navigator.mediaDevices` and there is no `getUserMedia` to call (`docs/card-authoring.md`).
 Native WebKit messages are admitted from the trusted main frame alone, never from the body’s child frame.
+A body's own code may reload its frame,
+as a Restart button running `location.reload()` does:
+`CardWebHost.allows` lets the body frame's `about:srcdoc` reload through and refuses every other navigation,
+and the parent page takes the new document as the one that answers,
+as the Mac's frame controller does,
+ending the old document's reads and filling the new one with the picks the body last reported (`tests/browser/phone-card-reload.test.ts`).
 The parent checks source identity, document identity, shared message schemas and declared action ids; native code checks effect-free action ids again and stamps every such request as `frame`, never `chrome`.
 A body's `inf.data(src)` reaches native code only for a data file the body names; native code checks the minted name again and reads the Mac's copy as text (`inf:cards:data`, `docs/card-authoring.md`, "Data by reference").
 A card's code library and binary files (`docs/card-authoring.md`,
