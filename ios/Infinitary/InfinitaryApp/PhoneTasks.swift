@@ -56,7 +56,7 @@ struct PhoneTasks: View {
     @State private var kept = PhoneTasksKept()
 
     /// A computer without the read shows Tasks, whatever the switch was on.
-    private var asksShown: Bool { asksPicked && session.homeListsAsks }
+    private var asksShown: Bool { asksPicked && session.asks.offered }
 
     /// The list as it reads now, built once per drawing while it shows, and the last one kept while it is hidden.
     private func reading() -> PhoneTasksKept.Reading {
@@ -72,7 +72,7 @@ struct PhoneTasks: View {
     /// Your asks under the same words, tag and project as the list. A board read again after a reconnect leaves its closed
     /// rows out at first, so the last whole reading stays until they are in, rather than asks short of their done work.
     private func askList(_ list: PhoneTaskList) -> PhoneAskList? {
-        guard let read = session.taskAsks, let board = list.board else { return nil }
+        guard let read = session.asks.answer, let board = list.board else { return nil }
         if board.closedLeftOut != nil { return kept.last?.asks }
         return PhoneAskList(read: read, board: board, query: query, tag: list.tag, project: session.projectFocus, open: asksOpen)
     }
@@ -192,8 +192,8 @@ struct PhoneTasks: View {
         .background { Button(PhoneMessages.phoneTasksFind()) { openSearch() }.keyboardShortcut("f", modifiers: [.command, .shift]).disabled(placed != nil).hidden() }
         .accessibilityIdentifier("tasks-list")
         .onChange(of: asksShown) { position.scrollTo(edge: .top) }
-        .modifier(PhoneTasksSwitch(offered: session.homeListsAsks, asks: $asksPicked))
-        .task(id: shown && asksShown) { if shown && asksShown { await session.followAsks() } }
+        .modifier(PhoneTasksSwitch(offered: session.asks.offered, asks: $asksPicked))
+        .task(id: shown && asksShown) { if shown && asksShown { await session.asks.follow(session) } }
         .onChange(of: searchFocused) { _, focused in if !focused && query.isEmpty && tag == nil { closeSearch() } }
         .onDisappear { if query.isEmpty && tag == nil { searchOpen = false } }
         // Once a read board's row no longer offers the pressed tag (removed on the Mac, or a second project has tags), the

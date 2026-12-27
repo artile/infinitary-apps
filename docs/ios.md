@@ -1534,7 +1534,7 @@ and the words are in the message,
 or in the key, title or short name of a task that passes.
 `PhoneAskList` holds these rules, and `PhoneAskListTests` replays the Mac board's own reading of one answer (`boardAsksOf`), recorded by `scripts/generate-phone-scene.ts`.
 
-The phone reads `inf:tasks:asks` only while Your asks shows (`ReadOnlySession.followAsks`):
+The phone reads `inf:tasks:asks` only while Your asks shows (`PhoneSessionAsks.follow`):
 on reach,
 then at most every two seconds when the board moved or the computer said its answer did (`task_asks`).
 It needs the closed rows the first board read leaves out, so it asks for them and lists nothing until they are in; after a reconnect it keeps its last whole reading until then.

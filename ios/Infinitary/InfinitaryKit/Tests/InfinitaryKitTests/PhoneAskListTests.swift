@@ -152,12 +152,12 @@ struct PhoneAskListTests {
         // Contact and the first board each ask for the list again, so both are in before it is followed: the computer's
         // word is then all that can bring a second answer.
         try await until("contact, with the board read") { session.contact == "in-reach" && session.board != nil }
-        let following = Task { await session.followAsks() }
+        let following = Task { await session.asks.follow(session) }
         defer { following.cancel() }
-        try await until("the first answer") { session.taskAsks?.seq == 1 }
-        #expect(session.homeListsAsks)
+        try await until("the first answer") { session.asks.answer?.seq == 1 }
+        #expect(session.asks.offered)
         computer.say(["t": "push", "seq": 1, "channel": "inf:event", "payload": ["type": "task_asks"]])
-        try await until("the answer after the computer's word") { session.taskAsks?.seq == 2 }
+        try await until("the answer after the computer's word") { session.asks.answer?.seq == 2 }
     }
 
     /// The plan: "A home without the read shows no switch", and is never asked for what it lacks.
@@ -165,14 +165,14 @@ struct PhoneAskListTests {
         let computer = Computer(changes: [])
         let session = session(computer)
         session.start()
-        let following = Task { await session.followAsks() }
+        let following = Task { await session.asks.follow(session) }
         defer { following.cancel(); session.stop() }
         var reads = 0
         // Followed after Your asks, so each of its reads comes behind one of theirs.
         let after = Task { await session.follow(poll: .milliseconds(100)) { reads += 1 } }
         defer { after.cancel() }
         try await until("the reads after contact") { reads > 2 }
-        #expect(!session.homeListsAsks)
+        #expect(!session.asks.offered)
         #expect(computer.asked == 0)
     }
 }
