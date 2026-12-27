@@ -137389,7 +137389,7 @@ var PhoneCardCatalog = (function(exports) {
       case "ar":
         return `ستنتقل من ${from} إلى ${to} عند نهاية دورها: ينتظر تشغيلها الثقيل منذ ${minutes} د في الطابور على ${from}.`;
       case "cs":
-        return `Na konci svého kola se přesune z počítače ${from} na počítač ${to}: jeho náročný běh čeká už ${minutes} min ve frontě na počítači ${from}.`;
+        return `Na konci svého kola opustí ${from} a přesune se na ${to}: ${from} drží jeho náročný běh ve frontě už ${minutes} min.`;
       case "de":
         return `Zieht am Ende ihres Zugs von ${from} auf ${to} um: Ihr aufwendiger Lauf wartet seit ${minutes} Min. in der Warteschlange auf ${from}.`;
       case "es":
@@ -137427,7 +137427,7 @@ var PhoneCardCatalog = (function(exports) {
       case "ar":
         return `انتقلت من ${from} إلى ${to}: كان تشغيلها الثقيل قد انتظر ${minutes} د في الطابور على ${from}.`;
       case "cs":
-        return `Přesunut z počítače ${from} na počítač ${to}: jeho náročný běh čekal ${minutes} min ve frontě na počítači ${from}.`;
+        return `Opustil ${from} a přesunul se na ${to}: ${from} držel jeho náročný běh ve frontě ${minutes} min.`;
       case "de":
         return `Von ${from} auf ${to} umgezogen: Ihr aufwendiger Lauf hatte ${minutes} Min. in der Warteschlange auf ${from} gewartet.`;
       case "es":
