@@ -132,7 +132,9 @@ struct PhoneCards<Content: View>: View {
             deckBridge.flushBeforeTap = { flushHeld() }
             deckBridge.tapFlyOff = { await playTapFlyOff($0, $1) }
             deckBridge.tapSettled = { tapSettled($0) }
-            // A call's voice runs its window moves on this stack while Home is in the app (docs/live-voice.md, "From a phone").
+            // A call's voice runs its window moves on this stack (docs/live-voice.md, "From a phone"), and still does while
+            // another tab shows: a move brings Home forward. The workspace lets it go as it leaves (`PhoneCallInWorkspace`).
+            voiceHooks.inWindow = true
             session.call.mover = { move in await voiceMove(move) }
         }
         .onChange(of: stack.map(PhoneSwipeCardVersion.init)) { _, _ in reconcileDeckStack() }
@@ -150,7 +152,7 @@ struct PhoneCards<Content: View>: View {
         .background { PhoneSwipeReasonTells(deck: deck, reduceMotion: reduceMotion, rightToLeft: isRightToLeft, context: messageContext) }
         .onChange(of: [card?.id ?? "", String(!moving && messageContext.cardsVisible), String(swipeToDecide)], initial: true) { _, _ in standDeck() }
         .onDisappear {
-            messageContext.swipeReason = nil; messageContext.swipeReasonOpacity = 0; session.call.mover = nil
+            messageContext.swipeReason = nil; messageContext.swipeReasonOpacity = 0; voiceHooks.inWindow = false
             deck.preparing?.cancel(); deck.resting?.cancel(); session.cardsMove(false)
         }
         .onChange(of: deck.menuOpen) { old, open in

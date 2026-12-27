@@ -118,6 +118,28 @@ class CallScreensTest : PhoneScreenFixture() {
         }
     }
 
+    /**
+     * "The phone brings Home forward" for a section (`docs/live-voice/sections.md`, "On a phone") and for the moves beside
+     * it: with Tasks open Home is not drawn, so its card is waited for and never answered as no card in front. The page
+     * here draws no sections, so the section is refused as still drawing; `CallJourney` shows one from Tasks.
+     */
+    @Test fun waitsForHomesCardFromAnotherTab() {
+        val (computer, session) = liveCall()
+        until { session.call.shown.value.stage == PhoneCall.Stage.Live && chartShows() }
+        val section = mapOf("cardId" to "c-chart", "kind" to "heading", "name" to "Soundings", "nth" to 1, "of" to 1)
+        fun fromTasks(move: String, vararg fields: Pair<String, Any?>): Map<String, Any?> {
+            compose.onNodeWithTag("tab-tasks").performClick()
+            until { !chartShows() }
+            says(computer, "kind" to "move", "moveId" to move, *fields)
+            until { computer.answer(); moved(computer, move) != null }
+            return checkNotNull(moved(computer, move))
+        }
+        assertEquals(mapOf("ran" to false, "refusal" to PhoneVoiceMoveRefusal.cardStillDrawing),
+            fromTasks("move-1", "move" to "cards.show-section", "section" to section))
+        assertTrue(chartShows())
+        assertEquals(mapOf("ran" to true, "cardId" to "c-buoys"), fromTasks("move-2", "move" to "cards.minimize"))
+    }
+
     /** The button the voice got ready waits lit for the captain's yes, and goes out when the home puts it out. */
     @Test fun lightsTheButtonTheVoiceGotReady() {
         val (computer, session) = liveCall()

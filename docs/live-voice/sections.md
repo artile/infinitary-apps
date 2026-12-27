@@ -68,7 +68,9 @@ built into both apps) finds the section,
 opens the folds holding it,
 lights the phrase and answers where the section stands and how tall the card's body is with its folds open.
 The app then waits for its view to grow that tall and scrolls the card with its own scroller (`showSectionByVoice` in `PhoneCardPane.swift`, `showSection` in `HomeScreen.kt`).
-The phone brings Home forward and turns the card to its face first, and waits up to two seconds for the card's page to draw.
+With another tab open the phone brings Home forward first, as it does for every move on its cards.
+It turns the card to its face, and waits up to two seconds in all for Home to show the card and the card's page to draw.
+A card with no room on the screen, as under a keyboard that covers it, scrolls nothing, and the voice hears that it is still drawing.
 It checks that the card at the version the voice read is still in front before it asks the page and after each wait (`PhoneVoiceMoves.sectionRefusal` in each kit);
 otherwise nothing scrolls and the voice hears why,
 in the phone's English words (`PHONE_VOICE_MOVE_REFUSALS`).

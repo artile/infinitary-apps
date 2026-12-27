@@ -424,6 +424,12 @@ class CallJourney : TalkJourney() {
         picture("call-section-dark")
         night(false)
         requireVisible(By.res("call-row"), "the call's row, back in light")
+        // Asked for with another tab open, the section brings Home forward. A wide window always shows Home.
+        if (isWide()) return
+        requireVisible(PLAN_LINE, "the plan, drawn again in light")
+        tab("tasks")
+        storageFormatComesUp(rows)
+        requireVisible(By.res("tab-home").checked(true), "Home, forward again")
     }
 
     private fun storageFormatComesUp(rows: BySelector) {

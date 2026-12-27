@@ -442,6 +442,8 @@ import SwiftUI
     enum SectionShown: Equatable { case shown(top: CGFloat, height: CGFloat, words: String?), notDrawn, overtaken }
     /// A phrase may be lit in the body, which the captain's next scroll or the voice's puts out.
     @ObservationIgnored private var sectionLit = false
+    /// The body's scroller has room to show it: none while Home is away, or while the keyboard covers all of the card.
+    var hasRoom: Bool { (view as? CardBodyView)?.hasRoom ?? false }
     /// How much of the body its scroller shows at once under a section brought to the top.
     private var sight: CGFloat { (view as? CardBodyView)?.sight ?? 0 }
     /// Opens a section of the body and every fold holding it, lights a phrase in it and says where it stands
@@ -464,13 +466,13 @@ import SwiftUI
         view?.evaluateJavaScript("window.phoneCard?.unlight()", completionHandler: nil)
     }
     /// Brings a place in the body to the top of the room its scroller shows, once the body's view stands `height` tall: a
-    /// fold that opened makes the body taller, and a scroll before the view has grown would stop at its old end.
+    /// fold that opened makes the body taller, and a scroll before the view has grown would stop at its old end. False when
+    /// `here` no longer holds or there is no room to show it in.
     func showAtTop(_ top: CGFloat, height: CGFloat, animated: Bool, here: @MainActor () -> Bool) async -> Bool {
         let clock = ContinuousClock(), until = clock.now + .seconds(1)
         while let view, view.bounds.height + 1 < height, clock.now < until { try? await Task.sleep(for: .milliseconds(16)) }
         guard here(), let view = view as? CardBodyView else { return false }
-        view.bringToTop(top, animated: animated)
-        return true
+        return view.bringToTop(top, animated: animated)
     }
 
     /// Where a step through the body's questions went, in the body view's points: the question it marked, past the last one,
@@ -749,10 +751,12 @@ final class CardBodyView: PhoneTypingWebView {
     static let topGap: CGFloat = PhoneTheme.space4
     /// How much of the body shows at once under a section brought to the top.
     var sight: CGFloat { room().map { max(0, $0.foot - $0.top - 2 * Self.topGap) } ?? 0 }
-    /// A place in the body comes to the top of the room, or as near as the end of the card lets it.
-    func bringToTop(_ y: CGFloat, animated: Bool) {
-        guard let room = room() else { return }
+    var hasRoom: Bool { room() != nil }
+    /// A place in the body comes to the top of the room, or as near as the end of the card lets it; false with no room.
+    func bringToTop(_ y: CGFloat, animated: Bool) -> Bool {
+        guard let room = room() else { return false }
         scroll(room.scroller, by: convert(CGPoint(x: 0, y: y), to: room.window).y - Self.topGap - room.top, animated: animated)
+        return true
     }
     /// The room the card's scroller shows the body in, in the window: under its top inset, above its bottom one and the
     /// keyboard.

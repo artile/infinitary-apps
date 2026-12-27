@@ -24,8 +24,7 @@ extension PhoneCards {
         case "cards.go-to":
             return await goTo(move)
         case "message.scroll-card-down", "message.scroll-card-up":
-            guard let front = voiceFront, voiceHooks.card == front, let scroll = voiceHooks.scroll else { return .refused(No.noCard) }
-            messageContext.showOnHome = front
+            guard let front = voiceFront, await broughtHome(front), let scroll = voiceHooks.scroll else { return .refused(No.noCard) }
             return scroll(move.move == "message.scroll-card-down" ? 1 : -1) ? .ran(card: front) : .refused(No.scrollsNoFurther)
         case "cards.show-section":
             let refusal: @MainActor () -> String? = { PhoneVoiceMoves.sectionRefusal(move, front: voiceFront == nil ? nil : card) }
@@ -46,8 +45,7 @@ extension PhoneCards {
             desks.desk(front.id, session).side.turned.toggle()
             return .ran(card: front.id)
         case "cards.minimize":
-            guard let front = voiceFront, voiceHooks.card == front, let putAside = voiceHooks.putAside else { return .refused(No.noCard) }
-            messageContext.showOnHome = front
+            guard let front = voiceFront, await broughtHome(front), let putAside = voiceHooks.putAside else { return .refused(No.noCard) }
             putAside()
             return await landed { voiceFront != front }
         case "cards.minimize-all":
@@ -106,6 +104,16 @@ extension PhoneCards {
         let ran = await landed { voiceFront == id }
         guard case .ran(let card, _, _) = ran else { return ran }
         return .ran(card: card, from: from)
+    }
+
+    /// Brings Home forward with `front` on it, and waits up to `PhoneVoiceHooks.landWait` for it to be in the window; false
+    /// when it never is, or another card came to the front meanwhile.
+    private func broughtHome(_ front: String) async -> Bool {
+        messageContext.showOnHome = front
+        let clock = ContinuousClock()
+        let until = clock.now + PhoneVoiceHooks.landWait
+        while !voiceHooks.inWindow && clock.now < until { try? await Task.sleep(for: .milliseconds(50)) }
+        return voiceHooks.inWindow && voiceFront == front && voiceHooks.card == front
     }
 
     /// Waits for a move to land, up to `PhoneVoiceHooks.landWait`, then answers with the card in front.

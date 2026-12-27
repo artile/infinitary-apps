@@ -577,12 +577,12 @@ struct PhoneCardPane: View {
         guard let section = move.section else { return .refused(PhoneVoiceMoveRefusal.sayWhichSection) }
         if showsBack { turnOver(back: false) }
         let clock = ContinuousClock(), until = clock.now + PhoneVoiceHooks.landWait
-        while !(host.drawn && host.cardReady && host.card.version == section.version), host.failure == nil, clock.now < until {
+        while !(host.drawn && host.cardReady && host.hasRoom && host.card.version == section.version), host.failure == nil, clock.now < until {
             try? await Task.sleep(for: .milliseconds(50))
         }
         if let why = refusal() { return .refused(why) }
         guard host.failure == nil else { return .refused(PhoneVoiceMoves.sectionNotDrawn(section)) }
-        guard host.drawn, host.cardReady, host.card.version == section.version else { return .refused(PhoneVoiceMoveRefusal.cardStillDrawing) }
+        guard host.drawn, host.cardReady, host.hasRoom, host.card.version == section.version else { return .refused(PhoneVoiceMoveRefusal.cardStillDrawing) }
         let shown = await host.section(section, words: move.words)
         if let why = refusal() { host.unlight(); return .refused(why) }
         switch shown {
@@ -591,7 +591,7 @@ struct PhoneCardPane: View {
         case .shown(let top, let height, let words):
             guard await host.showAtTop(top, height: height, animated: !reduceMotion, here: { refusal() == nil }) else {
                 host.unlight()
-                return .refused(refusal() ?? PhoneVoiceMoves.sectionNotDrawn(section))
+                return .refused(refusal() ?? PhoneVoiceMoveRefusal.cardStillDrawing)
             }
             return .ran(card: section.cardID, words: words)
         }

@@ -18,8 +18,11 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 
-/** Runs a voice's Show a section on the shown card; the function it is given says why the section is no longer the front card's. */
-internal typealias ShowsSection = suspend (PhoneVoiceMove, () -> String?) -> PhoneVoiceMoved
+/**
+ * Runs a voice's Show a section on the shown card, waiting for it to draw until the time it is given, in
+ * [System.currentTimeMillis]'s terms; the function it is given says why the section is no longer the front card's.
+ */
+internal typealias ShowsSection = suspend (PhoneVoiceMove, Long, () -> String?) -> PhoneVoiceMoved
 
 /**
  * The shown card's scroller, which a call's voice scrolls or brings to a section, as [CardTurnKeys] holds its turn: the card
@@ -29,11 +32,14 @@ internal object CardScrollKeys {
     private var scroll: ((Int) -> Boolean)? = null
     private var shows: ShowsSection? = null
 
+    /** A card is shown. It registers its scroller, its turn and its minus together, once it is drawn. */
+    val registered: Boolean get() = scroll != null
+
     /** Scrolls the shown card one way, 1 down or -1 up, and answers whether it moved; null with no card shown. */
     fun press(way: Int): Boolean? = scroll?.invoke(way)
 
     /** Brings the section [move] names to the top of the shown card, or refuses with [refusal]'s words or the card's own. */
-    suspend fun section(move: PhoneVoiceMove, refusal: () -> String?): PhoneVoiceMoved? = shows?.invoke(move, refusal)
+    suspend fun section(move: PhoneVoiceMove, until: Long, refusal: () -> String?): PhoneVoiceMoved? = shows?.invoke(move, until, refusal)
 
     @Composable
     fun Register(active: Boolean, onSection: ShowsSection, onScroll: (Int) -> Boolean) {
@@ -43,7 +49,7 @@ internal object CardScrollKeys {
             if (!active) return@DisposableEffect onDispose {}
             val entry: (Int) -> Boolean = { current(it) }
             scroll = entry
-            shows = { move, refusal -> currentSection(move, refusal) }
+            shows = { move, until, refusal -> currentSection(move, until, refusal) }
             onDispose { if (scroll === entry) { scroll = null; shows = null } }
         }
     }
@@ -100,7 +106,7 @@ internal class PhoneVoiceMover(private val session: PhoneSession, private val sc
             "cards.go-to" -> goTo(move)
             "message.scroll-card-down", "message.scroll-card-up" -> {
                 val card = front() ?: return PhoneVoiceMoved.Refused(no.noCard)
-                home()
+                homesCard()
                 when (CardScrollKeys.press(if (move.move == "message.scroll-card-down") 1 else -1)) {
                     null -> PhoneVoiceMoved.Refused(no.noCard)
                     true -> PhoneVoiceMoved.Ran(card)
@@ -110,8 +116,9 @@ internal class PhoneVoiceMover(private val session: PhoneSession, private val sc
             "cards.show-section" -> {
                 val refusal = { PhoneVoiceMoves.sectionRefusal(move, front()?.let { id -> stage.firstOrNull { it.id == id } }) }
                 refusal()?.let { return PhoneVoiceMoved.Refused(it) }
-                home()
-                CardScrollKeys.section(move, refusal) ?: PhoneVoiceMoved.Refused(no.noCard)
+                val until = System.currentTimeMillis() + LAND_WAIT_MS
+                homesCard(until)
+                CardScrollKeys.section(move, until, refusal) ?: PhoneVoiceMoved.Refused(refusal() ?: no.cardStillDrawing)
             }
             "cards.maximize" -> {
                 val card = front() ?: return PhoneVoiceMoved.Refused(no.noCard)
@@ -121,12 +128,12 @@ internal class PhoneVoiceMover(private val session: PhoneSession, private val sc
             }
             "cards.thread" -> {
                 val card = front() ?: return PhoneVoiceMoved.Refused(no.noCard)
-                home()
+                homesCard()
                 if (CardTurnKeys.press()) PhoneVoiceMoved.Ran(card) else PhoneVoiceMoved.Refused(no.noThread)
             }
             "cards.minimize" -> {
                 val card = front() ?: return PhoneVoiceMoved.Refused(no.noCard)
-                home()
+                homesCard()
                 if (!CardAsideKeys.press()) return PhoneVoiceMoved.Refused(no.noCard)
                 landed { front() != card }
             }
@@ -194,6 +201,15 @@ internal class PhoneVoiceMover(private val session: PhoneSession, private val sc
             is PhoneVoiceMoved.Ran -> PhoneVoiceMoved.Ran(ran.card, from)
             else -> ran
         }
+    }
+
+    /**
+     * Brings Home forward and waits, until [until], for its card to register what the voice's moves press: with another tab
+     * open Home is not drawn, and it draws its card only after this move asked for it.
+     */
+    private suspend fun homesCard(until: Long = System.currentTimeMillis() + LAND_WAIT_MS) {
+        home()
+        while (!CardScrollKeys.registered && System.currentTimeMillis() < until) delay(POLL_MS)
     }
 
     /** Waits for a move to land, up to two seconds as the Mac's window waits for a go-to's card, then answers with the card in front. */

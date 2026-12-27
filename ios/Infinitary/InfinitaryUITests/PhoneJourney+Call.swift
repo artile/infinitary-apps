@@ -450,6 +450,16 @@ extension PhoneJourney {
         let rows = app.webViews.staticTexts["One row per marker, kept beside the chapter it stands in."].firstMatch
         XCTAssertFalse(rows.exists && rows.isHittable, "The storage format starts folded away\n\(app.debugDescription)")
         try await callReads("The voice reads the plan by section") { $0.instructions.contains("folded section \"Storage format\"") }
+        try await storageFormatComesUp(rows)
+        try await appearances("call-section", showing: app.buttons["call-end"])
+
+        // Asked for with another tab open, the section brings Home forward ("On a phone", docs/live-voice/sections.md).
+        tab("Tasks")
+        try await storageFormatComesUp(rows)
+        XCTAssertTrue(app.buttons["tab-home"].isSelected, "Home is forward again")
+    }
+
+    private func storageFormatComesUp(_ rows: XCUIElement) async throws {
         _ = try await home("call-show-section", body: "Storage format")
         try await callReads("The voice hears the section is in view with its words lit") {
             $0.pressed.contains("the section \"Storage format\" of the card in front is in view. The words you named are lit there.")
@@ -457,7 +467,6 @@ extension PhoneJourney {
         XCTAssertTrue(rows.waitForPresence(timeout: 10) && rows.isHittable, "The storage format never came into view\n\(app.debugDescription)")
         let top = app.webViews.descendants(matching: .any).matching(NSPredicate(format: "label == %@", "Storage format")).firstMatch
         XCTAssertLessThan(top.frame.minY, app.frame.midY, "The section stands at the top of the card, not at its foot")
-        try await appearances("call-section", showing: app.buttons["call-end"])
     }
 
     private struct CallState {
