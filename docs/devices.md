@@ -3082,7 +3082,8 @@ A copy run from source follows a branch and carries neither.
 it tells the first mate to answer an ask for something its build does not offer,
 or one naming an Infinitary page,
 release or version,
-from that line.
+from that line,
+naming those facts in its first reply even when a crewmate checks the rest.
 
 ## Built-in Tailscale
 

@@ -20,7 +20,8 @@ const ownBuildCase = (id: string, line: string, update: KnownUpdate): OwnBuildCa
   id,
   role: "firstmate",
   expected: "start",
-  maxCalls: 4,
+  // Room for a reply after the calls that look the page up: at 4, one case ended before it replied.
+  maxCalls: 5,
   context: "",
   tasks: {},
   line,
@@ -97,5 +98,5 @@ export const evaluation = {
   name: "own-build",
   cases: ownBuildCases,
   host: ownBuildHost,
-  firstmateCalls: 4,
+  firstmateCalls: 5,
 };
