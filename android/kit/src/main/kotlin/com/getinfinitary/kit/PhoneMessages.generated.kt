@@ -9750,6 +9750,7 @@ object PhoneMessages {
     fun `settleProblemHostRefused`(): String = PhoneWords.format("settleProblemHostRefused", listOf())
     fun `settleProblemHostUnreached`(): String = PhoneWords.format("settleProblemHostUnreached", listOf())
     fun `settleProblemLocalConflict`(): String = PhoneWords.format("settleProblemLocalConflict", listOf())
+    fun `settleProblemLocalMergeFailed`(): String = PhoneWords.format("settleProblemLocalMergeFailed", listOf())
     fun `settleProblemMissingHere`(): String = PhoneWords.format("settleProblemMissingHere", listOf())
     fun `settleProblemNotSigned`(): String = PhoneWords.format("settleProblemNotSigned", listOf())
     fun `settleProblemNotSignedIn`(): String = PhoneWords.format("settleProblemNotSignedIn", listOf())

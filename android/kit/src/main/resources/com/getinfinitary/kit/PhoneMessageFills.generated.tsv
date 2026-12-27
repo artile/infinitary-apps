@@ -9744,6 +9744,7 @@ settleProblemDetachedHead
 settleProblemHostRefused		
 settleProblemHostUnreached		
 settleProblemLocalConflict		
+settleProblemLocalMergeFailed		
 settleProblemMissingHere		
 settleProblemNotSigned		
 settleProblemNotSignedIn		

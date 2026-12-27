@@ -11040,6 +11040,7 @@
     <string name="settleProblemHostRefused">o host do projeto não permitiu - peça acesso ao dono do projeto</string>
     <string name="settleProblemHostUnreached">não foi possível conectar ao host do projeto - tente de novo</string>
     <string name="settleProblemLocalConflict">não foi possível atualizá-la - o trabalho e o seu projeto mudaram o mesmo lugar</string>
+    <string name="settleProblemLocalMergeFailed">o git não conseguiu mesclá-la no seu projeto, que ficou como estava - seu imediato tem o motivo do git</string>
     <string name="settleProblemMissingHere">falta neste computador algo de que ela precisava</string>
     <string name="settleProblemNotSigned">este projeto assina seus commits, e o git não conseguiu assinar a mesclagem. Nada mudou. Desbloqueie ou corrija sua chave de assinatura e mescle de novo.</string>
     <string name="settleProblemNotSignedIn">o app não fez login onde o projeto fica - faça login em Ajustes → Projetos ou mantenha o projeto neste computador</string>

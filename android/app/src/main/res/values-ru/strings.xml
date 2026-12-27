@@ -11363,6 +11363,7 @@
     <string name="settleProblemHostRefused">хостинг проекта этого не разрешил — попросите доступ у владельца проекта</string>
     <string name="settleProblemHostUnreached">не удалось связаться с хостингом проекта — попробуйте снова</string>
     <string name="settleProblemLocalConflict">не удалось обновить её — работа и ваш проект изменили одно и то же место</string>
+    <string name="settleProblemLocalMergeFailed">git не смог слить её с вашим проектом, он остался прежним — причина от git есть у вашего старпома</string>
     <string name="settleProblemMissingHere">на этом компьютере не хватает чего-то нужного</string>
     <string name="settleProblemNotSigned">этот проект подписывает свои коммиты, а git не смог подписать слияние. Ничего не изменилось. Разблокируйте или исправьте ключ для подписи и слейте снова.</string>
     <string name="settleProblemNotSignedIn">приложение не вошло туда, где размещён проект — войдите в разделе Настройки → Проекты или оставьте проект на этом компьютере</string>

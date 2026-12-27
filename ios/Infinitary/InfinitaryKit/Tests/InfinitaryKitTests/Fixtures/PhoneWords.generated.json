@@ -9067,6 +9067,7 @@
   {"said":{"m":"settleProblemHostRefused"},"words":"the project's host did not allow it - ask the project's owner for access"},
   {"said":{"m":"settleProblemHostUnreached"},"words":"could not reach the project's host - try again"},
   {"said":{"m":"settleProblemLocalConflict"},"words":"could not bring it up to date - the work and your project changed the same place"},
+  {"said":{"m":"settleProblemLocalMergeFailed"},"words":"git could not merge it into your project, which was left as it was - your first mate has git's reason"},
   {"said":{"m":"settleProblemMissingHere"},"words":"something it needed is missing on this computer"},
   {"said":{"m":"settleProblemNotSigned"},"words":"this project signs its commits, and git could not sign the merge. Nothing changed. Unlock or fix your signing key, then merge again."},
   {"said":{"m":"settleProblemNotSignedIn"},"words":"the app is not signed in where the project lives - sign in under Settings, Projects, or keep the project on this computer"},

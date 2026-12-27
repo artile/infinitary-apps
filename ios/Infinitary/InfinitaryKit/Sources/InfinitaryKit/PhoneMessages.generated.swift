@@ -9750,6 +9750,7 @@ public enum PhoneMessages {
     public static func `settleProblemHostRefused`() -> String { PhoneWords.format("settleProblemHostRefused", []) }
     public static func `settleProblemHostUnreached`() -> String { PhoneWords.format("settleProblemHostUnreached", []) }
     public static func `settleProblemLocalConflict`() -> String { PhoneWords.format("settleProblemLocalConflict", []) }
+    public static func `settleProblemLocalMergeFailed`() -> String { PhoneWords.format("settleProblemLocalMergeFailed", []) }
     public static func `settleProblemMissingHere`() -> String { PhoneWords.format("settleProblemMissingHere", []) }
     public static func `settleProblemNotSigned`() -> String { PhoneWords.format("settleProblemNotSigned", []) }
     public static func `settleProblemNotSignedIn`() -> String { PhoneWords.format("settleProblemNotSignedIn", []) }
@@ -20601,6 +20602,7 @@ extension PhoneWords {
         "settleProblemHostRefused": [],
         "settleProblemHostUnreached": [],
         "settleProblemLocalConflict": [],
+        "settleProblemLocalMergeFailed": [],
         "settleProblemMissingHere": [],
         "settleProblemNotSigned": [],
         "settleProblemNotSignedIn": [],

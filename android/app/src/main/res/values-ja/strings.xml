@@ -10394,6 +10394,7 @@
     <string name="settleProblemHostRefused">プロジェクトのホストが許可しませんでした - プロジェクトの所有者にアクセス権を依頼してください</string>
     <string name="settleProblemHostUnreached">プロジェクトのホストに接続できませんでした - もう一度お試しください</string>
     <string name="settleProblemLocalConflict">最新の状態にできませんでした - 作業とプロジェクトが同じ箇所を変更しています</string>
+    <string name="settleProblemLocalMergeFailed">git がプロジェクトにマージできませんでした。プロジェクトは元のままです - git の理由は一等航海士が把握しています</string>
     <string name="settleProblemMissingHere">必要なものがこのコンピューターにありません</string>
     <string name="settleProblemNotSigned">このプロジェクトはコミットに署名しますが、git がマージに署名できませんでした。何も変更されていません。署名キーのロックを解除するか修正してから、もう一度マージしてください</string>
     <string name="settleProblemNotSignedIn">アプリがプロジェクトの保管先にサインインしていません - 設定 → プロジェクトでサインインするか、プロジェクトをこのコンピューターに置いたままにしてください</string>

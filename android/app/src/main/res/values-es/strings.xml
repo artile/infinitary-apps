@@ -11040,6 +11040,7 @@
     <string name="settleProblemHostRefused">el sitio que aloja el proyecto no lo permitió: pide acceso a quien es dueño del proyecto</string>
     <string name="settleProblemHostUnreached">no se pudo conectar con el sitio que aloja el proyecto: inténtalo de nuevo</string>
     <string name="settleProblemLocalConflict">no se pudo actualizar: el trabajo y tu proyecto cambiaron el mismo lugar</string>
+    <string name="settleProblemLocalMergeFailed">git no pudo fusionarla en tu proyecto, que quedó como estaba: tu primer oficial tiene el motivo de git</string>
     <string name="settleProblemMissingHere">falta algo que necesitaba en esta computadora</string>
     <string name="settleProblemNotSigned">este proyecto firma sus confirmaciones y git no pudo firmar la fusión. No cambió nada. Desbloquea o corrige tu clave de firma y vuelve a fusionar.</string>
     <string name="settleProblemNotSignedIn">la app no ha iniciado sesión donde está el proyecto: inicia sesión en Configuración → Proyectos o deja el proyecto en esta computadora</string>
