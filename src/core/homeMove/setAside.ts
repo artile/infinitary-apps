@@ -3,20 +3,15 @@ import { randomUUID } from "node:crypto";
 import { basename, dirname, join } from "node:path";
 import { promisify } from "node:util";
 import * as m from "@shared/i18n/messages.generated";
-import { failureLine } from "@shared/i18n/saidError";
 import {
   SET_ASIDE_ORDER,
-  SET_ASIDE_REFUSAL_CHARS,
-  type SetAsideAnswer,
   type SetAsideThere,
   setAsideMoveSchema,
   setAsideOrders,
 } from "@shared/setAside";
-import { cutText } from "@shared/textCut";
 import { hostEnv } from "../hostEnv";
-import { lstat, mkdir, pathExists, readdir, rename } from "../plainFs";
+import { lstat, mkdir, pathExists, readdir, rename, rm } from "../plainFs";
 import { hostPlatform } from "../platform";
-import { removeUnlocking } from "../removePastRefusals";
 import { sizeOf } from "../tasks/taskLeftovers";
 import { keptRoot } from "../tasks/taskStops";
 import { atUtilityQos } from "../utilityQos";
@@ -159,8 +154,7 @@ export class SetAsideFolders {
       /** The app's main data folder, which holds `moved-away/`. */
       homeData: string;
       trashDir: string;
-      /** Deletes a folder in the trash and answers what in it refused (`WorkspaceService.deleteInBackground`). */
-      deleteInBackground: (dir: string) => Promise<unknown[]>;
+      deleteInBackground: (dir: string) => void;
     },
   ) {}
 
@@ -191,33 +185,26 @@ export class SetAsideFolders {
     return (await Promise.all(folders)).flat().sort((a, b) => b.at - a.at);
   }
 
-  /**
-   * Removes one folder's parts for good; refused while anything still needs
-   * it, and nothing to do once it is gone. The answer is what refused, once
-   * the rest is deleted, since Remove says it; what refused in the trash
-   * stays there for the next start's sweep.
-   */
-  async remove(move: string): Promise<unknown[]> {
+  /** Removes one folder's parts for good; refused while anything still needs it, and nothing to do once it is gone. */
+  async remove(move: string): Promise<void> {
     const aside = join(this.options.homeData, MOVED_AWAY_DIR, setAsideMoveSchema.parse(move));
     if (await this.needed(move)) throw new Error(m.settingsGeneralSetAsideNeededError());
     const parts = await this.parts(move);
     this.sizes.delete(move);
-    if (parts.length === 0) return [];
+    if (parts.length === 0) return;
     const trash = join(this.options.trashDir, `${TRASH_PREFIX}${randomUUID().slice(0, 8)}`);
     await mkdir(trash, { recursive: true });
-    const refusals: unknown[] = [];
     try {
       for (const [index, part] of parts.entries()) {
         const from = join(aside, part);
         // Windows refuses to rename a folder holding an open file; what can go still goes.
-        await rename(from, join(trash, String(index))).catch(async () =>
-          refusals.push(...(await removeUnlocking(from))),
+        await rename(from, join(trash, String(index))).catch(() =>
+          rm(from, { recursive: true, force: true }),
         );
       }
     } finally {
-      refusals.push(...(await this.options.deleteInBackground(trash)));
+      this.options.deleteInBackground(trash);
     }
-    return refusals;
   }
 
   private needed(move: string): Promise<boolean> {
@@ -256,10 +243,9 @@ export function setAsideOnWork(options: {
   /** The work folder. */
   dataDir: string;
   homeKey: string;
-  /** Deletes a folder in the trash and answers what in it refused. */
-  deleteInBackground: (dir: string) => Promise<unknown[]>;
+  deleteInBackground: (dir: string) => void;
   log: (line: string) => void;
-}): (args: unknown) => Promise<SetAsideAnswer> {
+}): (args: unknown) => Promise<{ folders: SetAsideThere[] }> {
   const homeData = dirname(options.dataDir);
   const trashDir = join(options.dataDir, "worktree-trash");
   const folders = new SetAsideFolders({
@@ -272,7 +258,7 @@ export function setAsideOnWork(options: {
   // The work run sweeps its trash only once it loads a conversation, which a computer with none never does.
   void names(trashDir).then((left) => {
     for (const name of left)
-      if (name.startsWith(TRASH_PREFIX)) void options.deleteInBackground(join(trashDir, name));
+      if (name.startsWith(TRASH_PREFIX)) options.deleteInBackground(join(trashDir, name));
   });
   const tells = () => basename(options.dataDir) === WORK_DIR && !firstMateLivesIn(homeData);
   // A first mate that left before its own look at the clones leaves nobody else to take it, and
@@ -285,11 +271,7 @@ export function setAsideOnWork(options: {
   return async (args) => {
     const [{ remove }] = setAsideOrders[SET_ASIDE_ORDER].request.parse(args);
     if (!tells()) return { folders: [] };
-    const [refusal] = remove === undefined ? [] : await folders.remove(remove);
-    const said =
-      refusal === undefined
-        ? {}
-        : { refused: cutText(failureLine(refusal).text, SET_ASIDE_REFUSAL_CHARS) };
-    return { folders: await folders.list(), ...said };
+    if (remove !== undefined) await folders.remove(remove);
+    return { folders: await folders.list() };
   };
 }

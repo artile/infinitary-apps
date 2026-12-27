@@ -1,10 +1,7 @@
 import { type DeviceView, deviceRunsWork } from "@shared/devices";
-import * as m from "@shared/i18n/messages.generated";
-import { failureLine } from "@shared/i18n/saidError";
 import type { CoreInvokeChannel, InvokeRequest, InvokeResponse } from "@shared/ipc";
 import {
   SET_ASIDE_ORDER,
-  type SetAsideAnswer,
   type SetAsideRemove,
   type SetAsideThere,
   type SetAsideView,
@@ -28,18 +25,13 @@ const ANSWER_WAIT_MS = 10_000;
 type Place = {
   on: Pick<SetAsideView[number], "deviceId" | "computer">;
   list(): Promise<SetAsideThere[]>;
-  /** Removes one folder there; answers why something in it could not be deleted, if it did not all go. */
-  remove(move: string): Promise<string | undefined>;
+  remove(move: string): Promise<unknown>;
 };
 
 /** Settings → General's row of what moves set aside, over every computer in reach. */
 export type SetAsideControl = {
   view(): Promise<SetAsideView>;
-  /**
-   * Removes one folder for good on its computer; refused while something
-   * still needs it, and throws what could not be deleted, naming the
-   * computer, once the rest is gone.
-   */
+  /** Removes one folder for good on its computer; refused while something still needs it. */
   remove(folder: SetAsideRemove): Promise<SetAsideView>;
 };
 
@@ -67,22 +59,19 @@ export function homeSetAside({
     takeOver: () => devices.takeOver(),
     homeKey: () => null,
   });
-  const ask = async (deviceId: string, remove?: string): Promise<SetAsideAnswer> =>
+  const ask = async (deviceId: string, remove?: string): Promise<SetAsideThere[]> =>
     setAsideOrders[SET_ASIDE_ORDER].response.parse(
       await workDevices.ask(deviceId, SET_ASIDE_ORDER, [remove === undefined ? {} : { remove }]),
-    );
+    ).folders;
   const askInTime = async (deviceId: string): Promise<SetAsideThere[]> => {
     let timer: NodeJS.Timeout | undefined;
     const late = new Promise<SetAsideThere[]>((resolve) => {
       timer = setTimeout(() => resolve([]), ANSWER_WAIT_MS);
     });
-    const asked = ask(deviceId).then(
-      ({ folders: there }) => there,
-      (caught: unknown) => {
-        console.warn("[devices] a computer did not say what moves set aside there:", caught);
-        return [];
-      },
-    );
+    const asked = ask(deviceId).catch((caught: unknown) => {
+      console.warn("[devices] a computer did not say what moves set aside there:", caught);
+      return [];
+    });
     return Promise.race([asked, late]).finally(() => clearTimeout(timer));
   };
   /** Each computer that can answer now, by the id a folder of it names: none for the first mate's own. */
@@ -93,10 +82,7 @@ export function homeSetAside({
         {
           on: { computer: homeName() },
           list: () => folders.list(),
-          remove: async (move) => {
-            const [refusal] = await folders.remove(move);
-            return refusal === undefined ? undefined : failureLine(refusal).text;
-          },
+          remove: (move) => folders.remove(move),
         },
       ],
       ...devices
@@ -112,7 +98,7 @@ export function homeSetAside({
           {
             on: { deviceId: id, computer: name },
             list: () => askInTime(id),
-            remove: async (move) => (await ask(id, move)).refused,
+            remove: (move) => ask(id, move),
           },
         ]),
     ]);
@@ -127,11 +113,7 @@ export function homeSetAside({
     remove: async ({ deviceId, move }) => {
       const place = places().get(deviceId);
       if (!place) throw new DeviceOutOfReachError();
-      const reason = await place.remove(move);
-      if (reason !== undefined)
-        throw new Error(
-          m.settingsGeneralKeptFilesRefusedOn({ computer: place.on.computer, reason }),
-        );
+      await place.remove(move);
       return view();
     },
   };

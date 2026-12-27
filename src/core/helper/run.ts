@@ -383,7 +383,7 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
     dataDir,
     homeKey: joined.grant.homeKey,
     // What a stop leaves goes at the next start's sweep of the trash (`WorkingCopies`).
-    deleteInBackground: (dir) => deleteTree(dir).catch((caught: unknown) => [caught]),
+    deleteInBackground: (dir) => void deleteTree(dir).catch(() => undefined),
     log,
   });
   // What this computer's finished tasks left (docs/leftover-programs.md,
