@@ -2655,6 +2655,7 @@
 "feedFirstMateRenewedInstructions" = "Die Anweisungen deines ersten Offiziers haben sich geändert, daher macht er in einer neuen Unterhaltung auf %2$@ (%1$@) weiter.";
 "feedFirstMateSaid" = "Erster Offizier: %1$@";
 "feedFirstMateSet" = "Erster Offizier · %1$@";
+"feedFirstmateInterrupted" = "Du hast deinen ersten Offizier unterbrochen.";
 "feedFirstmateStepFiled" = "Für deinen ersten Offizier angelegt, als %1$@ zusammengeführt wurde, wie seine Karte zum Zusammenführen es aufführte";
 "feedFirstmateStepFiledWhy" = "Für deinen ersten Offizier angelegt, als %1$@ zusammengeführt wurde, wie seine Karte zum Zusammenführen es aufführte: %2$@";
 "feedFirstmateWaitedOnCommand" = "dein erster Offizier versucht es von selbst erneut – der App-Befehl %1$@ hat nicht rechtzeitig geantwortet";
@@ -9679,6 +9680,7 @@
 "shellKeyReminderHint" = "einmal drücken, dann endet dieser Hinweis";
 "shellKeyReminderNotTyping" = "außer beim Tippen";
 "shellLastTurnFromCommand" = "Von %1$@";
+"shellLastTurnInterrupted" = "Unterbrochen";
 "shellLastTurnPictureOnly" = "Ein Bild";
 "shellLastTurnRevert" = "Deine letzte Nachricht zurücknehmen";
 "shellLastTurnReverted" = "Zurückgenommen";

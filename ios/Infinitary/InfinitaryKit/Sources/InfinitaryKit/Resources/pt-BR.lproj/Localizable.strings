@@ -2655,6 +2655,7 @@
 "feedFirstMateRenewedInstructions" = "As instruções do seu imediato mudaram, então ele continua em uma nova conversa em %2$@ (%1$@).";
 "feedFirstMateSaid" = "Imediato: %1$@";
 "feedFirstMateSet" = "Imediato · %1$@";
+"feedFirstmateInterrupted" = "Você interrompeu seu imediato.";
 "feedFirstmateStepFiled" = "Registrada para seu imediato quando %1$@ foi mesclada, como o cartão de mesclagem listava";
 "feedFirstmateStepFiledWhy" = "Registrada para seu imediato quando %1$@ foi mesclada, como o cartão de mesclagem listava: %2$@";
 "feedFirstmateWaitedOnCommand" = "seu imediato vai tentar de novo sozinho - o comando do app %1$@ não respondeu a tempo";
@@ -9679,6 +9680,7 @@
 "shellKeyReminderHint" = "pressione uma vez e isto para";
 "shellKeyReminderNotTyping" = "quando não estiver digitando";
 "shellLastTurnFromCommand" = "De %1$@";
+"shellLastTurnInterrupted" = "Interrompida";
 "shellLastTurnPictureOnly" = "Uma imagem";
 "shellLastTurnRevert" = "Reverter sua última mensagem";
 "shellLastTurnReverted" = "Revertida";

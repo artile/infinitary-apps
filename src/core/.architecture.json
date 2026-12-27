@@ -3800,7 +3800,7 @@
         {
           "from": "pending",
           "to": "held",
-          "why": "the turn failed or paused",
+          "why": "the turn failed, paused or was interrupted",
           "by": "orchestrator"
         },
         {

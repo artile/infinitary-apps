@@ -3090,6 +3090,7 @@
     <string name="feedFirstMateRenewedInstructions">Your first mate\'s instructions changed, so it carries on in a new conversation on %2$s (%1$s).</string>
     <string name="feedFirstMateSaid">First mate: %1$s</string>
     <string name="feedFirstMateSet">First mate · %1$s</string>
+    <string name="feedFirstmateInterrupted">You interrupted your first mate.</string>
     <string name="feedFirstmateStepFiled">Filed for your first mate when %1$s merged, as its merge card listed</string>
     <string name="feedFirstmateStepFiledWhy">Filed for your first mate when %1$s merged, as its merge card listed: %2$s</string>
     <string name="feedFirstmateWaitedOnCommand">your first mate will try again - the app\'s command %1$s did not answer in time</string>
@@ -11022,6 +11023,7 @@
     <string name="shellKeyReminderHint">press it once and this stops</string>
     <string name="shellKeyReminderNotTyping">when not typing</string>
     <string name="shellLastTurnFromCommand">From %1$s</string>
+    <string name="shellLastTurnInterrupted">Interrupted</string>
     <string name="shellLastTurnPictureOnly">A picture</string>
     <string name="shellLastTurnRevert">Revert your last message</string>
     <string name="shellLastTurnReverted">Reverted</string>

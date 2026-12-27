@@ -3306,6 +3306,7 @@
     <string name="feedFirstMateRenewedInstructions">Инструкции старпома изменились, поэтому он продолжает в новом разговоре на %2$s (%1$s).</string>
     <string name="feedFirstMateSaid">Старпом: %1$s</string>
     <string name="feedFirstMateSet">Старпом · %1$s</string>
+    <string name="feedFirstmateInterrupted">Вы прервали старпома.</string>
     <string name="feedFirstmateStepFiled">Записано для вашего старпома после слияния %1$s, как было указано в его карточке слияния</string>
     <string name="feedFirstmateStepFiledWhy">Записано для вашего старпома после слияния %1$s, как было указано в его карточке слияния: %2$s</string>
     <string name="feedFirstmateWaitedOnCommand">ваш старпом сам попробует ещё раз — команда приложения %1$s не ответила вовремя</string>
@@ -11692,6 +11693,7 @@
     <string name="shellKeyReminderHint">нажмите её один раз, и напоминание исчезнет</string>
     <string name="shellKeyReminderNotTyping">когда вы не печатаете</string>
     <string name="shellLastTurnFromCommand">Через %1$s</string>
+    <string name="shellLastTurnInterrupted">Прервано</string>
     <string name="shellLastTurnPictureOnly">Изображение</string>
     <string name="shellLastTurnRevert">Отменить ваше последнее сообщение</string>
     <string name="shellLastTurnReverted">Отменено</string>

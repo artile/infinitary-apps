@@ -55,6 +55,14 @@ export const PLACED_SESSION_MEMBERS = {
     stays: "one-record",
     why: "only the watched time bounds' watcher calls it (`BoundsWatcher`), and only the first mate's seat, which the home alone holds, opens with watched bounds; a crewmate's conversation there carries none (`bounds` carries only `retries`)",
   },
+  endTurn: {
+    stays: "one-record",
+    why: "only the watched time bounds' watcher answers it (`BoundsWatcher`), for the first mate's seat, which the home alone holds; a crewmate's turn is stopped by Interrupt",
+  },
+  letGoNow: {
+    stays: "one-record",
+    why: "only `endTurn` asks it, of the first mate's seat, which the home alone holds",
+  },
   steersInQuestion: {
     stays: "one-record",
     why: "only the first mate's seat, which the home alone holds, asks after the steers a turn left with its client; a crewmate's go back on its lane at the turn's end (`takeUndeliveredSteers`)",

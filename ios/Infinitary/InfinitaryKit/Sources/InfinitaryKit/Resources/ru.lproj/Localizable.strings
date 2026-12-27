@@ -2655,6 +2655,7 @@
 "feedFirstMateRenewedInstructions" = "Инструкции старпома изменились, поэтому он продолжает в новом разговоре на %2$@ (%1$@).";
 "feedFirstMateSaid" = "Старпом: %1$@";
 "feedFirstMateSet" = "Старпом · %1$@";
+"feedFirstmateInterrupted" = "Вы прервали старпома.";
 "feedFirstmateStepFiled" = "Записано для вашего старпома после слияния %1$@, как было указано в его карточке слияния";
 "feedFirstmateStepFiledWhy" = "Записано для вашего старпома после слияния %1$@, как было указано в его карточке слияния: %2$@";
 "feedFirstmateWaitedOnCommand" = "ваш старпом сам попробует ещё раз — команда приложения %1$@ не ответила вовремя";
@@ -9679,6 +9680,7 @@
 "shellKeyReminderHint" = "нажмите её один раз, и напоминание исчезнет";
 "shellKeyReminderNotTyping" = "когда вы не печатаете";
 "shellLastTurnFromCommand" = "Через %1$@";
+"shellLastTurnInterrupted" = "Прервано";
 "shellLastTurnPictureOnly" = "Изображение";
 "shellLastTurnRevert" = "Отменить ваше последнее сообщение";
 "shellLastTurnReverted" = "Отменено";

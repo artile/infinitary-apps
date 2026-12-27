@@ -2982,6 +2982,7 @@
     <string name="feedFirstMateRenewedInstructions">你的大副的指令已更改，所以它在 %2$s (%1$s) 上的新对话中继续。</string>
     <string name="feedFirstMateSaid">大副：%1$s</string>
     <string name="feedFirstMateSet">大副 · %1$s</string>
+    <string name="feedFirstmateInterrupted">你中断了大副。</string>
     <string name="feedFirstmateStepFiled">%1$s 合并时，按其合并卡片所列，记为大副的任务</string>
     <string name="feedFirstmateStepFiledWhy">%1$s 合并时，按其合并卡片所列，记为大副的任务：%2$s</string>
     <string name="feedFirstmateWaitedOnCommand">你的大副会自动重试——应用的命令 %1$s 没有及时响应</string>
@@ -10687,6 +10688,7 @@
     <string name="shellKeyReminderHint">按一次后不再显示</string>
     <string name="shellKeyReminderNotTyping">不在打字时</string>
     <string name="shellLastTurnFromCommand">来自 %1$s</string>
+    <string name="shellLastTurnInterrupted">已中断</string>
     <string name="shellLastTurnPictureOnly">一张图片</string>
     <string name="shellLastTurnRevert">撤回你的上一条消息</string>
     <string name="shellLastTurnReverted">已撤回</string>

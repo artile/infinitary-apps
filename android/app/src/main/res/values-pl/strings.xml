@@ -3306,6 +3306,7 @@
     <string name="feedFirstMateRenewedInstructions">Instrukcje twojego pierwszego oficera się zmieniły, więc kontynuuje w nowej rozmowie na %2$s (%1$s).</string>
     <string name="feedFirstMateSaid">Pierwszy oficer: %1$s</string>
     <string name="feedFirstMateSet">Pierwszy oficer · %1$s</string>
+    <string name="feedFirstmateInterrupted">Przerwano pracę twojego pierwszego oficera.</string>
     <string name="feedFirstmateStepFiled">Dodano dla twojego pierwszego oficera po scaleniu zmiany %1$s, zgodnie z jej kartą scalenia</string>
     <string name="feedFirstmateStepFiledWhy">Dodano dla twojego pierwszego oficera po scaleniu zmiany %1$s, zgodnie z jej kartą scalenia: %2$s</string>
     <string name="feedFirstmateWaitedOnCommand">twój pierwszy oficer sam spróbuje ponownie – polecenie aplikacji %1$s nie odpowiedziało na czas</string>
@@ -11692,6 +11693,7 @@
     <string name="shellKeyReminderHint">naciśnij go raz, a to zniknie</string>
     <string name="shellKeyReminderNotTyping">gdy nie piszesz</string>
     <string name="shellLastTurnFromCommand">Z polecenia %1$s</string>
+    <string name="shellLastTurnInterrupted">Przerwano</string>
     <string name="shellLastTurnPictureOnly">Obraz</string>
     <string name="shellLastTurnRevert">Cofnij swoją ostatnią wiadomość</string>
     <string name="shellLastTurnReverted">Cofnięto</string>

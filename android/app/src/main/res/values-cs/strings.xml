@@ -3306,6 +3306,7 @@
     <string name="feedFirstMateRenewedInstructions">Pokyny vašeho prvního důstojníka se změnily, takže pokračuje v nové konverzaci u poskytovatele %2$s (%1$s).</string>
     <string name="feedFirstMateSaid">První důstojník: %1$s</string>
     <string name="feedFirstMateSet">První důstojník · %1$s</string>
+    <string name="feedFirstmateInterrupted">Přerušili jste svého prvního důstojníka.</string>
     <string name="feedFirstmateStepFiled">Zařazeno pro vašeho prvního důstojníka po sloučení změny %1$s, jak uváděla její karta sloučení</string>
     <string name="feedFirstmateStepFiledWhy">Zařazeno pro vašeho prvního důstojníka po sloučení změny %1$s, jak uváděla její karta sloučení: %2$s</string>
     <string name="feedFirstmateWaitedOnCommand">váš první důstojník to zkusí znovu sám – příkaz aplikace %1$s neodpověděl včas</string>
@@ -11692,6 +11693,7 @@
     <string name="shellKeyReminderHint">stiskněte ji jednou a tento tip zmizí</string>
     <string name="shellKeyReminderNotTyping">když nepíšete</string>
     <string name="shellLastTurnFromCommand">Z příkazu %1$s</string>
+    <string name="shellLastTurnInterrupted">Přerušeno</string>
     <string name="shellLastTurnPictureOnly">Obrázek</string>
     <string name="shellLastTurnRevert">Vzít zpět poslední zprávu</string>
     <string name="shellLastTurnReverted">Vzato zpět</string>
