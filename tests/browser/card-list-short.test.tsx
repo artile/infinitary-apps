@@ -50,7 +50,7 @@ const asideLine = () =>
 const waitingRows = () => [...(list()?.querySelectorAll<HTMLElement>('[role="option"]') ?? [])];
 const asideRows = () => [...(list()?.querySelectorAll<HTMLElement>("[data-list-aside-row]") ?? [])];
 const asideBox = () => list()?.querySelector<HTMLElement>("[data-card-list-aside-rows]");
-const messageBox = () => document.querySelector<HTMLTextAreaElement>("textarea");
+const messageBox = () => document.querySelector<HTMLTextAreaElement>("[data-prompt-dock] textarea");
 
 /** The list's surface and the message box, rounded, so a test waits until both stop moving. */
 const layout = () =>
@@ -153,7 +153,12 @@ test("with the put-aside cards open on a short page, every row can be scrolled t
   const last = asideRows().at(-1) as HTMLElement;
   expect(reach(last)).toBe(9);
   console.error("DIAG before click", JSON.stringify(last.getBoundingClientRect()), innerWidth, innerHeight);
-  await userEvent.click(page.elementLocator(last));
+  {
+    const at = last.getBoundingClientRect();
+    const hit = document.elementFromPoint(at.left + at.width / 2, at.top + at.height / 2);
+    console.error("DIAG center hit", hit?.outerHTML.slice(0, 200), last.outerHTML.slice(0, 200));
+  }
+  await userEvent.click(page.elementLocator(last), { timeout: 8000 } as never);
   await expect
     .poll(() => bridge.requests("inf:cards:minimize"))
     .toContainEqual([last.getAttribute("data-list-aside-row"), false]);
