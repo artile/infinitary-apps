@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { PHONE_MESSAGES_PATH } from "./generate-messages.ts";
 import { catalogHosts, HOST_MODULES, hostCodeReach, PHONE_CARD_CATALOG } from "./phone-card-modules.ts";
+import { phoneVersion, writtenPhoneFiles } from "./phone-files.ts";
 import { PACKAGE_TEST_FIXTURES, PART_OWNERS, phoneFileOwners, SHARED_FILE_OWNERS } from "./phone-part-owners.ts";
 import { commentOnly } from "./source-comments.ts";
 import { before, catalogFileLines, changedMessages, changedSides, diffHunks, hostCalls, hostLines, quietLine } from "./words-diff.ts";
@@ -25,6 +26,9 @@ const INPUTS = [
   "scripts/phone-checks.ts", "scripts/phone-failure-logs.ts", "scripts/phone-activity.ts", "scripts/phone-simulator.ts",
   // INF-1645: the one Xcode and iOS simulator every Mac's phone check uses.
   "scripts/phone-pin.json",
+  // Writes the phone's generated files, which the chooser compares between two versions.
+  "scripts/phone-files.ts",
+  ".github/actions/phone-files/action.yml",
   // INF-1596: the sweep of earlier runs' simulators and scratch folders at the gate's start.
   "scripts/phone-leftovers.ts",
   // INF-5387 piece 1: the deadline of every command the gate runs.
@@ -1543,39 +1547,44 @@ function main(): void {
   const onBatch = batchBase(merged.base, values.head, git, earlier, [], deleted);
   const base = { base: onBatch.base, ignored: merged.ignored };
   if (onBatch.batch) console.error(`This branch is built on the batch or practice version ${onBatch.batch}; comparing with it.`);
+  // The phone's generated files are not committed, so a version is compared as scripts/phone-files.ts builds it.
+  const sincePass = Boolean(values.since || values.failed);
+  const version = (from: string, head: string) => phoneVersion(root, from, head, { sincePass });
   // Chooses the parts the change reaches, comparing only the change's own edits since `sinceCommit` when it names one;
   // `wholeEdited` names the parts whose test code the whole change edits (requestedParts).
   const choose = (sinceCommit: string | undefined, wholeEdited: readonly string[] = []) => {
-    const range = `${base.base}...${values.head}`;
     let paths: string[] | undefined;
+    let now: ReturnType<typeof version> | undefined;
     try {
-      paths = git(["diff", "--name-only", "-z", range, "--"]).split("\0").filter(Boolean);
-    } catch { /* An unreadable comparison must not silently omit the gate. */ }
+      now = version(base.base, values.head);
+      paths = git(["diff", "--name-only", "-z", now.point, now.head, "--"]).split("\0").filter(Boolean);
+    } catch (error) {
+      // An unreadable comparison must not silently omit the gate.
+      console.error(`The change could not be read: ${(error as Error).message}`);
+    }
     // INF-4071: after a pass, only the files the change's own edits since that version reach count; the others keep
     // the earlier pass as their proof. A last pass that cannot be read leaves the whole change counted.
     let since: { commit: string; batch?: string } & ReturnType<typeof editsSince> | undefined;
-    if (sinceCommit && paths) {
+    if (sinceCommit && now) {
       try {
         const last = batchBase(requestBase(readable.base, sinceCommit, git).base, sinceCommit, git, earlier, [], deleted);
         if (last.batch) console.error(`The earlier version ${sinceCommit} was built on the batch version ${last.batch}; reading its edit from it.`);
-        const version = (from: string, head: string) => ({ point: git(["merge-base", from, head]).trim(), head });
         since = { commit: sinceCommit, ...(last.batch ? { batch: last.batch } : {}),
-          ...editsSince(git, version(last.base, sinceCommit), version(base.base, values.head)) };
+          ...editsSince(git, version(last.base, sinceCommit), now) };
         paths = since.files;
       } catch {
         console.error(`Phone version ${sinceCommit} could not be read; comparing the whole change with ${base.base}.`);
       }
     }
     // INF-17036: a Swift or Kotlin file whose whole change since the merge point touches only comments builds the same
-    // app and tests, so it is no phone input; an unreadable side keeps it.
+    // app and tests, so it is no phone input; an unreadable side keeps it. Both sides are read from the compared trees,
+    // which alone hold the generated files.
     let quiet: string[] = [];
-    if (paths) {
-      try {
-        const point = git(["merge-base", base.base, values.head]).trim();
-        const show = (commit: string, path: string) => { try { return git(["show", `${commit}:${path}`]); } catch { return undefined; } };
-        quiet = paths.filter((path) => commentOnly(path, show(point, path), show(values.head, path)));
-        paths = paths.filter((path) => !quiet.includes(path));
-      } catch { /* With no merge point read, every changed file counts. */ }
+    if (paths && now) {
+      const { point, head } = now;
+      const show = (tree: string, path: string) => { try { return git(["show", `${tree}:${path}`]); } catch { return undefined; } };
+      quiet = paths.filter((path) => commentOnly(path, show(point, path), show(head, path)));
+      paths = paths.filter((path) => !quiet.includes(path));
     }
     // The test files the comparison counts, so a narrowed comparison reads no other test file's edits.
     const macTests = PHONE_PARTS.flatMap((part) => "mac" in part && part.mac ? [suiteFile(part)!] : []);
@@ -1584,7 +1593,7 @@ function main(): void {
     // pass, the words, generated-file and test readers read only the change's own edits since it (editsSince), so an
     // edit the pass already proved reaches no part again.
     const changeDiff = (files: string[]) =>
-      since ? since.diff(files) : git(["diff", "-U0", "--no-renames", range, "--", ...files]);
+      since ? since.diff(files) : git(["diff", "-U0", "--no-renames", now!.point, now!.head, "--", ...files]);
     let generatedDiff: string | undefined;
     if (paths?.includes(GENERATED_CONTRACT)) {
       try {
@@ -1613,7 +1622,8 @@ function main(): void {
         } catch { /* With no record read, a host's own code keeps every owner. */ }
         const sources = new Map<string, string>();
         try {
-          for (const path of git(["ls-files", "-z", "--", "ios/"]).split("\0").filter((each) => each.endsWith(".swift"))) {
+          const held = git(["ls-files", "-z", "--", "ios/"]).split("\0");
+          for (const path of new Set([...held, ...writtenPhoneFiles(root)].filter((each) => each.startsWith("ios/") && each.endsWith(".swift")))) {
             const text = readFile(join(root, path));
             if (text !== undefined) sources.set(path, text);
           }
