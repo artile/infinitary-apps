@@ -18797,6 +18797,14 @@ ${FRAME_KEYBOARD_SCRIPT}
      */
     retries: literal(true).optional(),
     /**
+     * Set once a start this window's own service manager gave the first mate did
+     * not last: it failed, never came, or its runs kept ending before one
+     * welcomed the window. Start it here then runs the first mate in this window
+     * instead of asking for the same start again. `mac` has the line name the
+     * permission macOS keeps for the background.
+     */
+    background: _enum(["mac", "other"]).optional(),
+    /**
      * Why a start this window asked of macOS ran nothing: launchd's own reason from its log, a log
      * this account cannot read, or `never-ran`, where launchd took the job, was asked to start it
      * directly too and never ran it, which writes no reason (`kickRunAgent`).

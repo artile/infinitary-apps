@@ -57699,6 +57699,41 @@ var PhoneCardCatalog = (function(exports) {
     }
     return `macOS could not start your first mate: ${reason}`;
   }
+  function commandNoticeMacSetting() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قد لا يسمح macOS لـInfinitary بالعمل في الخلفية. إذا كان Infinitary متوقفًا في إعدادات النظام › عام › عناصر تسجيل الدخول، ففعّله.`;
+      case "cs":
+        return `macOS možná aplikaci Infinitary nedovoluje běžet na pozadí. Pokud je Infinitary v Nastavení systému › Obecné › Položky po přihlášení vypnutá, zapněte ji.`;
+      case "de":
+        return `macOS lässt Infinitary möglicherweise nicht im Hintergrund laufen. Wenn Infinitary in Systemeinstellungen › Allgemein › Anmeldeobjekte ausgeschaltet ist, schalte es ein.`;
+      case "es":
+        return `Es posible que macOS no permita que Infinitary funcione en segundo plano. Si Infinitary está desactivado en Configuración del Sistema › General › Ítems de inicio, actívalo.`;
+      case "fr":
+        return `macOS n’autorise peut-être pas Infinitary à fonctionner en arrière-plan. Si Infinitary est désactivé dans Réglages Système › Général › Ouverture, activez-le.`;
+      case "ja":
+        return `macOSがInfinitaryのバックグラウンドでの実行を許可していない可能性があります。システム設定 › 一般 › ログイン項目 でInfinitaryがオフの場合は、オンにしてください。`;
+      case "ko":
+        return `macOS가 Infinitary의 백그라운드 실행을 허용하지 않는 것일 수 있어요. 시스템 설정 › 일반 › 로그인 항목에서 Infinitary가 꺼져 있으면 켜세요.`;
+      case "pl":
+        return `Możliwe, że macOS nie pozwala Infinitary działać w tle. Jeśli Infinitary jest wyłączone w Ustawieniach systemowych › Ogólne › Rzeczy otwierane podczas logowania, włącz je.`;
+      case "pt-BR":
+        return `Talvez o macOS não esteja deixando o Infinitary rodar em segundo plano. Se o Infinitary estiver desativado em Ajustes do Sistema › Geral › Itens de Início, ative-o.`;
+      case "ru":
+        return `Возможно, macOS не разрешает Infinitary работать в фоновом режиме. Если Infinitary отключено в Системных настройках › Основные › Объекты входа, включите его.`;
+      case "vi":
+        return `Có thể macOS không cho phép Infinitary chạy nền. Nếu Infinitary đang tắt trong Cài đặt hệ thống › Cài đặt chung › Mục đăng nhập, hãy bật lên.`;
+      case "zh-Hans":
+        return `macOS 可能不允许 Infinitary 在后台运行。如果 Infinitary 在“系统设置” › “通用” › “登录项”中处于关闭状态，请将它打开。`;
+      case "zh-Hant":
+        return `macOS 可能不允許 Infinitary 在背景執行。如果 Infinitary 在「系統設定」›「一般」›「登入項目」中處於關閉狀態，請將它開啟。`;
+      case "en-XA":
+        return `[ɱáçÖŠ ɱáý ñöţ ƀé ļéţţîñĝ Îñƒîñîţáŕý ŕûñ îñ ţĥé ƀáçķĝŕöûñð. Îƒ Îñƒîñîţáŕý îš öƒƒ îñ Šýšţéɱ Šéţţîñĝš › Ĝéñéŕáļ › Ļöĝîñ Îţéɱš, ţûŕñ îţ öñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮macOS may not be letting Infinitary run in the background. If Infinitary is off in System Settings › General › Login Items, turn it on.‬`;
+    }
+    return `macOS may not be letting Infinitary run in the background. If Infinitary is off in System Settings › General › Login Items, turn it on.`;
+  }
   function commandNoticeNotAnsweringRetry() {
     switch (currentLanguage()) {
       case "ar":
@@ -58788,6 +58823,41 @@ var PhoneCardCatalog = (function(exports) {
         return `‮Give it time. This window will connect automatically.‬`;
     }
     return `Give it time. This window will connect automatically.`;
+  }
+  function commandNoticeWindowBackground() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر على نائب القبطان مواصلة العمل في الخلفية. ابدأه هنا لتشغيله في هذه النافذة.`;
+      case "cs":
+        return `Váš první důstojník se nemohl udržet v běhu na pozadí. Spusťte ho tady a poběží v tomto okně.`;
+      case "de":
+        return `Dein erster Offizier konnte nicht im Hintergrund weiterlaufen. Starte ihn hier, um ihn in diesem Fenster auszuführen.`;
+      case "es":
+        return `Tu primer oficial no pudo seguir funcionando en segundo plano. Inícialo aquí para ejecutarlo en esta ventana.`;
+      case "fr":
+        return `Votre second n’a pas pu continuer à fonctionner en arrière-plan. Démarrez-le ici pour le lancer dans cette fenêtre.`;
+      case "ja":
+        return `一等航海士はバックグラウンドで実行を続けられませんでした。ここで開始すると、このウインドウで実行します。`;
+      case "ko":
+        return `일등항해사가 백그라운드에서 계속 실행되지 못했어요. 여기서 시작하면 이 창에서 실행해요.`;
+      case "pl":
+        return `Twój pierwszy oficer nie mógł dalej działać w tle. Uruchom go tutaj, aby działał w tym oknie.`;
+      case "pt-BR":
+        return `Seu imediato não conseguiu continuar rodando em segundo plano. Inicie-o aqui para executá-lo nesta janela.`;
+      case "ru":
+        return `Ваш старпом не смог продолжить работу в фоновом режиме. Запустите его здесь, чтобы он работал в этом окне.`;
+      case "vi":
+        return `Thuyền phó của bạn không thể tiếp tục chạy nền. Hãy khởi chạy tại đây để chạy trong cửa sổ này.`;
+      case "zh-Hans":
+        return `你的大副无法在后台持续运行。在这里开始它，即可在此窗口中运行。`;
+      case "zh-Hant":
+        return `你的大副無法在背景持續執行。在這裡開始它，即可在此視窗中執行。`;
+      case "en-XA":
+        return `[Ýöûŕ ƒîŕšţ ɱáţé çöûļð ñöţ ķééþ ŕûññîñĝ îñ ţĥé ƀáçķĝŕöûñð. Šţáŕţ îţ ĥéŕé ţö ŕûñ îţ îñ ţĥîš ŵîñðöŵ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your first mate could not keep running in the background. Start it here to run it in this window.‬`;
+    }
+    return `Your first mate could not keep running in the background. Start it here to run it in this window.`;
   }
   function commandNoticeWindowCrashed() {
     switch (currentLanguage()) {
@@ -364150,6 +364220,7 @@ var PhoneCardCatalog = (function(exports) {
     commandNoticeMacLogUnreadable,
     commandNoticeMacNeverRan,
     commandNoticeMacReason,
+    commandNoticeMacSetting,
     commandNoticeNotAnsweringRetry,
     commandNoticePrivacy,
     commandNoticeRepeat,
@@ -364181,6 +364252,7 @@ var PhoneCardCatalog = (function(exports) {
     commandNoticeTitle,
     commandNoticeUnreachable,
     commandNoticeWait,
+    commandNoticeWindowBackground,
     commandNoticeWindowCrashed,
     commandNoticeWindowHeld,
     commandNoticeWindowNotAnswering,
@@ -373600,6 +373672,7 @@ var PhoneCardCatalog = (function(exports) {
     "commandNoticeMacLogUnreadable": [],
     "commandNoticeMacNeverRan": [],
     "commandNoticeMacReason": ["reason"],
+    "commandNoticeMacSetting": [],
     "commandNoticeNotAnsweringRetry": [],
     "commandNoticePrivacy": [],
     "commandNoticeRepeat": [],
@@ -373631,6 +373704,7 @@ var PhoneCardCatalog = (function(exports) {
     "commandNoticeTitle": [],
     "commandNoticeUnreachable": [],
     "commandNoticeWait": [],
+    "commandNoticeWindowBackground": [],
     "commandNoticeWindowCrashed": [],
     "commandNoticeWindowHeld": [],
     "commandNoticeWindowNotAnswering": [],
@@ -383055,6 +383129,7 @@ var PhoneCardCatalog = (function(exports) {
     commandNoticeMacLogUnreadable,
     commandNoticeMacNeverRan,
     commandNoticeMacReason,
+    commandNoticeMacSetting,
     commandNoticeNotAnsweringRetry,
     commandNoticePrivacy,
     commandNoticeRepeat,
@@ -383086,6 +383161,7 @@ var PhoneCardCatalog = (function(exports) {
     commandNoticeTitle,
     commandNoticeUnreachable,
     commandNoticeWait,
+    commandNoticeWindowBackground,
     commandNoticeWindowCrashed,
     commandNoticeWindowHeld,
     commandNoticeWindowNotAnswering,

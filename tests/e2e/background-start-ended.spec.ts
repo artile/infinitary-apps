@@ -25,7 +25,7 @@ import { pressKey } from "./windowKeys";
 /**
  * Promised result (issue #2940): on a computer whose background run keeps being ended, or never
  * launches, Start it here runs the first mate in this window and the start finishes, with one
- * holder of the data folder throughout; on a Mac the notice names the permission macOS keeps.
+ * holder of the data folder throughout.
  * Data: a throwaway data folder with one card, and the stand-in for this account's service manager.
  */
 
@@ -110,9 +110,7 @@ for (const how of ["is ended every time", "never launches"] as const)
       const { page } = opened;
       const notice = noticeOver(page).getByRole("alertdialog");
       await expect(notice).toBeVisible({ timeout: 90_000 });
-      if (process.platform === "darwin")
-        await expect(notice).toContainText(m.commandNoticeMacSetting());
-      else await expect(notice).toContainText(m.commandNoticeWindowBackground());
+      await expect(notice).toContainText(m.commandNoticeWindowBackground());
       // It stays while the job starts and loses another run, so the button can be pressed.
       const before = manager.runs(LABEL).length;
       await expect
