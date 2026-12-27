@@ -815,8 +815,16 @@ A Pi crewmate's shell has no Claude client and moves every command past 3 second
 The Claude crewmate keeps the run inside its turn:
 
 1. Start the command from its own shell.
-   Claude's shell runs a foreground command for at most 10 minutes and then moves it to the background, still under the client; a run that may take longer starts as the shell's own background command with its longest allowance.
-2. Hold the turn until the run exits by waiting on it in the foreground: `caffeinate -w PID` with the `pid` that `run-started.json` records, again after each wait's timeout.
+   Claude's shell runs a foreground command for at most two minutes on a client from 2.1.354 (`docs/claude-client.md`,
+   "The crewmate on Claude") and at most 10 on an older one,
+   and then moves it to the background,
+   still under the client;
+   a run that may take longer starts as the shell's own background command with its longest allowance.
+2. Hold the turn until the run exits by waiting on it in the foreground:
+   `caffeinate -w PID` with the `pid` that `run-started.json` records,
+   again each time the client moves a wait to the background:
+   after two minutes on a client from 2.1.354,
+   at the wait's own timeout on an older one.
 3. Report only after the run has exited, because a report can close the task, and the end of the task's client stops the run.
 
 ## Sign-in boundary

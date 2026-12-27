@@ -105,6 +105,7 @@ The words come before the start because a Claude crewmate reads nothing a run pr
 An Antigravity crewmate is told only to give the run the longest limit (`ANTIGRAVITY_LOAD_LINE`): the captain wants no harness change there, since one can get a person's account banned.
 A Pi crewmate's background commands have no time limit.
 A Claude crewmate's client counts a command's own limit from its start and stops the whole process tree when it passes, so every Claude coding session raises the longest limit a command may ask for to 3 days ([Claude client](claude-client.md), "The crewmate on Claude").
+A run started in the foreground leaves the turn free after two minutes there and keeps the rest of that limit, on a client from 2.1.354.
 A lost claim reply may finish on the host later, but neither that reply nor a remembered admission starts the program: the wrapper still requires its own fresh successful admission answer.
 Admission recovery applies only before payload creation, never to a payload launch or another command's effects; invalid requests, revoked keys and owner refusals still end the waiting wrapper at once, a key whose file is gone among them, so a task's close, the app's quit and its next open after a crash each end it.
 An app quit ends every waiting wrapper this way: the quit stops the crewmate's command, and each open gives the task channel new keys and a new port, so a run that waited keeps only its place ("A whole group's lifetime").
@@ -594,10 +595,13 @@ On a Mac it names `taskpolicy -m`, which ends a program that passes a memory lim
 The app only informs: it never stops, pauses, limits or re-queues the run (INF-1621).
 Memory outside the run's own process group, such as a simulator's, a container's or a separate model server's, is not counted.
 
-A Claude crewmate that waits on a command in its shell reads nothing until the command ends,
-so for this wake and the graphics one below the app first moves each shell command its turn waits on to the client's background,
-where it goes on and is announced when it ends (`backgroundCommands`,
-[Claude client](claude-client.md)).
+A Claude crewmate that waits on a command in its shell reads nothing until the command ends or moves to the client's background.
+A client from 2.1.354 moves it by itself after two minutes and keeps the run's time limit ([Claude client](claude-client.md),
+"The crewmate on Claude"),
+so this wake and the graphics one below wait for that move, at most two minutes.
+On an older client the app first moves each shell command the turn waits on itself,
+where it goes on and is announced when it ends (`backgroundCommands`);
+one from 2.1.285 stops a run moved that way 30 minutes later.
 It never moves a subagent, and a subagent's own command stays with it.
 The client has three seconds to answer (`MOVE_ANSWER_MS`),
 so on a computer that runs work a silent one never holds the task's later orders,

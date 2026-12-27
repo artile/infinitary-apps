@@ -633,8 +633,9 @@ export type ModelSession = {
   /**
    * Moves each shell command the running turn waits on to the client's
    * background, where it goes on and is announced when it ends, so a steer is
-   * read at once. Never a subagent. Answers whether any moved; absent where a
-   * waiting command never holds a steer back.
+   * read at once. Never a subagent. Answers whether any moved, so false from a
+   * client that moves a long one by itself; absent where a waiting command
+   * never holds a steer back.
    */
   backgroundCommands?(): Promise<boolean>;
   /** Steers accepted that no turn took in, taken idle at a turn's end. */
