@@ -32685,6 +32685,12 @@ ${startersHtml()}`;
       /** The captain has handed it back: it may hold what he signed in to, until it stops. */
       returned: literal(true).optional(),
       /**
+       * Which of the captain's holds of this browser it is, from 1, while he
+       * holds it (`numbered-browser-holds`): a phone he confirmed one hold on
+       * asks again for the next (docs/task-browser.md, "From a phone").
+       */
+      hold: number$1().int().min(1).optional(),
+      /**
        * Started by the captain's own click on a page from the task's project
        * (docs/task-browser.md, "A page from the project"): his alone, so the
        * view closes it rather than handing it to a crewmate.

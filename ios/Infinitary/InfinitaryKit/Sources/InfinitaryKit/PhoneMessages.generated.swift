@@ -4224,6 +4224,7 @@ public enum PhoneMessages {
     public static func `phoneAskedRepliedOn`(`card`: String) -> String { PhoneWords.format("phoneAskedRepliedOn", [`card`]) }
     public static func `phoneAskedSaid`() -> String { PhoneWords.format("phoneAskedSaid", []) }
     public static func `phoneBrowserConfirm`() -> String { PhoneWords.format("phoneBrowserConfirm", []) }
+    public static func `phoneBrowserHeldElsewhere`() -> String { PhoneWords.format("phoneBrowserHeldElsewhere", []) }
     public static func `phoneBrowserNoLock`() -> String { PhoneWords.format("phoneBrowserNoLock", []) }
     public static func `phoneBrowserNotConfirmed`() -> String { PhoneWords.format("phoneBrowserNotConfirmed", []) }
     public static func `phoneBrowserOutOfReach`(`computer`: String) -> String { PhoneWords.format("phoneBrowserOutOfReach", [`computer`]) }
@@ -15112,6 +15113,7 @@ extension PhoneWords {
         "phoneAskedRepliedOn": ["card"],
         "phoneAskedSaid": [],
         "phoneBrowserConfirm": [],
+        "phoneBrowserHeldElsewhere": [],
         "phoneBrowserNoLock": [],
         "phoneBrowserNotConfirmed": [],
         "phoneBrowserOutOfReach": ["computer"],

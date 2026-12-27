@@ -4224,6 +4224,7 @@ object PhoneMessages {
     fun `phoneAskedRepliedOn`(`card`: String): String = PhoneWords.format("phoneAskedRepliedOn", listOf(`card`))
     fun `phoneAskedSaid`(): String = PhoneWords.format("phoneAskedSaid", listOf())
     fun `phoneBrowserConfirm`(): String = PhoneWords.format("phoneBrowserConfirm", listOf())
+    fun `phoneBrowserHeldElsewhere`(): String = PhoneWords.format("phoneBrowserHeldElsewhere", listOf())
     fun `phoneBrowserNoLock`(): String = PhoneWords.format("phoneBrowserNoLock", listOf())
     fun `phoneBrowserNotConfirmed`(): String = PhoneWords.format("phoneBrowserNotConfirmed", listOf())
     fun `phoneBrowserOutOfReach`(`computer`: String): String = PhoneWords.format("phoneBrowserOutOfReach", listOf(`computer`))

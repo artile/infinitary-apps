@@ -4514,6 +4514,7 @@
     <string name="phoneAskedRepliedOn">Bạn đã trả lời trên “%1$s”</string>
     <string name="phoneAskedSaid">Bạn đã nói</string>
     <string name="phoneBrowserConfirm">Tiếp quản trình duyệt của tác vụ này</string>
+    <string name="phoneBrowserHeldElsewhere">Bạn đang điều khiển trang này rồi. Để dùng trang ở đây nữa, hãy nhấn Tiếp quản và xác nhận đó là bạn.</string>
     <string name="phoneBrowserNoLock">Hãy đặt mật mã trên điện thoại hoặc máy tính bảng này trước khi tiếp quản trình duyệt của tác vụ.</string>
     <string name="phoneBrowserNotConfirmed">Chưa xác nhận. Trình duyệt vẫn như cũ.</string>
     <string name="phoneBrowserOutOfReach">Không kết nối được với %1$s. Trang sẽ hiện lại tại đây khi có phản hồi.</string>

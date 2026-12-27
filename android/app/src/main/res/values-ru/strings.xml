@@ -4952,6 +4952,7 @@
     <string name="phoneAskedRepliedOn">Вы ответили в карточке «%1$s»</string>
     <string name="phoneAskedSaid">Вы сказали</string>
     <string name="phoneBrowserConfirm">Взять управление браузером этой задачи</string>
+    <string name="phoneBrowserHeldElsewhere">Вы уже управляете этой страницей. Чтобы пользоваться ею и здесь, нажмите «Взять управление» и подтвердите, что это вы.</string>
     <string name="phoneBrowserNoLock">Прежде чем брать управление браузером задачи, задайте код-пароль на этом телефоне или планшете.</string>
     <string name="phoneBrowserNotConfirmed">Не подтверждено. Браузер остаётся как был.</string>
     <string name="phoneBrowserOutOfReach">%1$s вне досягаемости. Страница снова появится здесь, когда компьютер ответит.</string>

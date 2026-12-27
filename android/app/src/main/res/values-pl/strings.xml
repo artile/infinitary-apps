@@ -4952,6 +4952,7 @@
     <string name="phoneAskedRepliedOn">Twoja odpowiedź na karcie „%1$s”</string>
     <string name="phoneAskedSaid">Twoje słowa</string>
     <string name="phoneBrowserConfirm">Przejmij sterowanie przeglądarką tego zadania</string>
+    <string name="phoneBrowserHeldElsewhere">Masz już kontrolę nad tą stroną. Aby używać jej także tutaj, naciśnij Przejmij sterowanie i potwierdź, że to Ty.</string>
     <string name="phoneBrowserNoLock">Zanim przejmiesz sterowanie przeglądarką zadania, ustaw kod na tym telefonie lub tablecie.</string>
     <string name="phoneBrowserNotConfirmed">Nie potwierdzono. Przeglądarka pozostaje bez zmian.</string>
     <string name="phoneBrowserOutOfReach">%1$s jest poza zasięgiem. Strona pojawi się tu ponownie, gdy komputer odpowie.</string>

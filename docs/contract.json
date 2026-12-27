@@ -117126,6 +117126,11 @@
                     "type": "boolean",
                     "const": true
                   },
+                  "hold": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  },
                   "own": {
                     "type": "boolean",
                     "const": true
@@ -194476,6 +194481,11 @@
                             "type": "boolean",
                             "const": true
                           },
+                          "hold": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          },
                           "own": {
                             "type": "boolean",
                             "const": true
@@ -236796,6 +236806,11 @@
                           "returned": {
                             "type": "boolean",
                             "const": true
+                          },
+                          "hold": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
                           },
                           "own": {
                             "type": "boolean",

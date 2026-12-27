@@ -4806,6 +4806,7 @@
     <string name="phoneAskedRepliedOn">Você respondeu em “%1$s”</string>
     <string name="phoneAskedSaid">Você disse</string>
     <string name="phoneBrowserConfirm">Assumir o controle do navegador desta tarefa</string>
+    <string name="phoneBrowserHeldElsewhere">Você já tem o controle desta página. Para usá-la aqui também, pressione Assumir o controle e confirme que é você.</string>
     <string name="phoneBrowserNoLock">Defina um código neste telefone ou tablet antes de assumir o controle do navegador de uma tarefa.</string>
     <string name="phoneBrowserNotConfirmed">Não confirmado. O navegador continua como estava.</string>
     <string name="phoneBrowserOutOfReach">%1$s está fora de alcance. A página volta a aparecer aqui assim que responder.</string>

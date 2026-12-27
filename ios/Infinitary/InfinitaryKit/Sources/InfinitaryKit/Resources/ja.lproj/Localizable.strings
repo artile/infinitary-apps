@@ -4073,6 +4073,7 @@
 "phoneAskedRepliedOn" = "「%1$@」で返信";
 "phoneAskedSaid" = "あなたの発言";
 "phoneBrowserConfirm" = "このタスクのブラウザの操作を引き継ぐ";
+"phoneBrowserHeldElsewhere" = "このページはすでにあなたが操作中です。ここでも使うには、「操作を引き継ぐ」を押して本人確認をしてください。";
 "phoneBrowserNoLock" = "タスクのブラウザの操作を引き継ぐ前に、このスマートフォンまたはタブレットにパスコードを設定してください。";
 "phoneBrowserNotConfirmed" = "確認されませんでした。ブラウザは元のままです。";
 "phoneBrowserOutOfReach" = "%1$@ に接続できません。応答するとページが再びここに表示されます。";

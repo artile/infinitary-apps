@@ -4514,6 +4514,7 @@
     <string name="phoneAskedRepliedOn">「%1$s」で返信</string>
     <string name="phoneAskedSaid">あなたの発言</string>
     <string name="phoneBrowserConfirm">このタスクのブラウザの操作を引き継ぐ</string>
+    <string name="phoneBrowserHeldElsewhere">このページはすでにあなたが操作中です。ここでも使うには、「操作を引き継ぐ」を押して本人確認をしてください。</string>
     <string name="phoneBrowserNoLock">タスクのブラウザの操作を引き継ぐ前に、このスマートフォンまたはタブレットにパスコードを設定してください。</string>
     <string name="phoneBrowserNotConfirmed">確認されませんでした。ブラウザは元のままです。</string>
     <string name="phoneBrowserOutOfReach">%1$s に接続できません。応答するとページが再びここに表示されます。</string>

@@ -4952,6 +4952,7 @@
     <string name="phoneAskedRepliedOn">Vaše odpověď na kartě „%1$s“</string>
     <string name="phoneAskedSaid">Vaše zpráva</string>
     <string name="phoneBrowserConfirm">Převzít ovládání prohlížeče tohoto úkolu</string>
+    <string name="phoneBrowserHeldElsewhere">Tuto stránku už ovládáte. Chcete-li ji používat i tady, stiskněte Převzít ovládání a potvrďte, že jste to vy.</string>
     <string name="phoneBrowserNoLock">Než převezmete ovládání prohlížeče úkolu, nastavte na tomto telefonu nebo tabletu kód.</string>
     <string name="phoneBrowserNotConfirmed">Nepotvrzeno. Prohlížeč zůstává, jak byl.</string>
     <string name="phoneBrowserOutOfReach">%1$s není v dosahu. Stránka se tu znovu zobrazí, jakmile odpoví.</string>

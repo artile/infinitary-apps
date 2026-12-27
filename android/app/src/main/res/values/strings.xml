@@ -4660,6 +4660,7 @@
     <string name="phoneAskedRepliedOn">You replied on “%1$s”</string>
     <string name="phoneAskedSaid">You said</string>
     <string name="phoneBrowserConfirm">Take control of this task\'s browser</string>
+    <string name="phoneBrowserHeldElsewhere">You already have control of this page. To use it here too, press Take control and confirm it is you.</string>
     <string name="phoneBrowserNoLock">Set a passcode on this phone or tablet before you take control of a task\'s browser.</string>
     <string name="phoneBrowserNotConfirmed">Not confirmed. The browser stays as it was.</string>
     <string name="phoneBrowserOutOfReach">%1$s is out of reach. The page shows here again once it answers.</string>
