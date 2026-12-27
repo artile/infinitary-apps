@@ -21720,11 +21720,15 @@ ${FRAME_KEYBOARD_SCRIPT}
     /** Something may still read it or put it back, so it stays for now. */
     needed: boolean()
   });
+  const SET_ASIDE_REFUSAL_CHARS = 4e3;
   const SET_ASIDE_ORDER = "inf:computer:set-aside";
   ({
     [SET_ASIDE_ORDER]: {
       request: tuple([object({ remove: setAsideMoveSchema.optional() })]),
-      response: object({ folders: array(setAsideThereSchema) })
+      response: object({
+        folders: array(setAsideThereSchema),
+        refused: string().max(SET_ASIDE_REFUSAL_CHARS).optional()
+      })
     }
   });
   setAsideThereSchema.extend({
