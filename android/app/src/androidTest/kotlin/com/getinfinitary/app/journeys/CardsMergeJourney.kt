@@ -27,8 +27,9 @@ import java.util.regex.Pattern
  * Decline ends it as answered, shown at the tap; an asked line folds and opens, and names the card a reply or a choice
  * came from, opening it live or past; a held card is never a page until it is released, and a reply under it
  * keeps it on the stage; a card read elsewhere leaves this phone's place, and a card read here is marked seen on the
- * computer; the chevrons go round past either end; an ended card's Close takes it off the stack; a closed card gives way
- * to the card after it; and a thread read a dropped connection failed leaves no out-of-reach words once back in reach.
+ * computer; the chevrons go round past either end; an ended card's thread says what ended it and its Close takes it off
+ * the stack; a closed card gives way to the card after it; and a thread read a dropped connection failed leaves no
+ * out-of-reach words once back in reach.
  *
  * Data: the disposable test home's merge card with its revision and thread, two answer notes, a first mate question,
  * the asked card and the cards a reply and a choice came from,
@@ -477,6 +478,12 @@ class CardsMergeJourney : Journey() {
         assertEquals("The ended card's one button\n${dump()}", fixture.getString("close"),
             label(reveal(inCard(page, "note-done"), "the ended card's Close")))
         requireAbsent(inCard(page, "card-action-build"), "An ended card keeps none of its choices")
+        control(page, "thread-cue", "the ended card's latest line on its face").tapWhenStill()
+        requireVisible(By.res("card-back"), "the ended card's back")
+        onTheBack(fixture.getString("line"), "the line saying what ended the card")
+        picture("$ended-thread")
+        tap(By.res("thread-return"))
+        assertTrue("Card left the ended card's back drawn\n${dump()}", waitForGone(By.res("card-back")))
         picture(ended)
         control(page, "note-done", "the ended card's Close").tapWhenStill()
         assertTrue("Close left the ended card on Home\n${dump()}", leftHome(page))
