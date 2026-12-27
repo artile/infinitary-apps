@@ -90,7 +90,7 @@ export function questionsEndedWith(
  * card answers it in its place.
  */
 export function standsForClose(
-  ended: EndedCards,
+  ended: Pick<EndedCards, "values" | "answer">,
   tasks: Pick<TaskService, "get">,
   taskId: string,
   answering: boolean,

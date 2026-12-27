@@ -27,6 +27,7 @@ import {
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import type { TaskDelivery } from "../storage/taskRecords";
 import { seedTask } from "../tasks/seedTask";
+import { standsForClose } from "./endedWithTask";
 
 fakeCrewTimersEachTest();
 
@@ -167,7 +168,7 @@ it.each(taskClosedReasonSchema.options)(
                 ]
               : [],
           );
-          expect(cards.standsForClose(id, false), at).toBe(stays);
+          expect(standsForClose(cards.ended, tasks, id, false), at).toBe(stays);
           if (stays) {
             const closed = tasks.get(id);
             if (!closed) throw new Error(`${id} left no record`);

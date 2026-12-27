@@ -70,7 +70,7 @@ import {
 } from "./cardThreads";
 import { costCardId } from "./costLimits";
 import { ENDED_STAYS, EndedCards } from "./endedCards";
-import { closeEnded, questionsEndedWith, standsForClose } from "./endedWithTask";
+import { closeEnded, questionsEndedWith } from "./endedWithTask";
 import { HostCardStack } from "./hostCardStack";
 import { withHostAnswerer } from "./hostCards";
 import {
@@ -1689,11 +1689,6 @@ export class CardService {
     }
     if (ended) this.scheduleBroadcast();
     this.releases.writerLeft(taskId);
-  }
-
-  /** Whether a question the task's last close left marked ended stands in for its closing note. */
-  standsForClose(taskId: string, answering: boolean): boolean {
-    return standsForClose(this.ended, this.host.tasks, taskId, answering);
   }
 
   /** The captain closes an ended card (`closeEnded`). */

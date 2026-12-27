@@ -22,6 +22,7 @@ import { clickedMergeCards, writeCancelledLines } from "./cancelledOnCard";
 import type { AnswerTaskClosedPayload } from "./captainWakes";
 import { escapeCardText } from "./cardText";
 import type { PrOutcome } from "./changeMerge";
+import { standsForClose } from "./endedWithTask";
 import { liveAdviceUnder } from "./intakeAdvice";
 import { PULL_REPAIR_TITLE } from "./intentBrief";
 import type { KeptApproval } from "./keptApproval";
@@ -209,7 +210,7 @@ export class TaskClosing {
    *   note, marked as the answer.
    * A question this close took down in front of the captain stands in for
    * that closing note, marked ended with the same sentence, and answers the
-   * message when the note would have (`CardService.standsForClose`).
+   * message when the note would have (`standsForClose`).
    * Work no message of the captain's covers - work the fleet started on
    * its own - puts a note up only when code merged or was released, only
    * when nothing of the task is still on their stack, and only when they
@@ -286,7 +287,7 @@ export class TaskClosing {
     // Its repository's merge notes are off (docs/card-authoring.md, "Merge
     // notes turned off"): the sentence stays on the task's record.
     if (outcome === "merged" && this.host.askEnding.leavesNoNote(record.id)) return;
-    if (this.host.cards.standsForClose(record.id, !beside)) return;
+    if (standsForClose(this.host.cards.ended, this.host.tasks, record.id, !beside)) return;
     const closed = this.host.tasks.get(record.id) ?? record;
     const prUrl = closed.delivery?.prUrl;
     const prNumber = closed.delivery?.prNumber;

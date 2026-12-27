@@ -1494,7 +1494,7 @@ These do not stay:
 - a merge card once the work merged;
 - a note, and a step only the captain can do.
 
-Such a card stands in for the task's closing note, so one ending never leaves two cards (`CardService.standsForClose`, read by `TaskClosing.placeOutcome`).
+Such a card stands in for the task's closing note, so one ending never leaves two cards (`standsForClose`, `src/core/orchestrator/endedWithTask.ts`, read by `TaskClosing.placeOutcome`).
 When that note would have answered the captain's message,
 the newest of the task's ended questions answers it in the note's place:
 the saved row keeps `ended.answers`,
