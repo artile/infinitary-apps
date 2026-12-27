@@ -480,7 +480,13 @@ A task's worktree lives at `userData/worktrees/<task-id>` on the task's branch (
 The branch is the task's own branch when it names one (`docs/forge.md`, "A task's own branch"), else the project's working branch when Settings names one (`docs/forge.md`, "The working branch"); otherwise it is the host's default branch.
 A task's own branch or a working branch that is not a branch where the project lives refuses the start.
 Each task branch carries the git setting `branch.<name>.infinitaryTask=<task id>`, which git moves with a renamed branch and removes with a deleted one, so cleanup tells the app's branches from the person's own whatever their names; a `fm/task-<id>` branch from before the setting is the task's by its name (`src/core/workspace/taskBranches.ts`).
-Marking and unmarking take their turn in the repository's queue for its shared git files (`withWorktreeFiles` in `src/core/workspace/git.ts`), since git refuses a second writer of `.git/config` at once instead of waiting, and several tasks arriving at one computer together mark their branches together.
+Marking,
+unmarking and deleting a branch take their turn in the repository's queue for its shared git files (`withWorktreeFiles` in `src/core/workspace/git.ts`),
+since git refuses a second writer of `.git/config`, at once before git 2.56 and after a second's wait since:
+several tasks arriving at one computer together mark their branches together,
+and a finished task's branch is deleted,
+its settings with it,
+while another task's start marks its own.
 It is **pooled, not rebuilt** (scout `fm3000-warm-worktree-pool-s1`: Infinitary's own code on treehouse's design, no bundled binary): a closed task's tree, once its work is saved on the kept ref, is detached and moved into `userData/worktree-pool/<repo key>/`, reset clean in the background with only `node_modules` kept and its HEAD log cleared, so the next task's reading of what it made starts with its own entries (`docs/helper.md`, "One rule on every computer"), and handed to the next task on the same repository - moved back to that task's path and switched to its branch - so its install is incremental (the scout measured 6.1 s cold against 1.0 s warm on this repository).
 A slot is handed out only when git proves it a detached,
 pristine checkout of that repository and no link in its `node_modules` folders,

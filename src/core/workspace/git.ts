@@ -92,7 +92,7 @@ export async function git(
     ownSigning?: boolean;
   } = {},
 ): Promise<string> {
-  if (args[0] === "worktree")
+  if (args[0] === "worktree" || deletesBranch(args))
     return withWorktreeFiles(repoDir, () => runGit(repoDir, args, options), options);
   if (commandOf(args) !== "fetch") return runGit(repoDir, args, options);
   const fetch = () => runGit(repoDir, args, { ...options, noCleanup: true });
@@ -124,6 +124,11 @@ function commandOf(args: readonly string[]): string | undefined {
   let at = 0;
   while (args[at] === "-c") at += 2;
   return args[at];
+}
+
+/** Git takes a deleted branch's settings out of `.git/config`, so this writes that file too. */
+function deletesBranch(args: readonly string[]): boolean {
+  return commandOf(args) === "branch" && args.includes("-D");
 }
 
 const cleanups = new GitCleanups({
@@ -206,9 +211,10 @@ export async function gitFolderOf(
 
 /**
  * Canonical-common-directory queue for worktree operations, task remote
- * writes and task branch marks: git locks `.git/config` for each write and
- * fails a second writer at once instead of waiting. Never call it from inside
- * a queued `run`, which would wait on itself.
+ * writes, task branch marks and branch deletions: git locks `.git/config` for
+ * each write and fails a second writer, at once before git 2.56 and after a
+ * second's wait since. Never call it, or `git` for a command it queues, from
+ * inside a queued `run`, which would wait on itself.
  */
 export async function withWorktreeFiles<T>(
   repoDir: string,

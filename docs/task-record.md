@@ -603,6 +603,10 @@ A crewmate's report text that ends a turn without the tool carries no result.
 A task running on another computer carries its result home on the report order; every computer taking work on the current contract major supports it.
 
 `branch_from` names, by key, the task whose last commit a task's working copy starts at: that task's branch head while its working copy is present on this Mac, else the kept ref its work was saved on.
+A close saves the work,
+deletes the branch and only then records the copy as removed,
+so a start that finds the branch gone waits for that close to finish and reads the record again (`sourceCommitHere`,
+`src/core/orchestrator/sourceCommit.ts`).
 The host checks it when it is named and again when the task starts, and refuses as tool text an unknown task, the task itself, a task in another project, a working copy on another computer that is still open or running, or a task with neither a branch nor saved work (`handOffShape` in `workShape.ts`).
 A step filed behind work with no working copy yet, open or just claimed for its start while its copy is made, may name it; work running with no working copy, such as a personal-workspace task, is refused; a start that then finds nothing to branch from fails in those words.
 A task whose crewmate has closed while its working copy is still on the computer that ran it, with nothing of it saved here yet, may be named too (`sourceComingHome`): its record closes before that computer saves its work home (`PlacedCopies.retire`), so a program's next part, or a shipping task the first mate names after a program's branch, can be filed in that gap.
@@ -610,6 +614,9 @@ A start from such a source puts the task back in line with a saved wait, never a
 While that computer is out of reach nothing is saved, so it keeps waiting.
 Once the work is saved here, `retire` runs the ready sweep, which starts the task at the saved commit.
 On this Mac the working copy is created at that commit at dispatch (`WorkspaceService.baseAt`) instead of the dispatch base, and the brief says so in one line (`renderBranchFromLine`).
+To another computer that work crosses at the commit the read found,
+not by its branch's name,
+since the close can delete the branch while that computer is asked what it holds (`PlacedCopies.sourceRef`).
 On a computer that runs work the working copy is created at the default branch instead: the source's work kept on this Mac crosses into its repository there as a replacement's saved work does, and the brief tells the crewmate to reset its branch to that commit before anything else, only while its working copy has no edits and no commit of its own, and to stop and report rather than reset otherwise (`renderBranchFromCarriedLine`; `docs/helper.md`, "Starting from a source task").
 A task that starts on an approved version (`built_on`) or a review's version starts there, as on this Mac: its source is not checked at the start, and its brief says nothing of the source.
 Both fields change only on open work that has not started, like `basis`, and both are the first mate's own, so no host stamp writes them (`CAPTAIN_OWNED_SHAPE_FIELDS`); `branch_from` is recorded as a `branch-source` reference ("Relationships").
