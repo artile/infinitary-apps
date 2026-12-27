@@ -21,7 +21,7 @@ import { fixture } from "./settingsTestKit";
  * run naming one key or two different ones (136), asked by a task that holds
  * Allow for this task on every key and by one that holds none, with the
  * policy that applies Always allowed on and off, at a provider and in a local
- * container.
+ * container: 1,088 cases, each saving its use to disk, about 13 seconds.
  */
 
 type State = { ref: string; never: boolean; ask: boolean; allow: boolean; always: boolean };
@@ -110,11 +110,19 @@ describe("no saved decision authorizes a run in a cloud sandbox", () => {
       LOCAL,
     );
     const { id, reason, computer } = inputOf("every", every);
-    await f.settings.elsewhere(
-      { task: HOLDS, computer },
-      { op: "inject", id, reason, facts: every },
-    );
-    await f.click(SECRETS_WORDS.task, f.up().at(-1));
+    const there = { task: HOLDS, computer };
+    const asked = await f.settings.elsewhere(there, { op: "inject", id, reason, facts: every });
+    if (!("receipt" in asked) || !asked.receipt) throw new Error("Nothing was asked.");
+    const { request: first } = asked.receipt;
+    // The click settles once that computer has taken the values and said how its run ended.
+    await Promise.all([
+      f.click(SECRETS_WORDS.task, f.up().at(-1)),
+      f.settings
+        .take(there, first, "take")
+        .then(() =>
+          f.settings.elsewhere(there, { op: "ended", request: first, result: { exitCode: 0 } }),
+        ),
+    ]);
     const owner = f.owner();
     await save(owner);
 
