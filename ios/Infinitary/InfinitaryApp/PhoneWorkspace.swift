@@ -45,7 +45,6 @@ extension EnvironmentValues {
     struct HomeCleared: Equatable { var times = 0; var forCard = false }
     private(set) var homeCleared = HomeCleared()
     func clearHome(forCard: Bool = false) {
-        homeCleared = HomeCleared(times: homeCleared.times + 1, forCard: forCard)
         if forCard { openTask = nil; taskID = nil }
     }
 

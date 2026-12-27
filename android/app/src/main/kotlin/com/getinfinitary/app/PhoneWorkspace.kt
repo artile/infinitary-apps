@@ -351,7 +351,6 @@ fun PhoneWorkspace(
             sheet = PhoneSheet.None
             sceneRecord = null
             // With another card brought forward the tile's card is let go, or the Conversation would come back over the new one.
-            if (forCard) { record = null; conversation.letGo() }
             tab = PhoneTab.Home
         }
         voiceMover.openRecord = { id -> tab = PhoneTab.Tasks; rail = PhoneTab.Tasks; record = id; sceneRecord = null }
