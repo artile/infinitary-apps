@@ -550,18 +550,28 @@ import Testing
     }
 
     /// Going back to Auto reaches the computer as JSON's null, never as a part left out, which would keep the old pick.
+    /// The captain's answer, "a pick holds on that card only": going back to Auto on one card, or picking on it, leaves
+    /// another card's pick as it was and sends nothing for that card.
     @Test func autoGoesAsANullPick() async {
         let home = Home()
         home.answer = { _, change in .object(["draft": Self.draft("card-1", revision: home.sent.count).json]) }
         home.drafts.takesReviewModels = true
-        home.drafts.cards([Self.card("card-1")])
-        var held = Self.draft("card-1", revision: 0)
+        home.drafts.cards([Self.card("card-1"), Self.card("card-2")])
+        var held = Self.draft("card-1", revision: 0), other = Self.draft("card-2", revision: 0)
         held.reviewModel = PhoneReviewPick(actionID: "critique", level: "high").stored
-        home.drafts.welcome([held])
+        let medium = PhoneReviewPick(actionID: "critique", level: "medium")
+        other.reviewModel = medium.stored
+        home.drafts.welcome([held, other])
         #expect(home.drafts.reviewModels["card-1"] != nil)
         home.drafts.pick("card-1", reviewModel: nil)
         await home.pause()
         #expect(home.sent.map(\.change) == [.object(["since": .number(0), "lifecycle": .string("open-1"), "reviewModel": .null])])
+        #expect(home.drafts.reviewModels["card-2"].flatMap(PhoneReviewPick.init) == medium)
+
+        home.drafts.pick("card-1", reviewModel: PhoneReviewPick(actionID: "critique", level: "low"))
+        await home.pause()
+        #expect(home.sent.map(\.card) == ["card-1", "card-1"])
+        #expect(home.drafts.reviewModels["card-2"].flatMap(PhoneReviewPick.init) == medium)
     }
 
     @Test func aCardClosedElsewhereLetsItsDraftGo() async {
