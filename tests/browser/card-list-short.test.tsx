@@ -4,7 +4,7 @@ import { page, userEvent } from "vitest/browser";
 import { fakeBridge } from "./bridge";
 import { seededHome, subscribed } from "./freshHome";
 import { answerStack } from "./stack";
-import { APP_WINDOW, openWindow } from "./window";
+import { openWindow } from "./window";
 
 /**
  * The card list on a page too short for its head, its waiting rows and four
@@ -40,6 +40,13 @@ const SHORT_PAGES = [
   { name: "the smallest window at Size 150%", width: 640, height: 427, draftLines: 0 },
   { name: "the smallest window with an eight-line draft", width: 960, height: 640, draftLines: 8 },
 ] as const;
+
+/**
+ * A page with room for the head, a waiting row, the line and four put-aside
+ * rows under the stage's card cap: the 1200 x 800 opening window caps this
+ * home's list at 304 px, short of the 316 px those take.
+ */
+const ROOMY_PAGE = { width: 1440, height: 900 } as const;
 
 const ROW_HEIGHT = 44;
 const ASIDE_ROWS_SHOWN = 4;
@@ -116,7 +123,7 @@ test("with the put-aside cards open on a short page, every row can be scrolled t
   const bridge = fakeBridge(home);
   answerStack(bridge, home);
   bridge.answer("inf:cards:minimize", { ok: true });
-  await page.viewport(APP_WINDOW.width, APP_WINDOW.height);
+  await page.viewport(ROOMY_PAGE.width, ROOMY_PAGE.height);
   await openWindow(bridge);
   await expect.poll(() => waitingRows().length).toBe(WAITING.length);
   await expect.poll(() => asideLine()?.textContent).toBe(`${ASIDE.length} put aside`);
