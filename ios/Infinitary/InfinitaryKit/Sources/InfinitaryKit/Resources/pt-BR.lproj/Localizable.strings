@@ -2681,6 +2681,8 @@
 "feedMacosPlaceRemovable" = "arquivos de uma unidade externa";
 "feedMacosRefused" = "O macOS já tem uma resposta em %1$@ para %2$@: Não Permitir";
 "feedMacosSomeProgram" = "um programa";
+"feedMacosUnanswered" = "O Infinitary encerrou %3$@: o macOS pediu acesso em %1$@ (%2$@) e ninguém respondeu lá";
+"feedMacosUnansweredAny" = "O Infinitary encerrou %2$@: o macOS pediu uma permissão em %1$@ e ninguém respondeu lá";
 "feedMacosUnheard" = "O Infinitary não consegue mais saber se o macOS tem uma resposta";
 "feedMerged" = "Mesclada";
 "feedMergesOnItsOwn" = "mescla por conta própria";

@@ -8,6 +8,7 @@ import { cutText } from "@shared/textCut";
 import { RENAMED_FROM_LIMIT, UNPUSHED_LIMIT, type Unpushed } from "@shared/workCopies";
 import { operationRefs } from "../forge/gitEndpoint/appOperation";
 import { bundledGit, gitOperationKey, gitRouteParameters, hostEnv, hostPath } from "../hostEnv";
+import { processRoots } from "../placed/processRoots";
 import { atUtilityQos } from "../utilityQos";
 import { fetchFailureKind } from "./fetchFailure";
 import {
@@ -581,6 +582,7 @@ export async function writeGitBlob(repoDir: string, object: string, to: string):
     env: { ...hostEnv(), ...app?.env },
     stdio: ["ignore", "pipe", "pipe"],
   });
+  if (child.pid !== undefined) child.once("exit", processRoots.addOwnWork(child.pid));
   const stderr: Buffer[] = [];
   child.stderr.on("data", (chunk: Buffer) => stderr.push(chunk));
   const exited = new Promise<number | null>((resolve, reject) => {

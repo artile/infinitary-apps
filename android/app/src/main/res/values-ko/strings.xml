@@ -3008,6 +3008,8 @@
     <string name="feedMacosPlaceRemovable">외장 드라이브의 파일</string>
     <string name="feedMacosRefused">%1$s의 macOS가 %2$s 요청에 대한 응답을 받음: 허용 안 함</string>
     <string name="feedMacosSomeProgram">프로그램</string>
+    <string name="feedMacosUnanswered">Infinitary가 %3$s 종료함: %1$s의 macOS가 접근을 물었지만 그곳에서 아무도 응답하지 않음 (%2$s)</string>
+    <string name="feedMacosUnansweredAny">Infinitary가 %2$s 종료함: %1$s의 macOS가 권한을 요청했지만 그곳에서 아무도 응답하지 않음</string>
     <string name="feedMacosUnheard">macOS가 응답을 받았는지 Infinitary가 더 이상 확인할 수 없음</string>
     <string name="feedMerged">병합됨</string>
     <string name="feedMergesOnItsOwn">알아서 병합</string>

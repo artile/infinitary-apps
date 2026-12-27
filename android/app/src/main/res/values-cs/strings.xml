@@ -3332,6 +3332,8 @@
     <string name="feedMacosPlaceRemovable">soubory na externím disku</string>
     <string name="feedMacosRefused">macOS na počítači %1$s má odpověď pro program %2$s: Nepovolovat</string>
     <string name="feedMacosSomeProgram">bez názvu</string>
+    <string name="feedMacosUnanswered">Infinitary ukončil program %3$s: macOS na počítači %1$s se zeptal na přístup (%2$s) a nikdo tam neodpověděl</string>
+    <string name="feedMacosUnansweredAny">Infinitary ukončil program %2$s: macOS na počítači %1$s požádal o oprávnění a nikdo tam neodpověděl</string>
     <string name="feedMacosUnheard">Infinitary už nemůže zjistit, zda má macOS odpověď</string>
     <string name="feedMerged">Sloučeno</string>
     <string name="feedMergesOnItsOwn">slučuje sám</string>

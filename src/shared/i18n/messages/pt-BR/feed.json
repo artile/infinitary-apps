@@ -200,6 +200,8 @@
   "feedMacosPlaceRemovable": "arquivos de uma unidade externa",
   "feedMacosRefused": "O macOS já tem uma resposta em {computer} para {program}: Não Permitir",
   "feedMacosSomeProgram": "um programa",
+  "feedMacosUnanswered": "O Infinitary encerrou {program}: o macOS pediu acesso em {computer} ({place}) e ninguém respondeu lá",
+  "feedMacosUnansweredAny": "O Infinitary encerrou {program}: o macOS pediu uma permissão em {computer} e ninguém respondeu lá",
   "feedMacosUnheard": "O Infinitary não consegue mais saber se o macOS tem uma resposta",
   "feedMerged": "Mesclada",
   "feedMergesOnItsOwn": "mescla por conta própria",

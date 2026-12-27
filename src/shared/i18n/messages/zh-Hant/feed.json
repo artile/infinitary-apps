@@ -192,6 +192,8 @@
   "feedMacosPlaceRemovable": "外接磁碟機上的檔案",
   "feedMacosRefused": "{computer} 上的 macOS 已收到對 {program} 的回覆：不允許",
   "feedMacosSomeProgram": "某個程式",
+  "feedMacosUnanswered": "Infinitary 已結束 {program}：{computer} 上的 macOS 詢問能否讀取{place}，但那裡無人回覆",
+  "feedMacosUnansweredAny": "Infinitary 已結束 {program}：{computer} 上的 macOS 要求一項權限，但那裡無人回覆",
   "feedMacosUnheard": "Infinitary 已無法得知 macOS 是否收到回覆",
   "feedMerged": "已合併",
   "feedMergesOnItsOwn": "自行合併",

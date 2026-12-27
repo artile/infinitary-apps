@@ -100617,6 +100617,81 @@ var PhoneCardCatalog = (function(exports) {
     }
     return `a program`;
   }
+  function feedMacosUnanswered(input) {
+    const computer = input.computer;
+    const place = input.place;
+    const program = input.program;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أنهى Infinitary ${program}: سأل macOS على ${computer} عن ${place} ولم يُجب أحد هناك`;
+      case "cs":
+        return `Infinitary ukončil program ${program}: macOS na počítači ${computer} se zeptal na přístup (${place}) a nikdo tam neodpověděl`;
+      case "de":
+        return `Infinitary hat ${program} beendet: macOS auf ${computer} fragte nach Zugriff (${place}), und niemand hat dort geantwortet`;
+      case "es":
+        return `Infinitary finalizó ${program}: macOS pidió acceso en ${computer} (${place}) y nadie respondió allí`;
+      case "fr":
+        return `Infinitary a arrêté ${program} : macOS a demandé un accès sur ${computer} (${place}) et personne n’y a répondu`;
+      case "ja":
+        return `Infinitary が ${program} を終了しました：${computer} の macOS が${place}へのアクセスを確認しましたが、そこで誰も回答しませんでした`;
+      case "ko":
+        return `Infinitary가 ${program} 종료함: ${computer}의 macOS가 접근을 물었지만 그곳에서 아무도 응답하지 않음 (${place})`;
+      case "pl":
+        return `Infinitary zakończył program ${program}: macOS na komputerze ${computer} zapytał o dostęp (${place}) i nikt tam nie odpowiedział`;
+      case "pt-BR":
+        return `O Infinitary encerrou ${program}: o macOS pediu acesso em ${computer} (${place}) e ninguém respondeu lá`;
+      case "ru":
+        return `Infinitary завершил программу ${program}: macOS на компьютере ${computer} запросила доступ (${place}), и никто там не ответил`;
+      case "vi":
+        return `Infinitary đã dừng ${program}: macOS trên ${computer} hỏi về ${place} và không ai trả lời ở đó`;
+      case "zh-Hans":
+        return `Infinitary 已结束 ${program}：${computer} 上的 macOS 询问能否读取${place}，但那里无人答复`;
+      case "zh-Hant":
+        return `Infinitary 已結束 ${program}：${computer} 上的 macOS 詢問能否讀取${place}，但那裡無人回覆`;
+      case "en-XA":
+        return `[Îñƒîñîţáŕý éñðéð ${program}: ɱáçÖŠ öñ ${computer} ášķéð áƀöûţ ${place}, áñð ñöƀöðý áñšŵéŕéð ţĥéŕé ~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Infinitary ended ‬${program}‮: macOS on ‬${computer}‮ asked about ‬${place}‮, and nobody answered there‬`;
+    }
+    return `Infinitary ended ${program}: macOS on ${computer} asked about ${place}, and nobody answered there`;
+  }
+  function feedMacosUnansweredAny(input) {
+    const computer = input.computer;
+    const program = input.program;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أنهى Infinitary ${program}: طلب macOS على ${computer} إذنًا ولم يُجب أحد هناك`;
+      case "cs":
+        return `Infinitary ukončil program ${program}: macOS na počítači ${computer} požádal o oprávnění a nikdo tam neodpověděl`;
+      case "de":
+        return `Infinitary hat ${program} beendet: macOS auf ${computer} fragte nach einer Berechtigung, und niemand hat dort geantwortet`;
+      case "es":
+        return `Infinitary finalizó ${program}: macOS pidió un permiso en ${computer} y nadie respondió allí`;
+      case "fr":
+        return `Infinitary a arrêté ${program} : macOS a demandé une autorisation sur ${computer} et personne n’y a répondu`;
+      case "ja":
+        return `Infinitary が ${program} を終了しました：${computer} の macOS が許可を求めましたが、そこで誰も回答しませんでした`;
+      case "ko":
+        return `Infinitary가 ${program} 종료함: ${computer}의 macOS가 권한을 요청했지만 그곳에서 아무도 응답하지 않음`;
+      case "pl":
+        return `Infinitary zakończył program ${program}: macOS na komputerze ${computer} poprosił o uprawnienie i nikt tam nie odpowiedział`;
+      case "pt-BR":
+        return `O Infinitary encerrou ${program}: o macOS pediu uma permissão em ${computer} e ninguém respondeu lá`;
+      case "ru":
+        return `Infinitary завершил программу ${program}: macOS на компьютере ${computer} запросила разрешение, и никто там не ответил`;
+      case "vi":
+        return `Infinitary đã dừng ${program}: macOS trên ${computer} xin một quyền và không ai trả lời ở đó`;
+      case "zh-Hans":
+        return `Infinitary 已结束 ${program}：${computer} 上的 macOS 请求一项权限，但那里无人答复`;
+      case "zh-Hant":
+        return `Infinitary 已結束 ${program}：${computer} 上的 macOS 要求一項權限，但那裡無人回覆`;
+      case "en-XA":
+        return `[Îñƒîñîţáŕý éñðéð ${program}: ɱáçÖŠ öñ ${computer} ášķéð ƒöŕ á þéŕɱîššîöñ, áñð ñöƀöðý áñšŵéŕéð ţĥéŕé ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Infinitary ended ‬${program}‮: macOS on ‬${computer}‮ asked for a permission, and nobody answered there‬`;
+    }
+    return `Infinitary ended ${program}: macOS on ${computer} asked for a permission, and nobody answered there`;
+  }
   function feedMacosUnheard() {
     switch (currentLanguage()) {
       case "ar":
@@ -367317,6 +367392,8 @@ var PhoneCardCatalog = (function(exports) {
     feedMacosPlaceRemovable,
     feedMacosRefused,
     feedMacosSomeProgram,
+    feedMacosUnanswered,
+    feedMacosUnansweredAny,
     feedMacosUnheard,
     feedMerged,
     feedMergesOnItsOwn,
@@ -376805,6 +376882,8 @@ var PhoneCardCatalog = (function(exports) {
     "feedMacosPlaceRemovable": [],
     "feedMacosRefused": ["computer", "program"],
     "feedMacosSomeProgram": [],
+    "feedMacosUnanswered": ["computer", "place", "program"],
+    "feedMacosUnansweredAny": ["computer", "program"],
     "feedMacosUnheard": [],
     "feedMerged": [],
     "feedMergesOnItsOwn": [],
@@ -386298,6 +386377,8 @@ var PhoneCardCatalog = (function(exports) {
     feedMacosPlaceRemovable,
     feedMacosRefused,
     feedMacosSomeProgram,
+    feedMacosUnanswered,
+    feedMacosUnansweredAny,
     feedMacosUnheard,
     feedMerged,
     feedMergesOnItsOwn,

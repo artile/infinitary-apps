@@ -145,6 +145,8 @@ Das passiert, wenn ein Programm eines Crewmitglieds Dateien erreicht, die macOS 
 Die Arbeit von Infinitary braucht Daten anderer Apps selten, deshalb ist **Nicht erlauben** bei dieser Frage meist in Ordnung.
 
 Das Programm wartet, bis jemand an diesem Mac antwortet.
+Wenn niemand diesen Mac benutzt, beendet Infinitary das Programm nach zwei Minuten oder etwas mehr und sagt dem Crewmitglied, warum, damit es einen anderen Weg gehen kann.
+Das Crewmitglied fragt dich nur dann auf einer Karte, wenn seine Arbeit diesen Ordner braucht.
 Seine Aufgabe sagt „Wartet auf macOS“ und nennt den Mac, das Programm und was es lesen will.
 Im Tab **Info** der Aufgabe beendet **Befehl stoppen** dieses Programm und erlaubt nichts.
 Auf einem anderen Mac öffnet **Bildschirmfreigabe öffnen** den Bildschirm dieses Mac, damit du antworten kannst, sofern er die Bildschirmfreigabe erlaubt.

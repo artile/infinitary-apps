@@ -3332,6 +3332,8 @@
     <string name="feedMacosPlaceRemovable">файлы на внешнем диске</string>
     <string name="feedMacosRefused">macOS на компьютере %1$s получила ответ для программы %2$s: Не разрешать</string>
     <string name="feedMacosSomeProgram">без названия</string>
+    <string name="feedMacosUnanswered">Infinitary завершил программу %3$s: macOS на компьютере %1$s запросила доступ (%2$s), и никто там не ответил</string>
+    <string name="feedMacosUnansweredAny">Infinitary завершил программу %2$s: macOS на компьютере %1$s запросила разрешение, и никто там не ответил</string>
     <string name="feedMacosUnheard">Infinitary больше не может узнать, получила ли macOS ответ</string>
     <string name="feedMerged">Слита</string>
     <string name="feedMergesOnItsOwn">сливает сам</string>

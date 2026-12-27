@@ -3548,6 +3548,8 @@
     <string name="feedMacosPlaceRemovable">ملفات على قرص خارجي</string>
     <string name="feedMacosRefused">تلقّى macOS على %1$s ردًا بشأن %2$s: عدم السماح</string>
     <string name="feedMacosSomeProgram">برنامج</string>
+    <string name="feedMacosUnanswered">أنهى Infinitary %3$s: سأل macOS على %1$s عن %2$s ولم يُجب أحد هناك</string>
+    <string name="feedMacosUnansweredAny">أنهى Infinitary %2$s: طلب macOS على %1$s إذنًا ولم يُجب أحد هناك</string>
     <string name="feedMacosUnheard">لم يعد بإمكان Infinitary معرفة هل تلقّى macOS ردًا</string>
     <string name="feedMerged">دُمجت</string>
     <string name="feedMergesOnItsOwn">يدمج تلقائيًا</string>

@@ -351,6 +351,7 @@ export async function startHomeDevices(options: {
         log: privacyLog,
         shellGroups: options.shellGroups,
         places: taskPlaces,
+        someoneUsing: host.someoneUsing,
         changed: () => tellWatched(),
       })
     : undefined;

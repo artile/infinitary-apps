@@ -145,6 +145,8 @@ Việc này xảy ra khi một chương trình do thủy thủ chạy chạm t�
 Công việc của Infinitary hiếm khi cần dữ liệu của ứng dụng khác, nên với câu hỏi đó, **Không cho phép** thường không sao.
 
 Chương trình chờ cho đến khi có người tại máy Mac đó trả lời.
+Nếu không có ai dùng máy Mac đó, Infinitary kết thúc chương trình sau hai phút hoặc lâu hơn một chút và cho thủy thủ biết lý do để làm theo cách khác.
+Thủy thủ chỉ hỏi bạn trên thẻ khi công việc cần thư mục đó.
 Tác vụ của nó ghi “Đang chờ macOS”, kèm tên máy Mac, chương trình và thứ nó muốn đọc.
 Trong thẻ **Thông tin** của tác vụ, **Dừng lệnh** kết thúc chương trình đó và không cho phép gì cả.
 Trên một máy Mac khác, **Mở Chia sẻ màn hình** mở màn hình của máy Mac đó để bạn trả lời, nếu máy đó cho phép Chia sẻ màn hình.

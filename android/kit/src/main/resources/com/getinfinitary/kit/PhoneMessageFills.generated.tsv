@@ -2788,6 +2788,8 @@ feedMacosPlaceNetwork
 feedMacosPlaceRemovable		
 feedMacosRefused	computer,program	
 feedMacosSomeProgram		
+feedMacosUnanswered	computer,place,program	
+feedMacosUnansweredAny	computer,program	
 feedMacosUnheard		
 feedMerged		
 feedMergesOnItsOwn		

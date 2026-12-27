@@ -2794,6 +2794,8 @@ public enum PhoneMessages {
     public static func `feedMacosPlaceRemovable`() -> String { PhoneWords.format("feedMacosPlaceRemovable", []) }
     public static func `feedMacosRefused`(`computer`: String, `program`: String) -> String { PhoneWords.format("feedMacosRefused", [`computer`, `program`]) }
     public static func `feedMacosSomeProgram`() -> String { PhoneWords.format("feedMacosSomeProgram", []) }
+    public static func `feedMacosUnanswered`(`computer`: String, `place`: String, `program`: String) -> String { PhoneWords.format("feedMacosUnanswered", [`computer`, `place`, `program`]) }
+    public static func `feedMacosUnansweredAny`(`computer`: String, `program`: String) -> String { PhoneWords.format("feedMacosUnansweredAny", [`computer`, `program`]) }
     public static func `feedMacosUnheard`() -> String { PhoneWords.format("feedMacosUnheard", []) }
     public static func `feedMerged`() -> String { PhoneWords.format("feedMerged", []) }
     public static func `feedMergesOnItsOwn`() -> String { PhoneWords.format("feedMergesOnItsOwn", []) }
@@ -13683,6 +13685,8 @@ extension PhoneWords {
         "feedMacosPlaceRemovable": [],
         "feedMacosRefused": ["computer", "program"],
         "feedMacosSomeProgram": [],
+        "feedMacosUnanswered": ["computer", "place", "program"],
+        "feedMacosUnansweredAny": ["computer", "program"],
         "feedMacosUnheard": [],
         "feedMerged": [],
         "feedMergesOnItsOwn": [],

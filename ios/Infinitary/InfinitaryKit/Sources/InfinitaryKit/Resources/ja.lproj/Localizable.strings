@@ -2681,6 +2681,8 @@
 "feedMacosPlaceRemovable" = "外部ドライブのファイル";
 "feedMacosRefused" = "%1$@ の macOS が %2$@ への回答を受け取りました：許可しない";
 "feedMacosSomeProgram" = "プログラム";
+"feedMacosUnanswered" = "Infinitary が %3$@ を終了しました：%1$@ の macOS が%2$@へのアクセスを確認しましたが、そこで誰も回答しませんでした";
+"feedMacosUnansweredAny" = "Infinitary が %2$@ を終了しました：%1$@ の macOS が許可を求めましたが、そこで誰も回答しませんでした";
 "feedMacosUnheard" = "macOS が回答を受け取ったかどうか、Infinitary では確認できなくなりました";
 "feedMerged" = "マージ済み";
 "feedMergesOnItsOwn" = "自動でマージ";

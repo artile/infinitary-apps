@@ -2852,6 +2852,8 @@
   {"said":{"m":"feedMacosPlaceRemovable"},"words":"files on an external drive"},
   {"said":{"m":"feedMacosRefused","a":{"computer":"‹computer›","program":"‹program›"}},"words":"macOS on ‹computer› has an answer for ‹program›: Don’t Allow"},
   {"said":{"m":"feedMacosSomeProgram"},"words":"a program"},
+  {"said":{"m":"feedMacosUnanswered","a":{"computer":"‹computer›","place":"‹place›","program":"‹program›"}},"words":"Infinitary ended ‹program›: macOS on ‹computer› asked about ‹place›, and nobody answered there"},
+  {"said":{"m":"feedMacosUnansweredAny","a":{"computer":"‹computer›","program":"‹program›"}},"words":"Infinitary ended ‹program›: macOS on ‹computer› asked for a permission, and nobody answered there"},
   {"said":{"m":"feedMacosUnheard"},"words":"Infinitary can no longer tell whether macOS has an answer"},
   {"said":{"m":"feedMerged"},"words":"Merged"},
   {"said":{"m":"feedMergesOnItsOwn"},"words":"merges on its own"},

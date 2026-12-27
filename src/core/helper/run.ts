@@ -366,7 +366,12 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
     : undefined;
   // And one macOS holds behind its question is named to the home, which can end it.
   const questionWatch = privacyLog
-    ? startQuestionWatch({ log: privacyLog, shellGroups, places })
+    ? startQuestionWatch({
+        log: privacyLog,
+        shellGroups,
+        places,
+        someoneUsing: options.someoneUsing,
+      })
     : undefined;
   const { line: loadLine, answer: answerLoad } = workLoadLine({
     stateFile: join(dataDir, "load", "holds.json"),

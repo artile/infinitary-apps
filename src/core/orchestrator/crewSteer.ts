@@ -273,9 +273,10 @@ export class CrewSteer {
   /**
    * The kernel held a task's programs at the crew's memory ceiling or stopped
    * one (docs/helper.md, "Task programs in groups of their own"), or the app
-   * stopped one for opening the microphone (docs/macos-privacy.md): its crewmate
-   * hears once per event, which `CrewMemoryNotices` and `CaptureStopNotices`
-   * record before they steer.
+   * stopped one for opening the microphone or ended one macOS held unseen
+   * (docs/macos-privacy.md): its crewmate hears once per event, which
+   * `CrewMemoryNotices`, `CaptureStopNotices` and `PrivacyWaitNotices` record
+   * before they steer.
    */
   programEvent(taskId: string, wake: TypedWake): void {
     this.core.options.tasks.turns.endIdle(taskId);

@@ -212,6 +212,8 @@
   "feedMacosPlaceRemovable": "ملفات على قرص خارجي",
   "feedMacosRefused": "تلقّى macOS على {computer} ردًا بشأن {program}: عدم السماح",
   "feedMacosSomeProgram": "برنامج",
+  "feedMacosUnanswered": "أنهى Infinitary {program}: سأل macOS على {computer} عن {place} ولم يُجب أحد هناك",
+  "feedMacosUnansweredAny": "أنهى Infinitary {program}: طلب macOS على {computer} إذنًا ولم يُجب أحد هناك",
   "feedMacosUnheard": "لم يعد بإمكان Infinitary معرفة هل تلقّى macOS ردًا",
   "feedMerged": "دُمجت",
   "feedMergesOnItsOwn": "يدمج تلقائيًا",

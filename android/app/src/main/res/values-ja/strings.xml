@@ -3008,6 +3008,8 @@
     <string name="feedMacosPlaceRemovable">外部ドライブのファイル</string>
     <string name="feedMacosRefused">%1$s の macOS が %2$s への回答を受け取りました：許可しない</string>
     <string name="feedMacosSomeProgram">プログラム</string>
+    <string name="feedMacosUnanswered">Infinitary が %3$s を終了しました：%1$s の macOS が%2$sへのアクセスを確認しましたが、そこで誰も回答しませんでした</string>
+    <string name="feedMacosUnansweredAny">Infinitary が %2$s を終了しました：%1$s の macOS が許可を求めましたが、そこで誰も回答しませんでした</string>
     <string name="feedMacosUnheard">macOS が回答を受け取ったかどうか、Infinitary では確認できなくなりました</string>
     <string name="feedMerged">マージ済み</string>
     <string name="feedMergesOnItsOwn">自動でマージ</string>

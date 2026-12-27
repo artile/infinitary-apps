@@ -3008,6 +3008,8 @@
     <string name="feedMacosPlaceRemovable">tệp trên ổ đĩa ngoài</string>
     <string name="feedMacosRefused">macOS trên %1$s đã có câu trả lời cho %2$s: Không cho phép</string>
     <string name="feedMacosSomeProgram">một chương trình</string>
+    <string name="feedMacosUnanswered">Infinitary đã dừng %3$s: macOS trên %1$s hỏi về %2$s và không ai trả lời ở đó</string>
+    <string name="feedMacosUnansweredAny">Infinitary đã dừng %2$s: macOS trên %1$s xin một quyền và không ai trả lời ở đó</string>
     <string name="feedMacosUnheard">Infinitary không còn biết được macOS đã có câu trả lời hay chưa</string>
     <string name="feedMerged">Đã gộp</string>
     <string name="feedMergesOnItsOwn">tự động gộp</string>

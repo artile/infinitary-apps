@@ -2681,6 +2681,8 @@
 "feedMacosPlaceRemovable" = "pliki na dysku zewnętrznym";
 "feedMacosRefused" = "macOS na komputerze %1$@ ma odpowiedź dla programu %2$@: Nie pozwalaj";
 "feedMacosSomeProgram" = "bez nazwy";
+"feedMacosUnanswered" = "Infinitary zakończył program %3$@: macOS na komputerze %1$@ zapytał o dostęp (%2$@) i nikt tam nie odpowiedział";
+"feedMacosUnansweredAny" = "Infinitary zakończył program %2$@: macOS na komputerze %1$@ poprosił o uprawnienie i nikt tam nie odpowiedział";
 "feedMacosUnheard" = "Infinitary nie może już sprawdzić, czy macOS ma odpowiedź";
 "feedMerged" = "Scalone";
 "feedMergesOnItsOwn" = "scala samodzielnie";

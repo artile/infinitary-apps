@@ -2681,6 +2681,8 @@
 "feedMacosPlaceRemovable" = "soubory na externím disku";
 "feedMacosRefused" = "macOS na počítači %1$@ má odpověď pro program %2$@: Nepovolovat";
 "feedMacosSomeProgram" = "bez názvu";
+"feedMacosUnanswered" = "Infinitary ukončil program %3$@: macOS na počítači %1$@ se zeptal na přístup (%2$@) a nikdo tam neodpověděl";
+"feedMacosUnansweredAny" = "Infinitary ukončil program %2$@: macOS na počítači %1$@ požádal o oprávnění a nikdo tam neodpověděl";
 "feedMacosUnheard" = "Infinitary už nemůže zjistit, zda má macOS odpověď";
 "feedMerged" = "Sloučeno";
 "feedMergesOnItsOwn" = "slučuje sám";

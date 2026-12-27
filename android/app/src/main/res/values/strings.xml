@@ -3116,6 +3116,8 @@
     <string name="feedMacosPlaceRemovable">files on an external drive</string>
     <string name="feedMacosRefused">macOS on %1$s has an answer for %2$s: Don’t Allow</string>
     <string name="feedMacosSomeProgram">a program</string>
+    <string name="feedMacosUnanswered">Infinitary ended %3$s: macOS on %1$s asked about %2$s, and nobody answered there</string>
+    <string name="feedMacosUnansweredAny">Infinitary ended %2$s: macOS on %1$s asked for a permission, and nobody answered there</string>
     <string name="feedMacosUnheard">Infinitary can no longer tell whether macOS has an answer</string>
     <string name="feedMerged">Merged</string>
     <string name="feedMergesOnItsOwn">merges on its own</string>

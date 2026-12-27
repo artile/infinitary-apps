@@ -2681,6 +2681,8 @@
 "feedMacosPlaceRemovable" = "Dateien auf einem externen Laufwerk";
 "feedMacosRefused" = "macOS auf %1$@ hat eine Antwort für %2$@: Nicht erlauben";
 "feedMacosSomeProgram" = "ein Programm";
+"feedMacosUnanswered" = "Infinitary hat %3$@ beendet: macOS auf %1$@ fragte nach Zugriff (%2$@), und niemand hat dort geantwortet";
+"feedMacosUnansweredAny" = "Infinitary hat %2$@ beendet: macOS auf %1$@ fragte nach einer Berechtigung, und niemand hat dort geantwortet";
 "feedMacosUnheard" = "Infinitary kann nicht mehr erkennen, ob macOS eine Antwort hat";
 "feedMerged" = "Zusammengeführt";
 "feedMergesOnItsOwn" = "führt selbst zusammen";

@@ -3008,6 +3008,8 @@
     <string name="feedMacosPlaceRemovable">外置驱动器上的文件</string>
     <string name="feedMacosRefused">%1$s 上的 macOS 已收到对 %2$s 的答复：不允许</string>
     <string name="feedMacosSomeProgram">某个程序</string>
+    <string name="feedMacosUnanswered">Infinitary 已结束 %3$s：%1$s 上的 macOS 询问能否读取%2$s，但那里无人答复</string>
+    <string name="feedMacosUnansweredAny">Infinitary 已结束 %2$s：%1$s 上的 macOS 请求一项权限，但那里无人答复</string>
     <string name="feedMacosUnheard">Infinitary 已无法得知 macOS 是否收到答复</string>
     <string name="feedMerged">已合并</string>
     <string name="feedMergesOnItsOwn">自动合并</string>

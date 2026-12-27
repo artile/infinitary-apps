@@ -2794,6 +2794,8 @@ object PhoneMessages {
     fun `feedMacosPlaceRemovable`(): String = PhoneWords.format("feedMacosPlaceRemovable", listOf())
     fun `feedMacosRefused`(`computer`: String, `program`: String): String = PhoneWords.format("feedMacosRefused", listOf(`computer`, `program`))
     fun `feedMacosSomeProgram`(): String = PhoneWords.format("feedMacosSomeProgram", listOf())
+    fun `feedMacosUnanswered`(`computer`: String, `place`: String, `program`: String): String = PhoneWords.format("feedMacosUnanswered", listOf(`computer`, `place`, `program`))
+    fun `feedMacosUnansweredAny`(`computer`: String, `program`: String): String = PhoneWords.format("feedMacosUnansweredAny", listOf(`computer`, `program`))
     fun `feedMacosUnheard`(): String = PhoneWords.format("feedMacosUnheard", listOf())
     fun `feedMerged`(): String = PhoneWords.format("feedMerged", listOf())
     fun `feedMergesOnItsOwn`(): String = PhoneWords.format("feedMergesOnItsOwn", listOf())

@@ -18,6 +18,7 @@ import { retireCopy } from "../computers/copies";
 import { homeCopies } from "../computers/homeCopies";
 import { hostEnv } from "../hostEnv";
 import type { AppPaths } from "../paths";
+import { processRoots } from "../placed/processRoots";
 import { projectFolderChanges } from "../projectFiles/readFolder";
 import { removeUnlocking, renameUnlocking } from "../removePastRefusals";
 import { atUtilityQos } from "../utilityQos";
@@ -346,12 +347,15 @@ export class WorkspaceService {
     // An install links thousands of files and may build native modules:
     // below the UI, with everything it starts (../utilityQos.ts).
     const command = atUtilityQos(file, [...words, ...args]);
-    await execFileAsync(command.file, command.args, {
+    const install = execFileAsync(command.file, command.args, {
       cwd,
       timeout: this.options.installTimeoutMs ?? INSTALL_TIMEOUT_MS,
       maxBuffer: 16 * 1024 * 1024,
       env,
     });
+    const { child } = install;
+    if (child.pid !== undefined) child.once("exit", processRoots.addOwnWork(child.pid));
+    await install;
   }
 
   /**

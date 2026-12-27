@@ -3224,6 +3224,8 @@
     <string name="feedMacosPlaceRemovable">archivos de una unidad externa</string>
     <string name="feedMacosRefused">macOS ya tiene respuesta en %1$s para %2$s: No permitir</string>
     <string name="feedMacosSomeProgram">un programa</string>
+    <string name="feedMacosUnanswered">Infinitary finalizó %3$s: macOS pidió acceso en %1$s (%2$s) y nadie respondió allí</string>
+    <string name="feedMacosUnansweredAny">Infinitary finalizó %2$s: macOS pidió un permiso en %1$s y nadie respondió allí</string>
     <string name="feedMacosUnheard">Infinitary ya no puede saber si macOS tiene una respuesta</string>
     <string name="feedMerged">Fusionada</string>
     <string name="feedMergesOnItsOwn">fusiona por su cuenta</string>

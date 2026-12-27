@@ -2681,6 +2681,8 @@
 "feedMacosPlaceRemovable" = "файлы на внешнем диске";
 "feedMacosRefused" = "macOS на компьютере %1$@ получила ответ для программы %2$@: Не разрешать";
 "feedMacosSomeProgram" = "без названия";
+"feedMacosUnanswered" = "Infinitary завершил программу %3$@: macOS на компьютере %1$@ запросила доступ (%2$@), и никто там не ответил";
+"feedMacosUnansweredAny" = "Infinitary завершил программу %2$@: macOS на компьютере %1$@ запросила разрешение, и никто там не ответил";
 "feedMacosUnheard" = "Infinitary больше не может узнать, получила ли macOS ответ";
 "feedMerged" = "Слита";
 "feedMergesOnItsOwn" = "сливает сам";

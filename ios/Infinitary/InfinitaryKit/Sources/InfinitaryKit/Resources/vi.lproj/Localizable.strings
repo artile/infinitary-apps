@@ -2681,6 +2681,8 @@
 "feedMacosPlaceRemovable" = "tệp trên ổ đĩa ngoài";
 "feedMacosRefused" = "macOS trên %1$@ đã có câu trả lời cho %2$@: Không cho phép";
 "feedMacosSomeProgram" = "một chương trình";
+"feedMacosUnanswered" = "Infinitary đã dừng %3$@: macOS trên %1$@ hỏi về %2$@ và không ai trả lời ở đó";
+"feedMacosUnansweredAny" = "Infinitary đã dừng %2$@: macOS trên %1$@ xin một quyền và không ai trả lời ở đó";
 "feedMacosUnheard" = "Infinitary không còn biết được macOS đã có câu trả lời hay chưa";
 "feedMerged" = "Đã gộp";
 "feedMergesOnItsOwn" = "tự động gộp";
