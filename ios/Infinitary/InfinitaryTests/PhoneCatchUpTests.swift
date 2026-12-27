@@ -43,13 +43,26 @@ import XCTest
         init(_ session: ReadOnlySession) { self.session = session; watchBoard(); watchCards() }
         private func watchBoard() {
             withObservationTracking { _ = session.board } onChange: { [weak self] in
-                MainActor.assumeIsolated { self?.boards += 1; self?.watchBoard() }
+                MainActor.assumeIsolated {
+                    self?.boards += 1
+                    let from = Thread.callStackSymbols.filter { $0.contains("ReadOnlySession") }.prefix(6).map { $0.split(separator: " ").dropFirst(3).first ?? "" }.joined(separator: " < ")
+                    print("BOARDSET \(self?.boards ?? 0) seq \(self?.session.board?.seq ?? -1) \(from)")
+                    self?.watchBoard()
+                }
             }
         }
         private func watchCards() {
             withObservationTracking { _ = session.cards } onChange: { [weak self] in
                 MainActor.assumeIsolated { self?.cards += 1; self?.watchCards() }
             }
+        }
+    }
+
+    func testACatchUpManyTimes() async throws {
+        for round in 1...40 {
+            print("ROUND \(round)")
+            do { try await testACatchUpChangesTheScreensOnceAndPlaysNoReactionFromWhileAway() }
+            catch { print("ROUND \(round) threw \(error)"); XCTFail("round \(round): \(error)") }
         }
     }
 
