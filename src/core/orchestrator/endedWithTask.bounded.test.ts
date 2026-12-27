@@ -12,8 +12,8 @@
  *
  * Every reason a task closes with, under each way it closes, for each kind of
  * card, each way the captain had met it, runs on the real close
- * (`closeAndPurge`, `retireTaskCards`), card stack and task record. `STAYS`
- * and `LINE` are typed from the rule.
+ * (`closeAndPurge`, `retireTaskCards`, `placeOutcome`), card stack and task
+ * record. `STAYS` and `LINE` are typed from the rule.
  */
 import type { Card, CardAction } from "@shared/cards";
 import { type TaskClosedReason, taskClosedReasonSchema } from "@shared/tasks";
@@ -122,7 +122,15 @@ it.each(taskClosedReasonSchema.options)(
         for (const kind of KINDS) {
           const id = `t${closes++}`;
           const at = `${reason}, closed by ${closer.how}, holding ${kind}, ${met}`;
-          const task = seedTask(tasks, { id, title: "Publish the charts", status: "idle" });
+          const task = seedTask(tasks, {
+            id,
+            title: "Publish the charts",
+            status: "idle",
+            startedAt: 1_000,
+          });
+          tasks.capture.openAsk({ id: `ask-${id}`, text: "publish the charts" });
+          tasks.capture.attachAsk(`ask-${id}`, id, "tool:spawn_crewmate");
+          tasks.capture.closeAsk(`ask-${id}`, "closed");
           if (kind === "its reviewer's question")
             seedTask(tasks, { id: `${id}r`, title: "Review it", status: "idle", parentId: id });
           const card = cardOf(kind, `card-${id}`, id, 1_000 + closes);
@@ -166,6 +174,13 @@ it.each(taskClosedReasonSchema.options)(
           );
           expect(cards.standsForClose(id, false), at).toBe(stays);
           if (stays) {
+            const closed = tasks.get(id);
+            if (!closed) throw new Error(`${id} left no record`);
+            supervisor.settling.closing.placeOutcome(closed, reason, closer.actor, SENTENCE);
+            expect(
+              cards.ended.stack().map((up) => up.id),
+              `${at}, its outcome placed`,
+            ).toEqual([card.id]);
             stayed++;
             supervisor.pressNote(card.id);
             expect(cards.ended.stack(), `${at}, closed`).toEqual([]);
