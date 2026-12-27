@@ -1,4 +1,3 @@
-import type { NotificationsHere } from "@shared/browserPush";
 import type { BrowserInvite, BrowsersView, BrowserTailscale, BrowserView } from "@shared/browsers";
 import type { DeviceFirewall } from "@shared/devices";
 import { formatDate, formatDateTime } from "@shared/i18n/format";
@@ -9,6 +8,7 @@ import { Button, focusWithRing } from "../design";
 import { thisDesktop } from "../design/core/desktop";
 import { FirewallLine, useCopied } from "./DevicesLinks";
 import { linkTimeLeft } from "./devicesWords";
+import { notifyWords, useNotificationsHere } from "./notificationsHere";
 import { PhoneCode } from "./PhoneCode";
 import { rowStep } from "./panelsWords";
 import { SECTION_GAP, SectionLabel, SettingError } from "./settingRows";
@@ -363,51 +363,23 @@ function NotificationsLine({ browser }: { browser: BrowserView }) {
  * browser's own settings. Nothing once they are on, which its row says.
  */
 function NotificationsHereLine({ view }: { view: BrowsersView }) {
-  const [here, setHere] = useState<NotificationsHere["state"] | null>(null);
-  const [busy, setBusy] = useState(false);
-  // The browser's own settings may have changed: read again as the list does and as focus comes back.
-  // biome-ignore lint/correctness/useExhaustiveDependencies: a new view is the reason to read again.
-  useEffect(() => {
-    let live = true;
-    const read = () =>
-      void browsersApi()
-        .notificationsHere()
-        .then(
-          ({ state }) => live && setHere(state),
-          () => undefined,
-        );
-    read();
-    window.addEventListener("focus", read);
-    return () => {
-      live = false;
-      window.removeEventListener("focus", read);
-    };
-  }, [view]);
-  if (here === "blocked")
+  const { here, busy, turnOn } = useNotificationsHere(view);
+  if (here !== "ask" && here !== "failed" && here !== "blocked") return null;
+  const { say, press } = notifyWords(here);
+  if (!press)
     return (
-      <div className="fm-browser-tailscale fm-devices-panel-say" data-browser-notify="blocked">
-        {m.devicesBrowserNotifyBlocked()}
+      <div className="fm-browser-tailscale fm-devices-panel-say" data-browser-notify={here}>
+        {say}
       </div>
     );
-  if (here !== "ask" && here !== "failed") return null;
-  const turnOn = () => {
-    setBusy(true);
-    void browsersApi()
-      .notifyHere()
-      .then(
-        ({ state }) => setHere(state),
-        () => setHere("failed"),
-      )
-      .finally(() => setBusy(false));
-  };
   return (
     <div className="fm-browser-tailscale" data-browser-notify={here}>
       <div className="fm-devices-panel-say" data-tone={here === "failed" ? "warn" : undefined}>
-        {here === "failed" ? m.devicesBrowserNotifyFailed() : m.devicesBrowserNotifySay()}
+        {say}
       </div>
       <div className="fm-devices-panel-foot">
         <Button variant="secondary" size="sm" disabled={busy} onClick={turnOn}>
-          {here === "failed" ? m.devicesBrowserTryAgain() : m.devicesBrowserNotifyTurnOn()}
+          {press}
         </Button>
       </div>
     </div>
