@@ -91,7 +91,7 @@ export type SettleCards = {
   releaseNotes(taskId: string): void;
   retireTaskCards(taskId: string, reason: string, options?: { keepNotes?: boolean }): void;
   /** The questions closes left marked ended, one of which may stand in for a closing note (`standsForClose`). */
-  readonly ended: Pick<EndedCards, "values" | "answer">;
+  readonly ended: Pick<EndedCards, "values" | "standIn">;
   releaseMerged(taskIds: readonly string[]): void;
   drawsMergedLine(card: Card): boolean;
   scheduleBroadcast(): void;
