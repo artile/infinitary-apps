@@ -247,7 +247,8 @@ describe.each([
       () => "",
       (caught: Error) => caught.message,
     );
-    expect(refused).toMatch(/smudge filter chart failed/);
+    // Git versions name the failure by the filter's name or by its command; either is its own reason.
+    expect(refused).toMatch(/: (fatal|error): .*filter .*failed/);
     expect(refused).not.toMatch(/conflict/i);
     expect(plainProblem(refused)).toBe(
       "git could not merge it into your project, which was left as it was - your first mate has git's reason",
