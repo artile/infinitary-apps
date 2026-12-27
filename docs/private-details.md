@@ -163,6 +163,7 @@ so the window has only a mark there,
 such as `[redacted credential]`.
 The Crewmate tab and a task's saved reports in its record draw each mark as a bar like a personal detail's, one width whatever the secret's length.
 The mark stays in the bar for copying, Find and screen readers until the value shows.
+In a crewmate's own words the bar stands inside their bold, code and lists (`SaidText`, `src/renderer/src/cards/SaidText.tsx`).
 
 A window learns where the marks stand and what each is, never its value:
 
