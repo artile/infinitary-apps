@@ -17,6 +17,22 @@ struct PhoneLookTests {
         #expect(PhoneLook.saved(in: defaults) == .device)
     }
 
+    /// The approved plan's "cards and panels wear the look" on the phone: a computer sends looks only to a phone whose
+    /// greeting lists them.
+    @MainActor @Test func theGreetingSaysThePhoneReadsAnOwnThemesLook() async throws {
+        let computer = PhoneCallTests.Computer(.alpha)
+        let session = ReadOnlySession(mac: JoinedMac(addresses: [], pin: String(repeating: "a", count: 43), deviceID: "phone-1", name: "Studio"),
+                                      phone: nil, sampleHome: nil, dialer: { computer })
+        session.start()
+        defer { session.stop() }
+        let deadline = ContinuousClock.now + .seconds(20)
+        while !computer.greeted {
+            try #require(ContinuousClock.now < deadline, "The phone never greeted the computer")
+            try await Task.sleep(for: .milliseconds(1))
+        }
+        #expect(computer.phoneReads.contains("theme-looks"))
+    }
+
     @Test func keepsEachChoiceAcrossReads() {
         let (defaults, name) = scratch()
         defer { defaults.removePersistentDomain(forName: name) }
