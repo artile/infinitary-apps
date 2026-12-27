@@ -87,13 +87,14 @@ private struct PhoneAskTask: View {
 
     var body: some View {
         let task = line.task
+        let said = PhoneWords.row(key: task.key, title: task.shortTitle ?? task.title)
         Button { open(task) } label: {
             HStack(alignment: .firstTextBaseline, spacing: PhoneTheme.space3) {
                 PhoneTaskMark(status: line.status).alignmentGuide(.firstTextBaseline) { $0[VerticalAlignment.center] + 4 }
                     .frame(width: 12)
                 VStack(alignment: .leading, spacing: 4) {
-                    (Text("\(task.key) ").font(PhoneFont.mono).foregroundStyle(PhoneTheme.muted)
-                        + Text(task.shortTitle ?? task.title).font(PhoneFont.body)
+                    (Text(said[0]).font(PhoneFont.mono).foregroundStyle(PhoneTheme.muted)
+                        + Text(said[1]).font(PhoneFont.body)
                         .foregroundStyle(task.group == .waiting ? PhoneTheme.text : PhoneTheme.secondary))
                         .lineLimit(titleLines(task))
                     Text(line.note).font(PhoneFont.mono).foregroundStyle(PhoneTheme.muted)
