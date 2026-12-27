@@ -330,4 +330,25 @@ describe("the first mate's own close, with a question the captain had seen", () 
       ]);
     },
   );
+
+  it("answers the message its closing note would have answered, on Close and not before", async () => {
+    const { f, task, call } = await seat();
+    f.tasks.capture.openAsk({ id: "ask-charts", text: "publish the charts" });
+    f.tasks.capture.attachAsk("ask-charts", task.id, "tool:spawn_crewmate");
+    f.tasks.capture.closeAsk("ask-charts", "closed");
+    await call("settle_task", {
+      mode: "discard",
+      confirm: true,
+      closing_sentence: "The charts moved to the new site.",
+    });
+    await firstmate.tick();
+    expect(drawn(f.supervisor.cards, task.id).map((card) => card.id)).toEqual(["card-charts"]);
+    expect(f.tasks.capture.getAsk("ask-charts")?.answeredAt).toBeNull();
+
+    f.supervisor.pressNote("card-charts");
+    expect(f.tasks.capture.getAsk("ask-charts")).toMatchObject({
+      answeredAt: expect.any(Number),
+      answerCardId: "card-charts",
+    });
+  });
 });
