@@ -9,6 +9,8 @@ extension EnvironmentValues {
     @Entry var phoneOpenSettings: @MainActor (PhoneSettingsPlace) -> Void = { _ in }
     /// Opens Settings at Your computer, which the same window supplies; with none, nothing opens.
     @Entry var phoneOpenComputer: @MainActor () -> Void = {}
+    /// Closes Settings and Filter, which the same window presents over Home; with none, nothing closes.
+    @Entry var phoneCloseSheets: @MainActor () -> Void = {}
     /// Leaves the sample for the first screen, which the same window supplies; with none, nothing happens.
     @Entry var phoneLeaveSample: @MainActor () -> Void = {}
     /// Activates the join-error banner's Turn on Tailscale in this app button while shown.
@@ -36,6 +38,16 @@ extension EnvironmentValues {
     /// The record Tasks holds, with its tabs and the one shown, which a voice move steps from.
     struct RecordShown: Equatable { let task: String; let tabs: [String]; let tab: String }
     var recordShown: RecordShown?
+
+    /// A call's voice moves a card, so what covers Home closes: Settings, Filter, the Conversation, a crewmate's summary and
+    /// a task's record in a sheet. A record in the panel's place covers nothing and stays, except when the voice brings a
+    /// card forward (`forCard`): while a record is open the computer hears of its task and not of the card (`fields`).
+    struct HomeCleared: Equatable { var times = 0; var forCard = false }
+    private(set) var homeCleared = HomeCleared()
+    func clearHome(forCard: Bool = false) {
+        homeCleared = HomeCleared(times: homeCleared.times + 1, forCard: forCard)
+        if forCard { openTask = nil; taskID = nil }
+    }
 
     /// Shows a card on Home: one on the stage comes forward, one put aside comes back first, one held off the stack (a
     /// card away for its critique or advice) is brought forward on the computer first, and an ended one opens as a past card.
@@ -358,6 +370,7 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
     @Environment(PhoneAppearance.self) private var appearance: PhoneAppearance?
     @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
     @Environment(\.phoneOpenSettings) private var openSettings
+    @Environment(\.phoneCloseSheets) private var closeSheets
     @Environment(\.phoneOpenComputer) private var openComputer
     @Environment(\.phoneGlanceOpening) private var glanceOpening
     @Environment(\.phoneLeaveSample) private var leaveSample
@@ -650,6 +663,7 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
                                      viewport: viewport))
         .onChange(of: messageContext.restoring) { _, id in if id != nil { selection = .home } }
         .onChange(of: messageContext.showOnHome) { _, id in if id != nil { selection = .home } }
+        .onChange(of: messageContext.homeCleared) { _, _ in closeSheets() }
         // A panel's draft starts the message on Home, whose message box takes the words once it shows.
         .onChange(of: messageContext.draft) { _, draft in if draft != nil { selection = .home } }
         .onChange(of: messageContext.openSettings) { _, place in

@@ -454,14 +454,29 @@ extension PhoneJourney {
         try await appearances("call-section", showing: app.buttons["call-end"])
 
         // With another tab open no card is in front: a minus puts nothing aside, and the voice goes to the card, which brings
-        // Home forward, before it shows the section ("On a phone", docs/live-voice/sections.md).
+        // Home forward and closes a task's record over it, before it shows the section ("With another tab open on a phone",
+        // docs/live-voice/sections.md).
         tab("Tasks")
         try await callReads("The voice hears that no card is in front") { !$0.instructions.contains(cardInFront(plan)) }
         _ = try await home("call-minimize")
         try await callReads("A minus from Tasks is refused") { $0.pressed.contains("No card is in front") }
         XCTAssertTrue(app.buttons["tab-tasks"].isSelected, "A refused move leaves Tasks open")
+        tapOnPhone(app.buttons["group-backlog"])
+        let row = app.buttons["task-phone-fixture"]
+        XCTAssertTrue(row.waitForPresence(timeout: 10), app.debugDescription)
+        tapOnPhone(row)
+        let record = app.buttons["close-record"]
+        XCTAssertTrue(record.waitForPresence(timeout: 10), app.debugDescription)
         try await voiceGoesTo(plan)
+        XCTAssertTrue(record.waitForAbsence(timeout: 10), "The task's record still covers the card\n\(app.debugDescription)")
         try await storageFormatComesUp(rows)
+
+        // Settings covers a card the computer still counts as in front, so the section's own move closes it.
+        tapOnPhone(settingsButton)
+        let settings = app.buttons["close-phone-settings"]
+        XCTAssertTrue(settings.waitForPresence(timeout: 10), app.debugDescription)
+        try await storageFormatComesUp(rows)
+        XCTAssertTrue(settings.waitForAbsence(timeout: 10), "Settings still covers the card\n\(app.debugDescription)")
         XCTAssertTrue(app.buttons["tab-home"].isSelected, "Home is forward again")
     }
 

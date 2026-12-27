@@ -73,8 +73,11 @@ internal class PhoneVoiceMover(private val session: PhoneSession, private val sc
     var sizeOffered = false
     var maximized = false
     var maximize: (Boolean) -> Unit = {}
-    /** Brings Home forward, out from under a sheet or another tab. */
-    var home: () -> Unit = {}
+    /**
+     * Brings Home forward, out from under a sheet or another tab. For a card the voice brings forward (`true`) a task's record
+     * beside Home closes too: while one is open the computer hears of its task and not of the card (`PhoneMessageHint`).
+     */
+    var home: (Boolean) -> Unit = {}
     /** Opens a task's record by its id. */
     var openRecord: (String) -> Unit = {}
 
@@ -88,7 +91,7 @@ internal class PhoneVoiceMover(private val session: PhoneSession, private val sc
                 if (ids.size < 2) return PhoneVoiceMoved.Refused(no.noOtherCard)
                 val at = ids.indexOf(front()).coerceAtLeast(0)
                 val next = ids[(at + (if (move.move == "cards.next") 1 else -1) + ids.size) % ids.size]
-                home(); session.show(next)
+                home(true); session.show(next)
                 landed { front() == next }
             }
             "cards.next-new" -> {
@@ -98,16 +101,16 @@ internal class PhoneVoiceMover(private val session: PhoneSession, private val sc
                     // "N new" leaves with Home's row, so with another tab open the first new card comes forward by its id.
                     val next = stage.firstOrNull { it.panelEntryId == null && !it.isPast && !it.currentUpdateSeen }?.id
                         ?: return PhoneVoiceMoved.Refused(no.noNewCard)
-                    home(); session.show(next)
+                    home(true); session.show(next)
                     return landed { front() == next }
                 }
-                home(); fresh()
+                home(true); fresh()
                 landed { front() != before }
             }
             "cards.go-to" -> goTo(move)
             "message.scroll-card-down", "message.scroll-card-up" -> {
                 val card = front() ?: return PhoneVoiceMoved.Refused(no.noCard)
-                home()
+                home(false)
                 when (CardScrollKeys.press(if (move.move == "message.scroll-card-down") 1 else -1)) {
                     null -> PhoneVoiceMoved.Refused(no.noCard)
                     true -> PhoneVoiceMoved.Ran(card)
@@ -117,23 +120,23 @@ internal class PhoneVoiceMover(private val session: PhoneSession, private val sc
             "cards.show-section" -> {
                 val refusal = { PhoneVoiceMoves.sectionRefusal(move, front()?.let { id -> stage.firstOrNull { it.id == id } }) }
                 refusal()?.let { return PhoneVoiceMoved.Refused(it) }
-                home()
+                home(false)
                 CardScrollKeys.section(move, refusal) ?: PhoneVoiceMoved.Refused(no.noCard)
             }
             "cards.maximize" -> {
                 val card = front() ?: return PhoneVoiceMoved.Refused(no.noCard)
                 if (!sizeOffered) return PhoneVoiceMoved.Refused(no.fullSize)
-                home(); maximize(!maximized)
+                home(false); maximize(!maximized)
                 PhoneVoiceMoved.Ran(card)
             }
             "cards.thread" -> {
                 val card = front() ?: return PhoneVoiceMoved.Refused(no.noCard)
-                home()
+                home(false)
                 if (CardTurnKeys.press()) PhoneVoiceMoved.Ran(card) else PhoneVoiceMoved.Refused(no.noThread)
             }
             "cards.minimize" -> {
                 val card = front() ?: return PhoneVoiceMoved.Refused(no.noCard)
-                home()
+                home(false)
                 if (!CardAsideKeys.press()) return PhoneVoiceMoved.Refused(no.noCard)
                 landed { front() != card }
             }
@@ -196,7 +199,7 @@ internal class PhoneVoiceMover(private val session: PhoneSession, private val sc
         }
         if (target.minimized) scope.launch { runCatching { session.bringBack(target.id) } }
         if (from == "held-back") focus?.letThrough(target.id)
-        home(); session.show(target.id)
+        home(true); session.show(target.id)
         return when (val ran = landed { front() == target.id }) {
             is PhoneVoiceMoved.Ran -> PhoneVoiceMoved.Ran(ran.card, from)
             else -> ran

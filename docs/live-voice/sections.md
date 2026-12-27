@@ -82,9 +82,10 @@ and the voice hears that the words are there and could not be lit (`unlit`).
 
 ## With another tab open on a phone
 
-With another tab covering Home, or a task's record open beside it, the phone tells the computer that no card is in front, so the computer refuses a section.
-The voice goes to the card first, which brings Home forward, and then shows the section.
-The next, previous and next new card bring Home forward from another tab too.
+With another tab covering Home, or a task's record open, the phone tells the computer that no card is in front, so the computer refuses a section.
+The voice goes to the card first, which brings Home forward and closes the record, over Home or beside it, and then shows the section.
+The next, previous and next new card do the same.
+Any move that runs on a card also closes Settings, Filter or the Conversation over it (`clearHome` on iOS, `home` on Android).
 Every move on the card in front,
 such as a scroll,
 a turn,

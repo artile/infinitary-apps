@@ -16,39 +16,41 @@ extension PhoneCards {
             guard visibleStack.count > 1 else { return .refused(No.noOtherCard) }
             let delta = move.move == "cards.next" ? 1 : -1
             let next = visibleStack[PhoneCardRing.index(visibleIndex + delta, count: visibleStack.count)].id
+            messageContext.clearHome(forCard: true)
             if past == nil && messageContext.cardsVisible { page(delta) } else { past = nil; messageContext.showOnHome = next }
             return await landed { voiceFront == next }
         case "cards.next-new":
             guard let next = unshown.first?.id else { return .refused(No.noNewCard) }
+            messageContext.clearHome(forCard: true)
             showNew(); messageContext.showOnHome = next
             return await landed { voiceFront == next }
         case "cards.go-to":
             return await goTo(move)
         case "message.scroll-card-down", "message.scroll-card-up":
             guard let front = voiceFront, voiceHooks.card == front, let scroll = voiceHooks.scroll else { return .refused(No.noCard) }
-            messageContext.showOnHome = front
+            messageContext.clearHome()
             return scroll(move.move == "message.scroll-card-down" ? 1 : -1) ? .ran(card: front) : .refused(No.scrollsNoFurther)
         case "cards.show-section":
             let refusal: @MainActor () -> String? = { PhoneVoiceMoves.sectionRefusal(move, front: voiceFront == nil ? nil : card) }
             if let why = refusal() { return .refused(why) }
             guard let front = voiceFront, voiceHooks.card == front, let show = voiceHooks.showSection else { return .refused(No.noCard) }
-            messageContext.showOnHome = front
+            messageContext.clearHome()
             return await show(move, refusal)
         case "cards.maximize":
             guard let front = voiceFront else { return .refused(No.noCard) }
             guard messageContext.cardSizeOffered, let appearance else { return .refused(No.fullSize) }
-            messageContext.showOnHome = front
+            messageContext.clearHome()
             appearance.cardMaximized.toggle()
             return .ran(card: front)
         case "cards.thread":
             guard let front = card, voiceFront != nil else { return .refused(No.noCard) }
             guard PhoneCardPane.hasBack(front, PhoneCardPane.messages(front, session)) else { return .refused(No.noThread) }
-            messageContext.showOnHome = front.id
+            messageContext.clearHome()
             desks.desk(front.id, session).side.turned.toggle()
             return .ran(card: front.id)
         case "cards.minimize":
             guard let front = voiceFront, voiceHooks.card == front, let putAside = voiceHooks.putAside else { return .refused(No.noCard) }
-            messageContext.showOnHome = front
+            messageContext.clearHome()
             putAside()
             return await landed { voiceFront != front }
         case "cards.minimize-all":
@@ -103,6 +105,7 @@ extension PhoneCards {
         }
         if target.awaiting != nil && target.sentBackAt == nil { return .refused(No.waitsOnItsAuthor(target.title)) }
         let from = target.minimized ? "aside" : stack.contains(where: { $0.id == id }) ? nil : "held-back"
+        messageContext.clearHome(forCard: true)
         messageContext.openCard(id, in: session)
         let ran = await landed { voiceFront == id }
         guard case .ran(let card, _, _) = ran else { return ran }
