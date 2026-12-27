@@ -7422,10 +7422,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }),
     object({ found: literal(false), why: _enum(["gone", "moved"]) })
   ]);
+  const NOTE_KEY_MAX = 65536;
+  const BODY_PART_START = 2147483647;
   const cardNoteSchema = object({
     start: number$1().int().nonnegative(),
-    key: string().max(65536),
-    endKey: string().max(65536).optional(),
+    key: string().max(NOTE_KEY_MAX),
+    endKey: string().max(NOTE_KEY_MAX).optional(),
     kind: string().min(1).max(32),
     excerpt: string().max(240),
     span: object({
@@ -8152,7 +8154,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
      * chrome draws as one quiet chip after the Quick mark's place. `careful`
      * says the author's Infinitary Careful record covers the version on offer,
      * so the chrome asks the captain to confirm a press of Review carefully
-     * before it runs (the button's `care`). Host-computed
+     * before it runs (the button's `care`). `story` names the author's own
+     * story as the body draws it now, in its fold (`TheirStories.draw`): it can
+     * join, change or leave the body under one offer, so a view that keeps a
+     * drawn body by its offer draws it again when this changes. Host-computed
      * on the stage's snapshot from the task's merge review and the app's
      * sign-ins (`pullIsTheirs`), never stored on the row and never an author's.
      */
@@ -8160,7 +8165,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       handle: string().max(256),
       host: string().max(256),
       request: _enum(["pull", "merge"]),
-      careful: literal(true).optional()
+      careful: literal(true).optional(),
+      story: string().max(64).optional()
     }).optional(),
     /**
      * A crewmate's card from an unsafe data reader (docs/agents-reach.md, "An
@@ -9687,16 +9693,55 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     if (!el || el.closest(words ? annotationWordsControl : annotationControl)) return null;
     return el.closest('[data-inf-target]');
   }
-  function annotationBoundary(el, offset) {
-    var walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), node, remaining = offset;
+  // Selected words always have a part, since a phone's menu offers Annotate on any: the part around them, else
+  // the block the host marked outside every part, else the body itself (cardNoteParts, cardParts.ts).
+  function annotationWordsPart(node) {
+    var el = node.parentElement;
+    if (!el || el.closest(annotationWordsControl)) return null;
+    return el.closest('[data-inf-target],[data-inf-words]') || document.body;
+  }
+  function annotationAt(start) {
+    if (start === ${BODY_PART_START}) return document.body;
+    var found = document.querySelectorAll('[data-inf-target="' + start + '"],[data-inf-words="' + start + '"]');
+    return found.length === 1 ? found[0] : null;
+  }
+  function annotationStart(el) {
+    var start = el.getAttribute('data-inf-target') || el.getAttribute('data-inf-words');
+    return start === null ? ${BODY_PART_START} : Number(start);
+  }
+  // A part's text nodes as the host counts them (partTexts, cardNoteWhere.ts): no script's or style's, and the
+  // body's from its first words, since the served document opens its body with a line break the host never saw.
+  function annotationTexts(el) {
+    var walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), node, texts = [];
     while ((node = walk.nextNode())) {
-      if (remaining <= node.textContent.length) return {node:node,offset:remaining};
-      remaining -= node.textContent.length;
+      if (/^(script|style)$/i.test(node.parentNode.nodeName)) continue;
+      if (el === document.body && !texts.length && !node.data.trim()) continue;
+      texts.push(node);
+    }
+    return texts;
+  }
+  // The pieces of text a range holds, each with the characters it takes.
+  function annotationPieces(range) {
+    var root = range.commonAncestorContainer;
+    return annotationTexts(root.nodeType === 1 ? root : root.parentElement).filter(function(node) { return range.intersectsNode(node); }).map(function(node) {
+      return { node: node, from: node === range.startContainer ? range.startOffset : 0, to: node === range.endContainer ? range.endOffset : node.length };
+    }).filter(function(piece) { return piece.to > piece.from; });
+  }
+  function annotationOffset(el, node, offset) {
+    var texts = annotationTexts(el), before = 0;
+    for (var i = 0; i < texts.length && texts[i] !== node; i++) before += texts[i].length;
+    return before + offset;
+  }
+  function annotationBoundary(el, offset) {
+    var texts = annotationTexts(el), remaining = offset;
+    for (var i = 0; i < texts.length; i++) {
+      if (remaining <= texts[i].length) return {node:texts[i],offset:remaining};
+      remaining -= texts[i].length;
     }
     return null;
   }
   function annotationRange(el, span) {
-    var last = span.endPart === undefined ? el : document.querySelector('[data-inf-target="' + span.endPart + '"]');
+    var last = span.endPart === undefined ? el : annotationAt(span.endPart);
     if (!last) return null;
     var start = annotationBoundary(el,span.start), end = annotationBoundary(last,span.end);
     if (!start || !end) return null;
@@ -9707,7 +9752,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     document.querySelectorAll('[data-inf-point-lit],[data-inf-point-queued]').forEach(function(el) { el.removeAttribute('data-inf-point-lit'); el.removeAttribute('data-inf-point-queued'); });
     var ranges = [], queued = [];
     function paint(note, pending) {
-      var el = document.querySelector('[data-inf-target="' + note.start + '"]');
+      var el = annotationAt(note.start);
       if (!el) return;
       if (note.span) { var range = annotationRange(el, note.span); if (range) (pending ? queued : ranges).push(range); }
       else el.setAttribute(pending ? 'data-inf-point-queued' : 'data-inf-point-lit', '');
@@ -9731,8 +9776,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     var range = span ? annotationRange(el, span) : null;
     if (span && !range) return;
     var rect = (range || el).getBoundingClientRect();
-    var text = range ? range.toString() : annotationWords(el) || el.getAttribute('alt') || el.getAttribute('aria-label') || 'Picture';
-    var note = { start: Number(el.getAttribute('data-inf-target')), kind: span ? 'text' : ({P:'paragraph',PRE:'code',BLOCKQUOTE:'quote',LI:'list item',DT:'list item',DD:'list item',TR:'table row',FIGURE:'figure',IMG:'picture',PICTURE:'picture',SVG:'drawing',CANVAS:'drawing',FIELDSET:'question',LABEL:'question',H1:'heading',H2:'heading',H3:'heading',H4:'heading',H5:'heading',H6:'heading'})[el.tagName] || 'question', excerpt: text.slice(0,240) };
+    var text = range ? annotationPieces(range).map(function(piece) { return piece.node.data.slice(piece.from, piece.to); }).join('') : annotationWords(el) || el.getAttribute('alt') || el.getAttribute('aria-label') || 'Picture';
+    var note = { start: annotationStart(el), kind: span ? 'text' : ({P:'paragraph',PRE:'code',BLOCKQUOTE:'quote',LI:'list item',DT:'list item',DD:'list item',TR:'table row',FIGURE:'figure',IMG:'picture',PICTURE:'picture',SVG:'drawing',CANVAS:'drawing',FIELDSET:'question',LABEL:'question',H1:'heading',H2:'heading',H3:'heading',H4:'heading',H5:'heading',H6:'heading'})[el.tagName] || 'question', excerpt: text.slice(0,240) };
     if (span) note.span = span;
     annotation.current = note; paintAnnotations();
     post({ type: 'annotate', document: documentId, target: note, focus: focusComment !== false, keys: keys === true, box: { top: rect.top, bottom: rect.bottom, left: rect.left, right: rect.right } });
@@ -9748,7 +9793,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function queuedMark(event) {
     if (event.target.closest?.(annotationControl)) return null;
     for (var i = 0; i < annotation.queued.length; i++) {
-      var note = annotation.queued[i], el = document.querySelector('[data-inf-target="' + note.start + '"]');
+      var note = annotation.queued[i], el = annotationAt(note.start);
       var range = el && note.span ? annotationRange(el, note.span) : null;
       if (range && Array.from(range.getClientRects()).some(function(r) { return event.clientX >= r.left && event.clientX <= r.right && event.clientY >= r.top && event.clientY <= r.bottom; })) return { el: el, span: note.span };
     }
@@ -9771,14 +9816,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     if (!annotation.enabled) return false;
     var selection = window.getSelection();
     if (!selection || selection.isCollapsed || !selection.rangeCount) return false;
-    var range = selection.getRangeAt(0), el = annotationPart(range.startContainer, true);
-    var last = annotationPart(range.endContainer, true);
-    if (!el || !last) return false;
-    var prefix = document.createRange(); prefix.selectNodeContents(el); prefix.setEnd(range.startContainer,range.startOffset);
-    var start = prefix.toString().length;
-    prefix.selectNodeContents(last); prefix.setEnd(range.endContainer,range.endOffset);
-    var span = {start:start,end:prefix.toString().length};
-    if (last !== el) span.endPart = Number(last.getAttribute('data-inf-target'));
+    // The note runs from the first word to the last: three presses on a paragraph end the selection in the next
+    // block without taking a word of it, and Select all starts and ends on the body rather than in its words.
+    var pieces = annotationPieces(selection.getRangeAt(0)).filter(function(piece) { return piece.node.data.slice(piece.from, piece.to).trim() && annotationWordsPart(piece.node); });
+    if (!pieces.length) return false;
+    var first = pieces[0], end = pieces[pieces.length - 1];
+    var el = annotationWordsPart(first.node), last = annotationWordsPart(end.node);
+    // An end inside the other's block is counted in that block, since the host reads a start's block to its foot.
+    if (el.contains(last)) last = el; else if (last.contains(el)) el = last;
+    var span = {start:annotationOffset(el, first.node, first.from),end:annotationOffset(last, end.node, end.to)};
+    if (last !== el) span.endPart = annotationStart(last);
     annotation.offered = focusComment !== true;
     pickAnnotation(el, span, focusComment === true, keys);
     return true;
@@ -14428,10 +14475,10 @@ ${FRAME_CAPTURE_SCRIPT}  // A window this page is or made, however deep. A sende
       if (data.document !== documentId || !Number.isSafeInteger(data.seq) || !Number.isSafeInteger(data.start)) return;
       var stamp = document.querySelector("[data-inf-revision-offer]");
       if (!stamp || stamp.getAttribute("data-inf-revision-offer") !== data.offerId) return;
-      var targets = document.querySelectorAll('[data-inf-target="' + data.start + '"]');
-      var target = targets.length === 1 ? targets[0] : null;
+      var target = annotationAt(data.start);
       if (!target) { post({ type: "revealed", seq: data.seq, offerId: data.offerId }); return; }
-      var ancestor = target.parentElement;
+      var held = data.span ? annotationRange(target, data.span) : null;
+      var ancestor = held ? held.startContainer.parentElement : target.parentElement;
       while (ancestor) { if (ancestor.tagName === "DETAILS") ancestor.open = true; ancestor = ancestor.parentElement; }
       resize();
       requestAnimationFrame(function () {
@@ -14913,7 +14960,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   window.addEventListener("keydown", framePressed, true);
   post({ type: "ready", reuseReads: true });
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-HTWFTwUgTqJ8ALjVNUNh42FkbBi5ozJlLZGApXTjtrs=";
+  const FRAME_BRIDGE_SHA256 = "sha256-icbt3id+EXz8rKtckhvFTtG5+joGtjQsFoaPq6Dvp5U=";
   const VOTE_QUESTIONS_MAX = 200;
   const VOTE_OPTIONS_MAX = 64;
   const VOTE_WORD_MAX = 200;
@@ -20914,11 +20961,67 @@ ${FRAME_KEYBOARD_SCRIPT}
     const inner = keys.join(" ");
     return `<${name}${attributes ? ` ${attributes}` : ""}>${inner}</${name}>`;
   }
+  const INLINE_TAGS = /* @__PURE__ */ new Set([
+    "a",
+    "abbr",
+    "b",
+    "bdi",
+    "bdo",
+    "br",
+    "cite",
+    "code",
+    "data",
+    "del",
+    "dfn",
+    "em",
+    "font",
+    "i",
+    "ins",
+    "kbd",
+    "mark",
+    "q",
+    "s",
+    "samp",
+    "small",
+    "span",
+    "strike",
+    "strong",
+    "sub",
+    "sup",
+    "time",
+    "tt",
+    "u",
+    "var",
+    "wbr"
+  ]);
+  const FIELD_TAGS = /* @__PURE__ */ new Set(["select", "textarea", "datalist"]);
+  function holdsWords(node2) {
+    return (node2.children ?? []).some((child) => {
+      if (child.type === Text$1) return !!child.data?.trim();
+      const name = child.name?.toLowerCase() ?? "";
+      return INLINE_TAGS.has(name) && !isPart(child, name) && !isHostFragment(child) ? holdsWords(child) : false;
+    });
+  }
+  function isHostFragment(node2) {
+    return HOST_FRAGMENTS.some((attribute) => node2.attribs?.[attribute] !== void 0);
+  }
   function cardNavigationParts(body, media) {
+    return readParts(body, media).parts;
+  }
+  function cardWordParts(body) {
+    return readParts(body).blocks;
+  }
+  function cardNoteParts(body) {
+    const { parts, blocks, words: words2 } = readParts(body);
+    const key = `body:${words2.replace(/\s+/g, " ").trim()}`.slice(0, NOTE_KEY_MAX);
+    return [...parts, ...blocks, { start: BODY_PART_START, key, heading: false }];
+  }
+  function readParts(body, media) {
     const document2 = parseDocument(body, { decodeEntities: true, withStartIndices: true });
     const result = [];
+    const blocks = [];
     const headings = [];
-    const words2 = (node2) => node2.type === Text$1 ? node2.data ?? "" : NON_COPY.has(node2.name ?? "") ? "" : (node2.children ?? []).map((child) => words2(child)).join(" ");
+    const words2 = (node2) => node2.type === Text$1 ? node2.data ?? "" : NON_COPY.has(node2.name ?? "") || isHostFragment(node2) ? "" : (node2.children ?? []).map((child) => words2(child)).join(" ");
     const walk = (nodes, ownerId) => {
       for (const node2 of nodes) {
         if (!ELEMENT_TYPES.has(node2.type)) continue;
@@ -20945,11 +21048,24 @@ ${FRAME_KEYBOARD_SCRIPT}
             heading: false,
             ...headings.at(-1) ? { area: headings.at(-1).area } : {}
           });
-        } else walk(node2.children ?? [], node2.attribs?.id || ownerId);
+        } else {
+          if (typeof start === "number" && !INLINE_TAGS.has(name) && !FIELD_TAGS.has(name) && holdsWords(node2)) {
+            const key = keyOf(node2, media);
+            if (key.length <= NOTE_KEY_MAX)
+              blocks.push({
+                start,
+                key,
+                heading: false,
+                ...headings.at(-1) ? { area: headings.at(-1).area } : {}
+              });
+          }
+          walk(node2.children ?? [], node2.attribs?.id || ownerId);
+        }
       }
     };
-    walk(document2.children);
-    return result;
+    const top = document2.children;
+    walk(top);
+    return { parts: result, blocks, words: top.map(words2).join(" ") };
   }
   const REFUSAL_LIST_CAP = 10;
   function formatRefusalList(items, readRest, cap = REFUSAL_LIST_CAP) {
@@ -21463,7 +21579,9 @@ ${FRAME_KEYBOARD_SCRIPT}
     if (html !== body) return { html, marked: false };
     const parts = cardNavigationParts(body);
     const targets = parts.length <= REVISION_TARGETS_MAX ? parts.map((p) => p.start) : [];
-    const starts = [.../* @__PURE__ */ new Set([...marks, ...targets])].sort((a, b) => b - a);
+    const blocks = cardWordParts(body);
+    const words2 = blocks.length <= REVISION_TARGETS_MAX ? blocks.map((p) => p.start) : [];
+    const starts = [.../* @__PURE__ */ new Set([...marks, ...targets, ...words2])].sort((a, b) => b - a);
     let marked = html;
     const bars = [];
     for (const start of starts) {
@@ -21472,7 +21590,7 @@ ${FRAME_KEYBOARD_SCRIPT}
       const at = start + tag[0].length;
       const n = bars.length;
       const changed = marks.includes(start);
-      marked = `${marked.slice(0, at)}${targets.includes(start) ? ` data-inf-target="${start}"` : ""}${changed ? ` data-inf-changed="${n}"` : ""}${marked.slice(at)}`;
+      marked = `${marked.slice(0, at)}${targets.includes(start) ? ` data-inf-target="${start}"` : words2.includes(start) ? ` data-inf-words="${start}"` : ""}${changed ? ` data-inf-changed="${n}"` : ""}${marked.slice(at)}`;
       if (changed) bars.push(n);
     }
     if (bars.length === 0) return { html: drawnParts(marked), marked: false };
@@ -22629,7 +22747,7 @@ ${CARD_MAXIMIZED_STYLE}`;
     const { picked, parts, source, originalToRendered } = input2;
     const part = parts.find((candidate) => candidate.start === picked.start);
     if (!part) return void 0;
-    const sourceParts = cardNavigationParts(source);
+    const sourceParts = cardNoteParts(source);
     const rendered = (start) => originalToRendered?.(start) ?? start;
     const original = sourceParts.find(
       (candidate) => candidate.key === part.key && rendered(candidate.start) === part.start
@@ -22644,7 +22762,7 @@ ${CARD_MAXIMIZED_STYLE}`;
       key: part.key,
       ...end && picked.span ? { endKey: end.key, span: { ...picked.span, endPart: originalEnd?.start ?? end.start } } : {},
       comment: "",
-      line: source.slice(0, original?.start ?? part.start).split("\n").length
+      line: part.start === BODY_PART_START ? 1 : source.slice(0, original?.start ?? part.start).split("\n").length
     };
     const existing = input2.queued.find(
       (queued) => !queued.place && queued.key === note.key && notePartIn(parts, queued, originalToRendered) === picked.start && JSON.stringify(noteTarget(parts, queued, originalToRendered)?.span) === JSON.stringify(picked.span)
@@ -26439,7 +26557,7 @@ ${startersHtml()}`;
   });
   const KEPT_FILES_LENGTHS = ["week", "30-days", "90-days", "year", "forever"];
   const keptFilesLengthSchema = _enum(KEPT_FILES_LENGTHS);
-  strictObject({
+  const keptFilesViewSchema = strictObject({
     length: keptFilesLengthSchema,
     bytes: number$1().int().nonnegative(),
     tasks: number$1().int().nonnegative(),
@@ -26451,6 +26569,7 @@ ${startersHtml()}`;
       forever: number$1().int().nonnegative()
     })
   });
+  keptFilesViewSchema.extend({ refused: string().optional() });
   object({
     key: string().min(1).max(200),
     title: string().max(1e3),
@@ -26467,6 +26586,11 @@ ${startersHtml()}`;
     bytes: number$1().nonnegative()
   });
   const KEPT_FILES_ORDER = "inf:computer:kept-files";
+  object({
+    tasks: array(keptFilesThereSchema),
+    removed: array(keptFilesThereSchema),
+    refused: string().max(4e3).optional()
+  });
   ({
     [KEPT_FILES_ORDER]: {
       request: tuple([
@@ -26474,11 +26598,7 @@ ${startersHtml()}`;
           closedBy: number$1().nullable(),
           keptBy: number$1().optional()
         })
-      ]),
-      response: object({
-        tasks: array(keptFilesThereSchema),
-        removed: array(keptFilesThereSchema)
-      })
+      ])
     }
   });
   array(
@@ -33855,9 +33975,8 @@ ${startersHtml()}`;
     filingNew: boolean().optional(),
     /**
      * A crew filing waiting in the backlog (docs/task-graph.md, "The quiet
-     * ledger"), derived at read: `unread` while the first mate owes it a
-     * reading, `yours` once it waits for the captain's Start, with the first
-     * mate's verdict when they gave one. Absent on any other row, and from
+     * ledger"), derived at read: `unread` before the first mate's verdict,
+     * `yours` after it, with that verdict. Absent on any other row, and from
      * an older home.
      */
     crewFiling: object({ state: _enum(["unread", "yours"]), verdict: string().optional() }).optional(),
@@ -34200,7 +34319,8 @@ ${startersHtml()}`;
     plan: taskPlanSchema.nullable(),
     /**
      * How a closed row closed: when, and the words recorded with the close
-     * (a drop's reason) when there were any beyond the reason's own word.
+     * (a drop's reason) when there were any beyond the reason's own word, with
+     * the fact they were worded from where the app wrote them (`noteSaid`).
      * A close as done adds the delivery facts it recorded (`facts`), and
      * `onWord` when the captain's own word asked it (INF-3169's plan, piece
      * 3); both are absent on any other close, and from an older home.
@@ -34208,6 +34328,7 @@ ${startersHtml()}`;
     closing: object({
       at: number$1(),
       note: string().nullable(),
+      noteSaid: saidSchema.optional(),
       facts: array(recordDeliveryFactSchema).optional(),
       onWord: literal(true).optional()
     }).nullable(),
@@ -36953,7 +37074,7 @@ svg { ${pinned} }
     const cover = value.expanded ? expandedStamp(value.expanded.index, value.expanded.state) : "";
     const drawn = `${cover}${cardBodyHtml(shown)}<i hidden data-inf-revision-offer="${OFFER}"></i>`;
     const toRendered = (start) => split && start > split.at ? start - split.facts.length : start;
-    notes = { parts: cardNavigationParts(drawn), source: cardBodyHtml(value.body), toRendered, queued: [] };
+    notes = { parts: cardNoteParts(drawn), source: cardBodyHtml(value.body), toRendered, queued: [] };
     pointing = false;
     selectionAsked = false;
     const markup = cardBodyMarkup(drawn, cardBodyHtml(shown) === shown && !cover ? marks : []).html;
