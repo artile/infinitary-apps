@@ -132,7 +132,7 @@ describe("no saved decision authorizes a run in a cloud sandbox", () => {
             const prepared = await owner.prepareElsewhere(inputOf(request, facts), request, 0, {
               task,
             });
-            const check = await owner.checkElsewhere(facts, COMPUTER, { task });
+            const check = await owner.checkElsewhere(COMPUTER, facts, { task });
             if (!prepared || "refused" in prepared || "problem" in check)
               throw new Error("A case was not decided.");
             if (environment === LOCAL) {
