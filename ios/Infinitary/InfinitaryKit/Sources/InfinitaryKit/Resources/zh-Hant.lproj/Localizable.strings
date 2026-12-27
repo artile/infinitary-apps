@@ -925,6 +925,14 @@
 "cardEndedPutOffTimeLine" = "已按你的回覆延後到 %1$@。屆時會回來。";
 "cardEndedPutOffWordLine" = "已按你的回覆延後，等你發話。你開口後，大副會把它放回來。";
 "cardEndedSettledLine" = "已按你的回覆定下：%1$@。這張卡片上沒有等你處理的事。";
+"cardEndedTaskCarriedOn" = "%2$@ 在你回答之前已由 %1$@ 接續，因此這張卡片上的事都沒有執行。";
+"cardEndedTaskClosed" = "%1$@ 在你回答之前已關閉，因此這張卡片上的事都沒有執行。";
+"cardEndedTaskDropped" = "%1$@ 在你回答之前已放棄，因此這張卡片上的事都沒有執行。";
+"cardEndedTaskFailed" = "%1$@ 在你回答之前失敗了，因此這張卡片上的事都沒有執行。";
+"cardEndedTaskFinished" = "%1$@ 在你回答之前已完成，因此這張卡片上的事都沒有執行。";
+"cardEndedTaskMerged" = "%1$@ 在你回答之前已合併，因此這張卡片上的事都沒有執行。";
+"cardEndedTaskReleased" = "%1$@ 在你回答之前已發布，因此這張卡片上的事都沒有執行。";
+"cardEndedTaskSentence" = "%1$@你的大副：「%2$@」";
 "cardFileInChange" = "在這次變更中";
 "cardFileInFolder" = "已儲存到檔案夾 %1$@";
 "cardFileLabel" = "檔案";

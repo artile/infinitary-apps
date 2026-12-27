@@ -925,6 +925,14 @@
 "cardEndedPutOffTimeLine" = "Pospuesta por tu respuesta hasta las %1$@. Volverá entonces.";
 "cardEndedPutOffWordLine" = "Pospuesta por tu respuesta hasta que tú lo digas. Tu primer oficial la trae de vuelta cuando lo pidas.";
 "cardEndedSettledLine" = "Resuelta por tu respuesta: %1$@. Nada en ella te espera.";
+"cardEndedTaskCarriedOn" = "%2$@ continuó en %1$@ antes de que respondieras, así que no se hizo nada de esta tarjeta.";
+"cardEndedTaskClosed" = "%1$@ se cerró antes de que respondieras, así que no se hizo nada de esta tarjeta.";
+"cardEndedTaskDropped" = "%1$@ se abandonó antes de que respondieras, así que no se hizo nada de esta tarjeta.";
+"cardEndedTaskFailed" = "%1$@ falló antes de que respondieras, así que no se hizo nada de esta tarjeta.";
+"cardEndedTaskFinished" = "%1$@ terminó antes de que respondieras, así que no se hizo nada de esta tarjeta.";
+"cardEndedTaskMerged" = "%1$@ se fusionó antes de que respondieras, así que no se hizo nada de esta tarjeta.";
+"cardEndedTaskReleased" = "%1$@ se publicó antes de que respondieras, así que no se hizo nada de esta tarjeta.";
+"cardEndedTaskSentence" = "%1$@ Tu primer oficial: «%2$@»";
 "cardFileInChange" = "en el cambio";
 "cardFileInFolder" = "guardado en la carpeta %1$@";
 "cardFileLabel" = "Archivo";

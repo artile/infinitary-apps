@@ -18,12 +18,12 @@ export const ENDED_STAYS =
   "The captain had seen it, so it stays on their screen marked ended, with your reason, until they close it.";
 
 /**
- * Cards their author ended while the captain had seen them (INF-3071), as
- * the stage last showed them, with how they ended. The record closed each
- * one when its author ended it: nothing reads them but the stack the views
- * draw (`CardService.stack`), until the captain closes one. Saved on the
- * resolved row (`CardStore.markEnded`), so a restart keeps them. The card
- * service is the one writer.
+ * Cards that ended while the captain had seen them, as the stage last showed
+ * them, with how they ended: by their author (INF-3071), or a question by its
+ * task's close (INF-18590). The record closed each one when it ended: nothing
+ * reads them but the stack the views draw (`CardService.stack`), until the
+ * captain closes one. Saved on the resolved row (`CardStore.markEnded`), so a
+ * restart keeps them. The card service is the one writer.
  */
 export class EndedCards {
   private readonly cards = new Map<string, Card>();
@@ -78,12 +78,42 @@ export class EndedCards {
   ): Card | undefined {
     const why = reason?.trim();
     const line = putOff ?? (settled && why ? settledLineOf(why) : endedLineOf(by, why));
+    return this.keep(shown, { by, ...(why ? { reason: why } : {}), at, ...line });
+  }
+
+  /**
+   * A question its task's close took down before the captain answered it:
+   * kept by the same rule, with the line that says what ended it.
+   */
+  endWithTask(
+    shown: Card | undefined,
+    at: number,
+    line: Pick<CardEnded, "line" | "said">,
+  ): Card | undefined {
+    return this.keep(shown, { by: "host", at, ...line });
+  }
+
+  private keep(shown: Card | undefined, ended: CardEnded): Card | undefined {
     const kept =
-      shown?.seen && onStage(shown) && !shown.minimized
-        ? { ...shown, ended: { by, ...(why ? { reason: why } : {}), at, ...line } }
-        : undefined;
+      shown?.seen && onStage(shown) && !shown.minimized ? { ...shown, ended } : undefined;
     if (shown) this.store.markEnded(shown.id, kept?.ended);
     return kept;
+  }
+
+  /** The card stands in for the closing note that answers the captain's message. */
+  answer(id: string): void {
+    const card = this.cards.get(id);
+    if (!card?.ended) return;
+    const ended = { ...card.ended, answers: true as const };
+    this.store.markEnded(id, ended);
+    this.cards.set(id, { ...card, ended });
+  }
+
+  /** The cards standing in for a closing note, each shaped as the note it stands in for. */
+  answers(): Card[] {
+    return [...this.cards.values()].flatMap((card) =>
+      card.ended?.answers ? [{ ...card, answering: true, actions: [] }] : [],
+    );
   }
 
   hold(id: string, kept: Card | undefined): void {
@@ -107,14 +137,14 @@ export class EndedCards {
     return this.order ? this.order.sort(all) : all.sort(compareStack);
   }
 
-  /** The ended cards as their authors ended them, for the order the stack draws them in. */
+  /** The ended cards as they ended, for the order the stack draws them in. */
   values(): IterableIterator<Card> {
     return this.cards.values();
   }
 
   /**
    * The captain closes an ended card: it leaves the stack and tells nobody,
-   * since the record closed it when its author ended it. A card put back on
+   * since the record closed it when it ended. A card put back on
    * the stack under the same id leaves the ended ones the same way
    * (`CardService.placed`). False for a card that is not ended.
    */
@@ -135,7 +165,7 @@ export class EndedCards {
  * An ended card as the stack draws it: as the captain last saw it, with no
  * actions, no hold, update or merge parts to act on, no line saying what a
  * merge would do, no steps of a plan to do, and one Close, as a note's button
- * and in the corner.
+ * and in the corner. What its Close answers stays the core's own.
  */
 function endedView(card: Card): Card {
   const {
@@ -148,14 +178,20 @@ function endedView(card: Card): Card {
     afterMerge: _afterMerge,
     currentUpdateId: _currentUpdateId,
     currentUpdateSeen: _currentUpdateSeen,
+    ended,
     ...rest
   } = card;
   return {
     ...rest,
+    ...(ended ? { ended: drawnEnding(ended) } : {}),
     body: withoutPlanStepsPanel(withoutMergeClosesLine(rest.body)),
     actions: [],
     corner: endedCornerOf(),
     noteDone: endedCloseOf(),
     seen: true,
   };
+}
+
+function drawnEnding({ answers: _answers, ...ended }: CardEnded): CardEnded {
+  return ended;
 }

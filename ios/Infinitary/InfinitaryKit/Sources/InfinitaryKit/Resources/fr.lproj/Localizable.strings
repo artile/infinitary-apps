@@ -925,6 +925,14 @@
 "cardEndedPutOffTimeLine" = "Reportée par votre réponse jusqu’à %1$@. Elle reviendra alors.";
 "cardEndedPutOffWordLine" = "Reportée par votre réponse jusqu’à votre signal. Votre second la ramène quand vous le demandez.";
 "cardEndedSettledLine" = "Réglée par votre réponse : %1$@. Rien n’y attend plus de vous.";
+"cardEndedTaskCarriedOn" = "%2$@ a été poursuivie par %1$@ avant votre réponse, donc rien n’a été fait ici.";
+"cardEndedTaskClosed" = "%1$@ a été fermée avant votre réponse, donc rien n’a été fait ici.";
+"cardEndedTaskDropped" = "%1$@ a été écartée avant votre réponse, donc rien n’a été fait ici.";
+"cardEndedTaskFailed" = "%1$@ a échoué avant votre réponse, donc rien n’a été fait ici.";
+"cardEndedTaskFinished" = "%1$@ s’est terminée avant votre réponse, donc rien n’a été fait ici.";
+"cardEndedTaskMerged" = "%1$@ a été fusionnée avant votre réponse, donc rien n’a été fait ici.";
+"cardEndedTaskReleased" = "%1$@ a été publiée avant votre réponse, donc rien n’a été fait ici.";
+"cardEndedTaskSentence" = "%1$@ Votre second : « %2$@ »";
 "cardFileInChange" = "dans la modification";
 "cardFileInFolder" = "enregistré dans le dossier %1$@";
 "cardFileLabel" = "Fichier";

@@ -925,6 +925,14 @@
 "cardEndedPutOffTimeLine" = "Odroczona twoją odpowiedzią do %1$@. Wtedy wróci.";
 "cardEndedPutOffWordLine" = "Odroczona twoją odpowiedzią, aż dasz znać. Pierwszy oficer przywróci ją, gdy poprosisz.";
 "cardEndedSettledLine" = "Rozstrzygnięte twoją odpowiedzią: %1$@. Nic w tej sprawie nie czeka na ciebie.";
+"cardEndedTaskCarriedOn" = "Zadanie %2$@ przejęło zadanie %1$@, zanim padła twoja odpowiedź, więc nic z tej karty nie zostało wykonane.";
+"cardEndedTaskClosed" = "Zadanie %1$@ zostało zamknięte, zanim padła twoja odpowiedź, więc nic z tej karty nie zostało wykonane.";
+"cardEndedTaskDropped" = "Zadanie %1$@ zostało porzucone, zanim padła twoja odpowiedź, więc nic z tej karty nie zostało wykonane.";
+"cardEndedTaskFailed" = "Zadanie %1$@ zakończyło się niepowodzeniem, zanim padła twoja odpowiedź, więc nic z tej karty nie zostało wykonane.";
+"cardEndedTaskFinished" = "Zadanie %1$@ zostało ukończone, zanim padła twoja odpowiedź, więc nic z tej karty nie zostało wykonane.";
+"cardEndedTaskMerged" = "Zadanie %1$@ zostało scalone, zanim padła twoja odpowiedź, więc nic z tej karty nie zostało wykonane.";
+"cardEndedTaskReleased" = "Zadanie %1$@ zostało wydane, zanim padła twoja odpowiedź, więc nic z tej karty nie zostało wykonane.";
+"cardEndedTaskSentence" = "%1$@ Twój pierwszy oficer: „%2$@”";
 "cardFileInChange" = "w zmianie";
 "cardFileInFolder" = "zapisany w folderze %1$@";
 "cardFileLabel" = "Plik";

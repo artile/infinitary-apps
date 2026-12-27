@@ -1360,6 +1360,14 @@
     <string name="cardEndedPutOffTimeLine">أجّلها ردّك حتى %1$s. وستعود حينها.</string>
     <string name="cardEndedPutOffWordLine">أجّلها ردّك حتى تقول كلمتك. يعيدها نائب القبطان حين تطلب.</string>
     <string name="cardEndedSettledLine">حسمه ردّك: %1$s. لا شيء فيها بانتظارك.</string>
+    <string name="cardEndedTaskCarriedOn">استُكملت %2$s في %1$s قبل أن تجيب، لذا لم يُنفَّذ شيء مما هنا.</string>
+    <string name="cardEndedTaskClosed">أُغلقت %1$s قبل أن تجيب، لذا لم يُنفَّذ شيء مما هنا.</string>
+    <string name="cardEndedTaskDropped">أُسقطت %1$s قبل أن تجيب، لذا لم يُنفَّذ شيء مما هنا.</string>
+    <string name="cardEndedTaskFailed">فشلت %1$s قبل أن تجيب، لذا لم يُنفَّذ شيء مما هنا.</string>
+    <string name="cardEndedTaskFinished">انتهت %1$s قبل أن تجيب، لذا لم يُنفَّذ شيء مما هنا.</string>
+    <string name="cardEndedTaskMerged">دُمجت %1$s قبل أن تجيب، لذا لم يُنفَّذ شيء مما هنا.</string>
+    <string name="cardEndedTaskReleased">أُصدرت %1$s قبل أن تجيب، لذا لم يُنفَّذ شيء مما هنا.</string>
+    <string name="cardEndedTaskSentence">%1$s نائب القبطان: «%2$s»</string>
     <string name="cardFileInChange">ضمن التغيير</string>
     <string name="cardFileInFolder">حُفظ في المجلد %1$s</string>
     <string name="cardFileLabel">ملف</string>

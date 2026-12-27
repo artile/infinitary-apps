@@ -925,6 +925,14 @@
 "cardEndedPutOffTimeLine" = "Put off until %1$@ by your reply. It comes back then.";
 "cardEndedPutOffWordLine" = "Put off until your word, by your reply. Your first mate brings it back when you ask.";
 "cardEndedSettledLine" = "Settled by your reply: %1$@. Nothing on it waits on you.";
+"cardEndedTaskCarriedOn" = "%2$@ was carried on by %1$@ before you answered, so nothing here was done.";
+"cardEndedTaskClosed" = "%1$@ closed before you answered, so nothing here was done.";
+"cardEndedTaskDropped" = "%1$@ was dropped before you answered, so nothing here was done.";
+"cardEndedTaskFailed" = "%1$@ failed before you answered, so nothing here was done.";
+"cardEndedTaskFinished" = "%1$@ finished before you answered, so nothing here was done.";
+"cardEndedTaskMerged" = "%1$@ merged before you answered, so nothing here was done.";
+"cardEndedTaskReleased" = "%1$@ was released before you answered, so nothing here was done.";
+"cardEndedTaskSentence" = "%1$@ Your first mate: “%2$@”";
 "cardFileInChange" = "in the change";
 "cardFileInFolder" = "saved in the folder %1$@";
 "cardFileLabel" = "File";

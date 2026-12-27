@@ -41,6 +41,7 @@ function fixture() {
   const cards = {
     values: () => open.values(),
     drawsMergedLine: () => false,
+    standsForClose: () => false,
     closedByCaptain: (taskId: string) =>
       [...stored.values()].filter((card) => card.taskId === taskId && !open.has(card.id)),
     reviseBody: (id: string, body: string) => {

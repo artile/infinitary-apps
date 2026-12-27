@@ -1474,6 +1474,34 @@ A crewmate's sign-off (`reply` with `signs_off`, `docs/card-threads.md` "Signing
 A decision its author marked as settled by the captain's reply (`settles`, `docs/card-threads.md` "Settled by your reply") ends the same way, its ended line "Settled by your reply" with the author's words in place of the withdrawal's (`settledLineOf`).
 `close_card`'s reason is the line the captain reads, so its parameter asks for one plain line written for them, and its answer says when the card stays up.
 
+### A question its task's close took down
+
+A task can end before the captain answers its question: it fails, another task takes it over, or someone else closes it.
+The record closes that question with the task (`docs/task-record.md`, "A question a close takes down").
+When the captain had seen it, and it was on the stage and not put aside, the stack keeps drawing it by the rule above, ended by the app (`ended.by` `host`).
+Its line names the task,
+how it ended and that nothing on the card was done,
+then the first mate's closing sentence when it gave one (`taskEndedLineOf`,
+`src/shared/endedCard.ts`):
+"INF-12 failed before you answered,
+so nothing here was done."
+`questionsEndedWith` (`src/core/orchestrator/endedWithTask.ts`) is the one reader of which cards stay and what their line says, and `CardService.retireTaskCards` the one place they end.
+These do not stay:
+
+- the captain's own Drop task, whose confirm line named each question first;
+- a card they never saw, put aside or put off;
+- the app's own cards, such as an approval;
+- a merge card once the work merged;
+- a note, and a step only the captain can do.
+
+Such a card stands in for the task's closing note, so one ending never leaves two cards (`CardService.standsForClose`, read by `TaskClosing.placeOutcome`).
+When that note would have answered the captain's message,
+the newest of the task's ended questions answers it in the note's place:
+the saved row keeps `ended.answers`,
+the message waits on it as it would on the note,
+and Close answers it as the note's Got it does.
+Close otherwise tells nobody.
+
 ## A card places the gate
 
 A card with actions is a captain decision, so it is on the record the way every captain decision is (the owner's call 3 on the primitives review, 2026-09-26: "every card with actions places the captain gate on its task; host cards file an operation task").
@@ -1545,6 +1573,7 @@ A card speaks only for its own task (INF-6115): the sentence is written only on 
   A note they closed never comes back and nothing goes up beside it: the close stays on the task's record and in Activity (INF-2718, the captain's pick "Refuse re-showing a closed note" after DOP-201's note came back with its "dropped" line).
 - While other work of the message runs, or took the work over, nothing goes up (INF-1437).
 - When the message's answer is a card of other work, that card keeps its words: a drop, merge or release goes up as the task's own note, not marked as the answer, and a finish puts up nothing.
+- A question the close took down in front of the captain stands in for the note below, with the sentence on its ended line ("A question its task's close took down").
 - Otherwise the sentence goes up as the first mate's own note, marked as the answer and titled with the task's key and its outcome (`merged`, `released` or `dropped`), with the pull request linked after a merge.
 
 A captain's click carries no sentence, an answer task's close takes none, and a task no crewmate started gets no note.

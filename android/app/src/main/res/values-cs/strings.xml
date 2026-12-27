@@ -1252,6 +1252,14 @@
     <string name="cardEndedPutOffTimeLine">Odloženo vaší odpovědí do %1$s. Pak se vrátí.</string>
     <string name="cardEndedPutOffWordLine">Odloženo vaší odpovědí, dokud neřeknete. Váš první důstojník ji vrátí, až o to požádáte.</string>
     <string name="cardEndedSettledLine">Vyřešeno vaší odpovědí: %1$s. Nic na této kartě na vás nečeká.</string>
+    <string name="cardEndedTaskCarriedOn">Úkol %2$s převzal úkol %1$s dřív, než jste odpověděli, takže se nic z této karty neprovedlo.</string>
+    <string name="cardEndedTaskClosed">Úkol %1$s se uzavřel dřív, než jste odpověděli, takže se nic z této karty neprovedlo.</string>
+    <string name="cardEndedTaskDropped">Úkol %1$s byl vzdán dřív, než jste odpověděli, takže se nic z této karty neprovedlo.</string>
+    <string name="cardEndedTaskFailed">Úkol %1$s selhal dřív, než jste odpověděli, takže se nic z této karty neprovedlo.</string>
+    <string name="cardEndedTaskFinished">Úkol %1$s byl dokončen dřív, než jste odpověděli, takže se nic z této karty neprovedlo.</string>
+    <string name="cardEndedTaskMerged">Úkol %1$s byl sloučen dřív, než jste odpověděli, takže se nic z této karty neprovedlo.</string>
+    <string name="cardEndedTaskReleased">Úkol %1$s byl vydán dřív, než jste odpověděli, takže se nic z této karty neprovedlo.</string>
+    <string name="cardEndedTaskSentence">%1$s Váš první důstojník: „%2$s“</string>
     <string name="cardFileInChange">ve změně</string>
     <string name="cardFileInFolder">uloženo ve složce %1$s</string>
     <string name="cardFileLabel">Soubor</string>

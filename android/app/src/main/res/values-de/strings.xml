@@ -1144,6 +1144,14 @@
     <string name="cardEndedPutOffTimeLine">Durch deine Antwort verschoben bis %1$s. Dann kommt sie wieder.</string>
     <string name="cardEndedPutOffWordLine">Durch deine Antwort verschoben, bis du es sagst. Dein erster Offizier holt sie zurück, wenn du darum bittest.</string>
     <string name="cardEndedSettledLine">Durch deine Antwort entschieden: %1$s. Nichts darauf wartet auf dich.</string>
+    <string name="cardEndedTaskCarriedOn">%2$s wurde von %1$s fortgeführt, bevor du geantwortet hast, daher wurde hier nichts ausgeführt.</string>
+    <string name="cardEndedTaskClosed">%1$s wurde geschlossen, bevor du geantwortet hast, daher wurde hier nichts ausgeführt.</string>
+    <string name="cardEndedTaskDropped">%1$s wurde aufgegeben, bevor du geantwortet hast, daher wurde hier nichts ausgeführt.</string>
+    <string name="cardEndedTaskFailed">%1$s ist fehlgeschlagen, bevor du geantwortet hast, daher wurde hier nichts ausgeführt.</string>
+    <string name="cardEndedTaskFinished">%1$s wurde abgeschlossen, bevor du geantwortet hast, daher wurde hier nichts ausgeführt.</string>
+    <string name="cardEndedTaskMerged">%1$s wurde zusammengeführt, bevor du geantwortet hast, daher wurde hier nichts ausgeführt.</string>
+    <string name="cardEndedTaskReleased">%1$s wurde veröffentlicht, bevor du geantwortet hast, daher wurde hier nichts ausgeführt.</string>
+    <string name="cardEndedTaskSentence">%1$s Dein erster Offizier: „%2$s“</string>
     <string name="cardFileInChange">in der Änderung</string>
     <string name="cardFileInFolder">im Ordner %1$s gesichert</string>
     <string name="cardFileLabel">Datei</string>

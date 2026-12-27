@@ -207,6 +207,9 @@ export class TaskClosing {
    *   card of the task is up, and a finish stays quiet;
    * - otherwise the first mate's sentence goes up as the app's one closing
    *   note, marked as the answer.
+   * A question this close took down in front of the captain stands in for
+   * that closing note, marked ended with the same sentence, and answers the
+   * message when the note would have (`CardService.standsForClose`).
    * Work no message of the captain's covers - work the fleet started on
    * its own - puts a note up only when code merged or was released, only
    * when nothing of the task is still on their stack, and only when they
@@ -283,6 +286,7 @@ export class TaskClosing {
     // Its repository's merge notes are off (docs/card-authoring.md, "Merge
     // notes turned off"): the sentence stays on the task's record.
     if (outcome === "merged" && this.host.askEnding.leavesNoNote(record.id)) return;
+    if (this.host.cards.standsForClose(record.id, !beside)) return;
     const closed = this.host.tasks.get(record.id) ?? record;
     const prUrl = closed.delivery?.prUrl;
     const prNumber = closed.delivery?.prNumber;

@@ -1198,6 +1198,14 @@
     <string name="cardEndedPutOffTimeLine">Reportée par votre réponse jusqu’à %1$s. Elle reviendra alors.</string>
     <string name="cardEndedPutOffWordLine">Reportée par votre réponse jusqu’à votre signal. Votre second la ramène quand vous le demandez.</string>
     <string name="cardEndedSettledLine">Réglée par votre réponse : %1$s. Rien n’y attend plus de vous.</string>
+    <string name="cardEndedTaskCarriedOn">%2$s a été poursuivie par %1$s avant votre réponse, donc rien n’a été fait ici.</string>
+    <string name="cardEndedTaskClosed">%1$s a été fermée avant votre réponse, donc rien n’a été fait ici.</string>
+    <string name="cardEndedTaskDropped">%1$s a été écartée avant votre réponse, donc rien n’a été fait ici.</string>
+    <string name="cardEndedTaskFailed">%1$s a échoué avant votre réponse, donc rien n’a été fait ici.</string>
+    <string name="cardEndedTaskFinished">%1$s s’est terminée avant votre réponse, donc rien n’a été fait ici.</string>
+    <string name="cardEndedTaskMerged">%1$s a été fusionnée avant votre réponse, donc rien n’a été fait ici.</string>
+    <string name="cardEndedTaskReleased">%1$s a été publiée avant votre réponse, donc rien n’a été fait ici.</string>
+    <string name="cardEndedTaskSentence">%1$s Votre second : « %2$s »</string>
     <string name="cardFileInChange">dans la modification</string>
     <string name="cardFileInFolder">enregistré dans le dossier %1$s</string>
     <string name="cardFileLabel">Fichier</string>

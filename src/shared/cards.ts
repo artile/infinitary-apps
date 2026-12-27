@@ -924,7 +924,8 @@ export const cardSchema = z.strictObject({
   /** An accepted sighting of that exact update, shared by every updated view. */
   currentUpdateSeen: z.boolean().optional(),
   /**
-   * Its author ended it while the captain had seen it (INF-3071): the record
+   * Its author ended it while the captain had seen it (INF-3071), or the app
+   * did as its task closed with it unanswered (INF-18590): the record
    * has closed it, and the stack keeps drawing it with no actions, one Close
    * and this app line until the captain closes it. Host stamp, never an
    * author's; absent on every live card.

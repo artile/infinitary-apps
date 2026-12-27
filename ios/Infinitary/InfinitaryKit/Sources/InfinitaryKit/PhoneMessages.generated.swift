@@ -984,6 +984,14 @@ public enum PhoneMessages {
     public static func `cardEndedPutOffTimeLine`(`time`: String) -> String { PhoneWords.format("cardEndedPutOffTimeLine", [`time`]) }
     public static func `cardEndedPutOffWordLine`() -> String { PhoneWords.format("cardEndedPutOffWordLine", []) }
     public static func `cardEndedSettledLine`(`reason`: String) -> String { PhoneWords.format("cardEndedSettledLine", [`reason`]) }
+    public static func `cardEndedTaskCarriedOn`(`other`: String, `task`: String) -> String { PhoneWords.format("cardEndedTaskCarriedOn", [`other`, `task`]) }
+    public static func `cardEndedTaskClosed`(`task`: String) -> String { PhoneWords.format("cardEndedTaskClosed", [`task`]) }
+    public static func `cardEndedTaskDropped`(`task`: String) -> String { PhoneWords.format("cardEndedTaskDropped", [`task`]) }
+    public static func `cardEndedTaskFailed`(`task`: String) -> String { PhoneWords.format("cardEndedTaskFailed", [`task`]) }
+    public static func `cardEndedTaskFinished`(`task`: String) -> String { PhoneWords.format("cardEndedTaskFinished", [`task`]) }
+    public static func `cardEndedTaskMerged`(`task`: String) -> String { PhoneWords.format("cardEndedTaskMerged", [`task`]) }
+    public static func `cardEndedTaskReleased`(`task`: String) -> String { PhoneWords.format("cardEndedTaskReleased", [`task`]) }
+    public static func `cardEndedTaskSentence`(`line`: String, `sentence`: String) -> String { PhoneWords.format("cardEndedTaskSentence", [`line`, `sentence`]) }
     public static func `cardFileInChange`() -> String { PhoneWords.format("cardFileInChange", []) }
     public static func `cardFileInFolder`(`folder`: String) -> String { PhoneWords.format("cardFileInFolder", [`folder`]) }
     public static func `cardFileLabel`() -> String { PhoneWords.format("cardFileLabel", []) }
@@ -11835,6 +11843,14 @@ extension PhoneWords {
         "cardEndedPutOffTimeLine": ["time"],
         "cardEndedPutOffWordLine": [],
         "cardEndedSettledLine": ["reason"],
+        "cardEndedTaskCarriedOn": ["other", "task"],
+        "cardEndedTaskClosed": ["task"],
+        "cardEndedTaskDropped": ["task"],
+        "cardEndedTaskFailed": ["task"],
+        "cardEndedTaskFinished": ["task"],
+        "cardEndedTaskMerged": ["task"],
+        "cardEndedTaskReleased": ["task"],
+        "cardEndedTaskSentence": ["line", "sentence"],
         "cardFileInChange": [],
         "cardFileInFolder": ["folder"],
         "cardFileLabel": [],

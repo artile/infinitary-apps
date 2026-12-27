@@ -925,6 +925,14 @@
 "cardEndedPutOffTimeLine" = "Adiado pela sua resposta até %1$@. Ele volta nesse momento.";
 "cardEndedPutOffWordLine" = "Adiado pela sua resposta até você dizer. Seu imediato o traz de volta quando você pedir.";
 "cardEndedSettledLine" = "Resolvido pela sua resposta: %1$@. Nada nele aguarda você.";
+"cardEndedTaskCarriedOn" = "%2$@ foi continuada por %1$@ antes da sua resposta, então nada deste cartão foi feito.";
+"cardEndedTaskClosed" = "%1$@ foi encerrada antes da sua resposta, então nada deste cartão foi feito.";
+"cardEndedTaskDropped" = "%1$@ foi abandonada antes da sua resposta, então nada deste cartão foi feito.";
+"cardEndedTaskFailed" = "%1$@ falhou antes da sua resposta, então nada deste cartão foi feito.";
+"cardEndedTaskFinished" = "%1$@ foi concluída antes da sua resposta, então nada deste cartão foi feito.";
+"cardEndedTaskMerged" = "%1$@ foi mesclada antes da sua resposta, então nada deste cartão foi feito.";
+"cardEndedTaskReleased" = "%1$@ foi publicada antes da sua resposta, então nada deste cartão foi feito.";
+"cardEndedTaskSentence" = "%1$@ Seu imediato: “%2$@”";
 "cardFileInChange" = "na mudança";
 "cardFileInFolder" = "salvo na pasta %1$@";
 "cardFileLabel" = "Arquivo";

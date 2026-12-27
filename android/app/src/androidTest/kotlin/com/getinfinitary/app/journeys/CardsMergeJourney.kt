@@ -50,7 +50,8 @@ class CardsMergeJourney : Journey() {
         onlyAReleasedCardIsAPage()
         seenElsewhereAndHere()
         chevronsGoRound()
-        endedCardCloses()
+        endedCardCloses("ended-card")
+        endedCardCloses("task-ended-card")
         closedCardGivesWayToTheNext()
         threadReadAcrossDrop()
         theirPullRequest()
@@ -467,8 +468,8 @@ class CardsMergeJourney : Journey() {
         waitForRow(titles[2]) { place() == "3 of 3" }
     }
 
-    private fun endedCardCloses() {
-        val fixture = home("ended-card-fixture")
+    private fun endedCardCloses(ended: String) {
+        val fixture = home("$ended-fixture")
         val id = fixture.getString("id")
         val title = fixture.getString("title")
         pageTo(title)
@@ -476,7 +477,7 @@ class CardsMergeJourney : Journey() {
         assertEquals("The ended card's one button\n${dump()}", fixture.getString("close"),
             label(reveal(inCard(page, "note-done"), "the ended card's Close")))
         requireAbsent(inCard(page, "card-action-build"), "An ended card keeps none of its choices")
-        picture("ended-card")
+        picture(ended)
         control(page, "note-done", "the ended card's Close").tapWhenStill()
         assertTrue("Close left the ended card on Home\n${dump()}", leftHome(page))
         homeUntil("ended-card-state", "Close took the ended card off the stack", body = JSONObject().put("id", id).toString()) {

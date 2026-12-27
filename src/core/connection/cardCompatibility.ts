@@ -339,6 +339,9 @@ export const CARD_APP_NOTE = contractChange("card-app-note");
 /** The app's own card answered by the crewmate that asked (`card-answered-by-crewmate.md`). */
 export const CARD_ANSWERED_BY_CREWMATE = contractChange("card-answered-by-crewmate");
 
+/** A question its task's close took down, ended by the app (`card-ended-by-app.md`). */
+export const CARD_ENDED_BY_APP = contractChange("card-ended-by-app");
+
 /** A card's origin line naming a reply's source card and carrying `cardId` (`card-asked-replied.md`). */
 export const CARD_ASKED_REPLIED = contractChange("card-asked-replied");
 
@@ -736,6 +739,8 @@ function unreadFseventsdOps(reads: CardReads): string[] {
 export type CardReads = {
   updates: boolean;
   ended: boolean;
+  /** Whether the view reads a card the app ended (`CARD_ENDED_BY_APP`). */
+  endedByApp?: boolean;
   annotations: boolean;
   files: boolean;
   /** Whether the view reads a card file's origin (`MERGE_CARD_FILES`). */
@@ -781,6 +786,15 @@ function askedFor(asked: unknown, readsAskedReplied: boolean): unknown {
 }
 
 /**
+ * An older view reads who ended a card as a closed set and draws only the
+ * card's line, so a card the app ended reaches it as the first mate's.
+ */
+function endedFor(ended: unknown, reads: CardReads): unknown {
+  if (reads.endedByApp || (ended as { by?: unknown } | undefined)?.by !== "host") return ended;
+  return { ...(ended as object), by: "firstmate" };
+}
+
+/**
  * Keep old desktop strict card decoders working: a snapshot leaves out each
  * added field the view does not read. Phones already ignore optional JSON fields.
  */
@@ -810,7 +824,7 @@ export function legacyCardSnapshot(value: unknown, reads: CardReads): unknown {
         : {}),
       actions: withoutFseventsdAction(actions, unreadFseventsdOps(reads)),
       ...(reads.updates ? { currentUpdateId, currentUpdateSeen } : {}),
-      ...(reads.ended ? { ended } : {}),
+      ...(reads.ended ? { ended: endedFor(ended, reads) } : {}),
       ...(reads.files && files
         ? {
             files: (files as { origin?: unknown; kind?: unknown }[]).map(
@@ -839,6 +853,7 @@ function readsEveryCardField(reads: CardReads): boolean {
   return (
     reads.updates &&
     reads.ended &&
+    reads.endedByApp === true &&
     reads.files &&
     reads.fileOrigins &&
     reads.fileKinds === true &&

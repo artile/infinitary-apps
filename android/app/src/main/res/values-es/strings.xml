@@ -1198,6 +1198,14 @@
     <string name="cardEndedPutOffTimeLine">Pospuesta por tu respuesta hasta las %1$s. Volverá entonces.</string>
     <string name="cardEndedPutOffWordLine">Pospuesta por tu respuesta hasta que tú lo digas. Tu primer oficial la trae de vuelta cuando lo pidas.</string>
     <string name="cardEndedSettledLine">Resuelta por tu respuesta: %1$s. Nada en ella te espera.</string>
+    <string name="cardEndedTaskCarriedOn">%2$s continuó en %1$s antes de que respondieras, así que no se hizo nada de esta tarjeta.</string>
+    <string name="cardEndedTaskClosed">%1$s se cerró antes de que respondieras, así que no se hizo nada de esta tarjeta.</string>
+    <string name="cardEndedTaskDropped">%1$s se abandonó antes de que respondieras, así que no se hizo nada de esta tarjeta.</string>
+    <string name="cardEndedTaskFailed">%1$s falló antes de que respondieras, así que no se hizo nada de esta tarjeta.</string>
+    <string name="cardEndedTaskFinished">%1$s terminó antes de que respondieras, así que no se hizo nada de esta tarjeta.</string>
+    <string name="cardEndedTaskMerged">%1$s se fusionó antes de que respondieras, así que no se hizo nada de esta tarjeta.</string>
+    <string name="cardEndedTaskReleased">%1$s se publicó antes de que respondieras, así que no se hizo nada de esta tarjeta.</string>
+    <string name="cardEndedTaskSentence">%1$s Tu primer oficial: «%2$s»</string>
     <string name="cardFileInChange">en el cambio</string>
     <string name="cardFileInFolder">guardado en la carpeta %1$s</string>
     <string name="cardFileLabel">Archivo</string>

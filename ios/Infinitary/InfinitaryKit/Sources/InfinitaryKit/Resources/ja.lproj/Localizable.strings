@@ -925,6 +925,14 @@
 "cardEndedPutOffTimeLine" = "あなたの返信で %1$@ まで後回しにしました。そのときに戻ってきます。";
 "cardEndedPutOffWordLine" = "あなたの返信で、あなたの指示まで後回しにしました。頼めば一等航海士が戻します。";
 "cardEndedSettledLine" = "あなたの返信で決まりました: %1$@。このカードであなたを待っているものはありません。";
+"cardEndedTaskCarriedOn" = "回答の前に %1$@ が %2$@ を引き継いだため、このカードの内容は何も実行されていません。";
+"cardEndedTaskClosed" = "回答の前に %1$@ が閉じられたため、このカードの内容は何も実行されていません。";
+"cardEndedTaskDropped" = "回答の前に %1$@ が取りやめになったため、このカードの内容は何も実行されていません。";
+"cardEndedTaskFailed" = "回答の前に %1$@ が失敗したため、このカードの内容は何も実行されていません。";
+"cardEndedTaskFinished" = "回答の前に %1$@ が完了したため、このカードの内容は何も実行されていません。";
+"cardEndedTaskMerged" = "回答の前に %1$@ がマージされたため、このカードの内容は何も実行されていません。";
+"cardEndedTaskReleased" = "回答の前に %1$@ がリリースされたため、このカードの内容は何も実行されていません。";
+"cardEndedTaskSentence" = "%1$@一等航海士：「%2$@」";
 "cardFileInChange" = "変更に含まれる";
 "cardFileInFolder" = "フォルダ %1$@ に保存しました";
 "cardFileLabel" = "ファイル";

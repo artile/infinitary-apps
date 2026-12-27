@@ -925,6 +925,14 @@
 "cardEndedPutOffTimeLine" = "أجّلها ردّك حتى %1$@. وستعود حينها.";
 "cardEndedPutOffWordLine" = "أجّلها ردّك حتى تقول كلمتك. يعيدها نائب القبطان حين تطلب.";
 "cardEndedSettledLine" = "حسمه ردّك: %1$@. لا شيء فيها بانتظارك.";
+"cardEndedTaskCarriedOn" = "استُكملت %2$@ في %1$@ قبل أن تجيب، لذا لم يُنفَّذ شيء مما هنا.";
+"cardEndedTaskClosed" = "أُغلقت %1$@ قبل أن تجيب، لذا لم يُنفَّذ شيء مما هنا.";
+"cardEndedTaskDropped" = "أُسقطت %1$@ قبل أن تجيب، لذا لم يُنفَّذ شيء مما هنا.";
+"cardEndedTaskFailed" = "فشلت %1$@ قبل أن تجيب، لذا لم يُنفَّذ شيء مما هنا.";
+"cardEndedTaskFinished" = "انتهت %1$@ قبل أن تجيب، لذا لم يُنفَّذ شيء مما هنا.";
+"cardEndedTaskMerged" = "دُمجت %1$@ قبل أن تجيب، لذا لم يُنفَّذ شيء مما هنا.";
+"cardEndedTaskReleased" = "أُصدرت %1$@ قبل أن تجيب، لذا لم يُنفَّذ شيء مما هنا.";
+"cardEndedTaskSentence" = "%1$@ نائب القبطان: «%2$@»";
 "cardFileInChange" = "ضمن التغيير";
 "cardFileInFolder" = "حُفظ في المجلد %1$@";
 "cardFileLabel" = "ملف";

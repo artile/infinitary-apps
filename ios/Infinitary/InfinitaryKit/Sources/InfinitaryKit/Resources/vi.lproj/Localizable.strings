@@ -925,6 +925,14 @@
 "cardEndedPutOffTimeLine" = "Đã hoãn theo trả lời của bạn đến %1$@. Thẻ sẽ quay lại lúc đó.";
 "cardEndedPutOffWordLine" = "Đã hoãn theo trả lời của bạn cho đến khi có lời bạn. Thuyền phó đưa thẻ trở lại khi bạn yêu cầu.";
 "cardEndedSettledLine" = "Đã chốt theo trả lời của bạn: %1$@. Không có gì trên thẻ này đang chờ bạn.";
+"cardEndedTaskCarriedOn" = "%2$@ được %1$@ tiếp nối trước khi bạn trả lời, nên không có gì trên thẻ này được thực hiện.";
+"cardEndedTaskClosed" = "%1$@ đã đóng trước khi bạn trả lời, nên không có gì trên thẻ này được thực hiện.";
+"cardEndedTaskDropped" = "%1$@ đã bị bỏ qua trước khi bạn trả lời, nên không có gì trên thẻ này được thực hiện.";
+"cardEndedTaskFailed" = "%1$@ không thành công trước khi bạn trả lời, nên không có gì trên thẻ này được thực hiện.";
+"cardEndedTaskFinished" = "%1$@ đã hoàn thành trước khi bạn trả lời, nên không có gì trên thẻ này được thực hiện.";
+"cardEndedTaskMerged" = "%1$@ đã được gộp trước khi bạn trả lời, nên không có gì trên thẻ này được thực hiện.";
+"cardEndedTaskReleased" = "%1$@ đã được phát hành trước khi bạn trả lời, nên không có gì trên thẻ này được thực hiện.";
+"cardEndedTaskSentence" = "%1$@ Thuyền phó của bạn: “%2$@”";
 "cardFileInChange" = "trong thay đổi";
 "cardFileInFolder" = "đã lưu trong thư mục %1$@";
 "cardFileLabel" = "Tệp";

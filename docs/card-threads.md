@@ -234,7 +234,7 @@ The card service reads it once (`CardService.place`, `cardPlaceOf` in `src/core/
 - `aside`: the captain put it aside (`Card.minimized`, `StageHold.aside`);
 - `waiting`: held off the stack for a story note's merge (`StageHold.forMerge`; "When a card reaches the stage"), for its writer's close-out, named as the first mate's turn end or the crewmate on its task reporting or ending its turn (`StageHold.writer`, else the card's author), or for its author's answer to a reply an older version sent it away on;
 - `inside`: a row of an automation card (`docs/automation.md`, "A run's card"), which the views draw only inside that card, so it takes that card's place, named beside it;
-- `ended`: closed by its author after the captain saw it, drawn marked ended until the captain closes it (`EndedCards`).
+- `ended`: closed by its author, or with its task before the captain answered, after they saw it, drawn marked ended until the captain closes it (`EndedCards`).
 
 The words come from `cardPlaceWords` (`src/shared/cardPlace.ts`), each led by the place's name.
 The crew's card read (`tasks card`, `CardService.cardRead`) and the first mate's `open_work` card read always carry `place`; the `open_work` index and overview and the context block's `open_cards` carry it only for a card not on the stack, and the `open_work` reads say a row without it is on the stack.

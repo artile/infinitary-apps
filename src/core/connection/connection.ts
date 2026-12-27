@@ -77,6 +77,7 @@ import {
   CARD_APP_NOTE,
   CARD_ASKED_REPLIED,
   CARD_DRAFTS_CHANGE,
+  CARD_ENDED_BY_APP,
   CARD_FILE_KIND,
   CARD_LIVE_READS,
   CARD_NOTE_PLACES,
@@ -844,6 +845,8 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
         updates:
           isPhoneSystem(hello.system) || readsSeenUpdate(hello.protocolVersion, hello.changes),
         ended: isPhoneSystem(hello.system) || readsEndedCards(hello.protocolVersion, hello.changes),
+        // An older desktop reads who ended a card as a closed set; a phone reads the line alone.
+        endedByApp: isPhoneSystem(hello.system) || listsChange(hello.changes, CARD_ENDED_BY_APP),
         // A view that has typed notes draws them, a phone that lists them included; one without reads plain lines.
         annotations: viewHas(hello, "card-annotations"),
         // An older desktop reads a card strictly; a phone ignores the field and draws no Save.

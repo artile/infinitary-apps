@@ -1144,6 +1144,14 @@
     <string name="cardEndedPutOffTimeLine">Put off until %1$s by your reply. It comes back then.</string>
     <string name="cardEndedPutOffWordLine">Put off until your word, by your reply. Your first mate brings it back when you ask.</string>
     <string name="cardEndedSettledLine">Settled by your reply: %1$s. Nothing on it waits on you.</string>
+    <string name="cardEndedTaskCarriedOn">%2$s was carried on by %1$s before you answered, so nothing here was done.</string>
+    <string name="cardEndedTaskClosed">%1$s closed before you answered, so nothing here was done.</string>
+    <string name="cardEndedTaskDropped">%1$s was dropped before you answered, so nothing here was done.</string>
+    <string name="cardEndedTaskFailed">%1$s failed before you answered, so nothing here was done.</string>
+    <string name="cardEndedTaskFinished">%1$s finished before you answered, so nothing here was done.</string>
+    <string name="cardEndedTaskMerged">%1$s merged before you answered, so nothing here was done.</string>
+    <string name="cardEndedTaskReleased">%1$s was released before you answered, so nothing here was done.</string>
+    <string name="cardEndedTaskSentence">%1$s Your first mate: “%2$s”</string>
     <string name="cardFileInChange">in the change</string>
     <string name="cardFileInFolder">saved in the folder %1$s</string>
     <string name="cardFileLabel">File</string>

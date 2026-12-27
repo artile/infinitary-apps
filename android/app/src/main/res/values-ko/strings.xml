@@ -1090,6 +1090,14 @@
     <string name="cardEndedPutOffTimeLine">선장님의 답장으로 %1$s까지 미뤘어요. 그때 다시 돌아와요.</string>
     <string name="cardEndedPutOffWordLine">선장님의 답장으로 선장님 말씀이 있을 때까지 미뤘어요. 요청하시면 일등항해사가 다시 올려요.</string>
     <string name="cardEndedSettledLine">선장님의 답장으로 정해졌어요: %1$s. 이 카드에서 선장님을 기다리는 것이 없어요.</string>
+    <string name="cardEndedTaskCarriedOn">답하시기 전에 %2$s 작업을 %1$s에서 이어서 진행하게 되어, 이 카드의 내용은 아무것도 실행되지 않았어요.</string>
+    <string name="cardEndedTaskClosed">답하시기 전에 %1$s 작업이 닫혀서, 이 카드의 내용은 아무것도 실행되지 않았어요.</string>
+    <string name="cardEndedTaskDropped">답하시기 전에 %1$s 작업이 중단되어, 이 카드의 내용은 아무것도 실행되지 않았어요.</string>
+    <string name="cardEndedTaskFailed">답하시기 전에 %1$s 작업이 실패해서, 이 카드의 내용은 아무것도 실행되지 않았어요.</string>
+    <string name="cardEndedTaskFinished">답하시기 전에 %1$s 작업이 끝나서, 이 카드의 내용은 아무것도 실행되지 않았어요.</string>
+    <string name="cardEndedTaskMerged">답하시기 전에 %1$s 작업이 병합되어, 이 카드의 내용은 아무것도 실행되지 않았어요.</string>
+    <string name="cardEndedTaskReleased">답하시기 전에 %1$s 작업이 릴리스되어, 이 카드의 내용은 아무것도 실행되지 않았어요.</string>
+    <string name="cardEndedTaskSentence">%1$s 일등항해사: “%2$s”</string>
     <string name="cardFileInChange">변경에 포함됨</string>
     <string name="cardFileInFolder">%1$s 폴더에 저장됨</string>
     <string name="cardFileLabel">파일</string>

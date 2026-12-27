@@ -1198,6 +1198,14 @@
     <string name="cardEndedPutOffTimeLine">Adiado pela sua resposta até %1$s. Ele volta nesse momento.</string>
     <string name="cardEndedPutOffWordLine">Adiado pela sua resposta até você dizer. Seu imediato o traz de volta quando você pedir.</string>
     <string name="cardEndedSettledLine">Resolvido pela sua resposta: %1$s. Nada nele aguarda você.</string>
+    <string name="cardEndedTaskCarriedOn">%2$s foi continuada por %1$s antes da sua resposta, então nada deste cartão foi feito.</string>
+    <string name="cardEndedTaskClosed">%1$s foi encerrada antes da sua resposta, então nada deste cartão foi feito.</string>
+    <string name="cardEndedTaskDropped">%1$s foi abandonada antes da sua resposta, então nada deste cartão foi feito.</string>
+    <string name="cardEndedTaskFailed">%1$s falhou antes da sua resposta, então nada deste cartão foi feito.</string>
+    <string name="cardEndedTaskFinished">%1$s foi concluída antes da sua resposta, então nada deste cartão foi feito.</string>
+    <string name="cardEndedTaskMerged">%1$s foi mesclada antes da sua resposta, então nada deste cartão foi feito.</string>
+    <string name="cardEndedTaskReleased">%1$s foi publicada antes da sua resposta, então nada deste cartão foi feito.</string>
+    <string name="cardEndedTaskSentence">%1$s Seu imediato: “%2$s”</string>
     <string name="cardFileInChange">na mudança</string>
     <string name="cardFileInFolder">salvo na pasta %1$s</string>
     <string name="cardFileLabel">Arquivo</string>

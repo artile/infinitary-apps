@@ -1090,6 +1090,14 @@
     <string name="cardEndedPutOffTimeLine">已按你的回覆延後到 %1$s。屆時會回來。</string>
     <string name="cardEndedPutOffWordLine">已按你的回覆延後，等你發話。你開口後，大副會把它放回來。</string>
     <string name="cardEndedSettledLine">已按你的回覆定下：%1$s。這張卡片上沒有等你處理的事。</string>
+    <string name="cardEndedTaskCarriedOn">%2$s 在你回答之前已由 %1$s 接續，因此這張卡片上的事都沒有執行。</string>
+    <string name="cardEndedTaskClosed">%1$s 在你回答之前已關閉，因此這張卡片上的事都沒有執行。</string>
+    <string name="cardEndedTaskDropped">%1$s 在你回答之前已放棄，因此這張卡片上的事都沒有執行。</string>
+    <string name="cardEndedTaskFailed">%1$s 在你回答之前失敗了，因此這張卡片上的事都沒有執行。</string>
+    <string name="cardEndedTaskFinished">%1$s 在你回答之前已完成，因此這張卡片上的事都沒有執行。</string>
+    <string name="cardEndedTaskMerged">%1$s 在你回答之前已合併，因此這張卡片上的事都沒有執行。</string>
+    <string name="cardEndedTaskReleased">%1$s 在你回答之前已發布，因此這張卡片上的事都沒有執行。</string>
+    <string name="cardEndedTaskSentence">%1$s你的大副：「%2$s」</string>
     <string name="cardFileInChange">在這次變更中</string>
     <string name="cardFileInFolder">已儲存到檔案夾 %1$s</string>
     <string name="cardFileLabel">檔案</string>

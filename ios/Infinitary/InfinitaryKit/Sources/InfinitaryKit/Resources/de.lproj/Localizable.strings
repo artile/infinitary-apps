@@ -925,6 +925,14 @@
 "cardEndedPutOffTimeLine" = "Durch deine Antwort verschoben bis %1$@. Dann kommt sie wieder.";
 "cardEndedPutOffWordLine" = "Durch deine Antwort verschoben, bis du es sagst. Dein erster Offizier holt sie zurück, wenn du darum bittest.";
 "cardEndedSettledLine" = "Durch deine Antwort entschieden: %1$@. Nichts darauf wartet auf dich.";
+"cardEndedTaskCarriedOn" = "%2$@ wurde von %1$@ fortgeführt, bevor du geantwortet hast, daher wurde hier nichts ausgeführt.";
+"cardEndedTaskClosed" = "%1$@ wurde geschlossen, bevor du geantwortet hast, daher wurde hier nichts ausgeführt.";
+"cardEndedTaskDropped" = "%1$@ wurde aufgegeben, bevor du geantwortet hast, daher wurde hier nichts ausgeführt.";
+"cardEndedTaskFailed" = "%1$@ ist fehlgeschlagen, bevor du geantwortet hast, daher wurde hier nichts ausgeführt.";
+"cardEndedTaskFinished" = "%1$@ wurde abgeschlossen, bevor du geantwortet hast, daher wurde hier nichts ausgeführt.";
+"cardEndedTaskMerged" = "%1$@ wurde zusammengeführt, bevor du geantwortet hast, daher wurde hier nichts ausgeführt.";
+"cardEndedTaskReleased" = "%1$@ wurde veröffentlicht, bevor du geantwortet hast, daher wurde hier nichts ausgeführt.";
+"cardEndedTaskSentence" = "%1$@ Dein erster Offizier: „%2$@“";
 "cardFileInChange" = "in der Änderung";
 "cardFileInFolder" = "im Ordner %1$@ gesichert";
 "cardFileLabel" = "Datei";

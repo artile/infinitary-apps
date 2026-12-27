@@ -978,6 +978,14 @@ cardEndedPutOffEventLine	source
 cardEndedPutOffTimeLine	time	
 cardEndedPutOffWordLine		
 cardEndedSettledLine	reason	
+cardEndedTaskCarriedOn	other,task	
+cardEndedTaskClosed	task	
+cardEndedTaskDropped	task	
+cardEndedTaskFailed	task	
+cardEndedTaskFinished	task	
+cardEndedTaskMerged	task	
+cardEndedTaskReleased	task	
+cardEndedTaskSentence	line,sentence	
 cardFileInChange		
 cardFileInFolder	folder	
 cardFileLabel		

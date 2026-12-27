@@ -31052,6 +31052,296 @@ var PhoneCardCatalog = (function(exports) {
     }
     return `Settled by your reply: ${reason}. Nothing on it waits on you.`;
   }
+  function cardEndedTaskCarriedOn(input) {
+    const other = input.other;
+    const task = input.task;
+    switch (currentLanguage()) {
+      case "ar":
+        return `استُكملت ${task} في ${other} قبل أن تجيب، لذا لم يُنفَّذ شيء مما هنا.`;
+      case "cs":
+        return `Úkol ${task} převzal úkol ${other} dřív, než jste odpověděli, takže se nic z této karty neprovedlo.`;
+      case "de":
+        return `${task} wurde von ${other} fortgeführt, bevor du geantwortet hast, daher wurde hier nichts ausgeführt.`;
+      case "es":
+        return `${task} continuó en ${other} antes de que respondieras, así que no se hizo nada de esta tarjeta.`;
+      case "fr":
+        return `${task} a été poursuivie par ${other} avant votre réponse, donc rien n’a été fait ici.`;
+      case "ja":
+        return `回答の前に ${other} が ${task} を引き継いだため、このカードの内容は何も実行されていません。`;
+      case "ko":
+        return `답하시기 전에 ${task} 작업을 ${other}에서 이어서 진행하게 되어, 이 카드의 내용은 아무것도 실행되지 않았어요.`;
+      case "pl":
+        return `Zadanie ${task} przejęło zadanie ${other}, zanim padła twoja odpowiedź, więc nic z tej karty nie zostało wykonane.`;
+      case "pt-BR":
+        return `${task} foi continuada por ${other} antes da sua resposta, então nada deste cartão foi feito.`;
+      case "ru":
+        return `Задача ${task} продолжена в задаче ${other} до вашего ответа, поэтому здесь ничего не сделано.`;
+      case "vi":
+        return `${task} được ${other} tiếp nối trước khi bạn trả lời, nên không có gì trên thẻ này được thực hiện.`;
+      case "zh-Hans":
+        return `${task} 在你回答之前已由 ${other} 接续，因此这张卡片上的事都没有执行。`;
+      case "zh-Hant":
+        return `${task} 在你回答之前已由 ${other} 接續，因此這張卡片上的事都沒有執行。`;
+      case "en-XA":
+        return `[${task} ŵáš çáŕŕîéð öñ ƀý ${other} ƀéƒöŕé ýöû áñšŵéŕéð, šö ñöţĥîñĝ ĥéŕé ŵáš ðöñé. ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${task}‮ was carried on by ‬${other}‮ before you answered, so nothing here was done.‬`;
+    }
+    return `${task} was carried on by ${other} before you answered, so nothing here was done.`;
+  }
+  function cardEndedTaskClosed(input) {
+    const task = input.task;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُغلقت ${task} قبل أن تجيب، لذا لم يُنفَّذ شيء مما هنا.`;
+      case "cs":
+        return `Úkol ${task} se uzavřel dřív, než jste odpověděli, takže se nic z této karty neprovedlo.`;
+      case "de":
+        return `${task} wurde geschlossen, bevor du geantwortet hast, daher wurde hier nichts ausgeführt.`;
+      case "es":
+        return `${task} se cerró antes de que respondieras, así que no se hizo nada de esta tarjeta.`;
+      case "fr":
+        return `${task} a été fermée avant votre réponse, donc rien n’a été fait ici.`;
+      case "ja":
+        return `回答の前に ${task} が閉じられたため、このカードの内容は何も実行されていません。`;
+      case "ko":
+        return `답하시기 전에 ${task} 작업이 닫혀서, 이 카드의 내용은 아무것도 실행되지 않았어요.`;
+      case "pl":
+        return `Zadanie ${task} zostało zamknięte, zanim padła twoja odpowiedź, więc nic z tej karty nie zostało wykonane.`;
+      case "pt-BR":
+        return `${task} foi encerrada antes da sua resposta, então nada deste cartão foi feito.`;
+      case "ru":
+        return `Задача ${task} закрыта до вашего ответа, поэтому здесь ничего не сделано.`;
+      case "vi":
+        return `${task} đã đóng trước khi bạn trả lời, nên không có gì trên thẻ này được thực hiện.`;
+      case "zh-Hans":
+        return `${task} 在你回答之前已关闭，因此这张卡片上的事都没有执行。`;
+      case "zh-Hant":
+        return `${task} 在你回答之前已關閉，因此這張卡片上的事都沒有執行。`;
+      case "en-XA":
+        return `[${task} çļöšéð ƀéƒöŕé ýöû áñšŵéŕéð, šö ñöţĥîñĝ ĥéŕé ŵáš ðöñé. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${task}‮ closed before you answered, so nothing here was done.‬`;
+    }
+    return `${task} closed before you answered, so nothing here was done.`;
+  }
+  function cardEndedTaskDropped(input) {
+    const task = input.task;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُسقطت ${task} قبل أن تجيب، لذا لم يُنفَّذ شيء مما هنا.`;
+      case "cs":
+        return `Úkol ${task} byl vzdán dřív, než jste odpověděli, takže se nic z této karty neprovedlo.`;
+      case "de":
+        return `${task} wurde aufgegeben, bevor du geantwortet hast, daher wurde hier nichts ausgeführt.`;
+      case "es":
+        return `${task} se abandonó antes de que respondieras, así que no se hizo nada de esta tarjeta.`;
+      case "fr":
+        return `${task} a été écartée avant votre réponse, donc rien n’a été fait ici.`;
+      case "ja":
+        return `回答の前に ${task} が取りやめになったため、このカードの内容は何も実行されていません。`;
+      case "ko":
+        return `답하시기 전에 ${task} 작업이 중단되어, 이 카드의 내용은 아무것도 실행되지 않았어요.`;
+      case "pl":
+        return `Zadanie ${task} zostało porzucone, zanim padła twoja odpowiedź, więc nic z tej karty nie zostało wykonane.`;
+      case "pt-BR":
+        return `${task} foi abandonada antes da sua resposta, então nada deste cartão foi feito.`;
+      case "ru":
+        return `Задача ${task} снята до вашего ответа, поэтому здесь ничего не сделано.`;
+      case "vi":
+        return `${task} đã bị bỏ qua trước khi bạn trả lời, nên không có gì trên thẻ này được thực hiện.`;
+      case "zh-Hans":
+        return `${task} 在你回答之前已放弃，因此这张卡片上的事都没有执行。`;
+      case "zh-Hant":
+        return `${task} 在你回答之前已放棄，因此這張卡片上的事都沒有執行。`;
+      case "en-XA":
+        return `[${task} ŵáš ðŕöþþéð ƀéƒöŕé ýöû áñšŵéŕéð, šö ñöţĥîñĝ ĥéŕé ŵáš ðöñé. ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${task}‮ was dropped before you answered, so nothing here was done.‬`;
+    }
+    return `${task} was dropped before you answered, so nothing here was done.`;
+  }
+  function cardEndedTaskFailed(input) {
+    const task = input.task;
+    switch (currentLanguage()) {
+      case "ar":
+        return `فشلت ${task} قبل أن تجيب، لذا لم يُنفَّذ شيء مما هنا.`;
+      case "cs":
+        return `Úkol ${task} selhal dřív, než jste odpověděli, takže se nic z této karty neprovedlo.`;
+      case "de":
+        return `${task} ist fehlgeschlagen, bevor du geantwortet hast, daher wurde hier nichts ausgeführt.`;
+      case "es":
+        return `${task} falló antes de que respondieras, así que no se hizo nada de esta tarjeta.`;
+      case "fr":
+        return `${task} a échoué avant votre réponse, donc rien n’a été fait ici.`;
+      case "ja":
+        return `回答の前に ${task} が失敗したため、このカードの内容は何も実行されていません。`;
+      case "ko":
+        return `답하시기 전에 ${task} 작업이 실패해서, 이 카드의 내용은 아무것도 실행되지 않았어요.`;
+      case "pl":
+        return `Zadanie ${task} zakończyło się niepowodzeniem, zanim padła twoja odpowiedź, więc nic z tej karty nie zostało wykonane.`;
+      case "pt-BR":
+        return `${task} falhou antes da sua resposta, então nada deste cartão foi feito.`;
+      case "ru":
+        return `Задача ${task} завершилась сбоем до вашего ответа, поэтому здесь ничего не сделано.`;
+      case "vi":
+        return `${task} không thành công trước khi bạn trả lời, nên không có gì trên thẻ này được thực hiện.`;
+      case "zh-Hans":
+        return `${task} 在你回答之前失败了，因此这张卡片上的事都没有执行。`;
+      case "zh-Hant":
+        return `${task} 在你回答之前失敗了，因此這張卡片上的事都沒有執行。`;
+      case "en-XA":
+        return `[${task} ƒáîļéð ƀéƒöŕé ýöû áñšŵéŕéð, šö ñöţĥîñĝ ĥéŕé ŵáš ðöñé. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${task}‮ failed before you answered, so nothing here was done.‬`;
+    }
+    return `${task} failed before you answered, so nothing here was done.`;
+  }
+  function cardEndedTaskFinished(input) {
+    const task = input.task;
+    switch (currentLanguage()) {
+      case "ar":
+        return `انتهت ${task} قبل أن تجيب، لذا لم يُنفَّذ شيء مما هنا.`;
+      case "cs":
+        return `Úkol ${task} byl dokončen dřív, než jste odpověděli, takže se nic z této karty neprovedlo.`;
+      case "de":
+        return `${task} wurde abgeschlossen, bevor du geantwortet hast, daher wurde hier nichts ausgeführt.`;
+      case "es":
+        return `${task} terminó antes de que respondieras, así que no se hizo nada de esta tarjeta.`;
+      case "fr":
+        return `${task} s’est terminée avant votre réponse, donc rien n’a été fait ici.`;
+      case "ja":
+        return `回答の前に ${task} が完了したため、このカードの内容は何も実行されていません。`;
+      case "ko":
+        return `답하시기 전에 ${task} 작업이 끝나서, 이 카드의 내용은 아무것도 실행되지 않았어요.`;
+      case "pl":
+        return `Zadanie ${task} zostało ukończone, zanim padła twoja odpowiedź, więc nic z tej karty nie zostało wykonane.`;
+      case "pt-BR":
+        return `${task} foi concluída antes da sua resposta, então nada deste cartão foi feito.`;
+      case "ru":
+        return `Задача ${task} завершена до вашего ответа, поэтому здесь ничего не сделано.`;
+      case "vi":
+        return `${task} đã hoàn thành trước khi bạn trả lời, nên không có gì trên thẻ này được thực hiện.`;
+      case "zh-Hans":
+        return `${task} 在你回答之前已完成，因此这张卡片上的事都没有执行。`;
+      case "zh-Hant":
+        return `${task} 在你回答之前已完成，因此這張卡片上的事都沒有執行。`;
+      case "en-XA":
+        return `[${task} ƒîñîšĥéð ƀéƒöŕé ýöû áñšŵéŕéð, šö ñöţĥîñĝ ĥéŕé ŵáš ðöñé. ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${task}‮ finished before you answered, so nothing here was done.‬`;
+    }
+    return `${task} finished before you answered, so nothing here was done.`;
+  }
+  function cardEndedTaskMerged(input) {
+    const task = input.task;
+    switch (currentLanguage()) {
+      case "ar":
+        return `دُمجت ${task} قبل أن تجيب، لذا لم يُنفَّذ شيء مما هنا.`;
+      case "cs":
+        return `Úkol ${task} byl sloučen dřív, než jste odpověděli, takže se nic z této karty neprovedlo.`;
+      case "de":
+        return `${task} wurde zusammengeführt, bevor du geantwortet hast, daher wurde hier nichts ausgeführt.`;
+      case "es":
+        return `${task} se fusionó antes de que respondieras, así que no se hizo nada de esta tarjeta.`;
+      case "fr":
+        return `${task} a été fusionnée avant votre réponse, donc rien n’a été fait ici.`;
+      case "ja":
+        return `回答の前に ${task} がマージされたため、このカードの内容は何も実行されていません。`;
+      case "ko":
+        return `답하시기 전에 ${task} 작업이 병합되어, 이 카드의 내용은 아무것도 실행되지 않았어요.`;
+      case "pl":
+        return `Zadanie ${task} zostało scalone, zanim padła twoja odpowiedź, więc nic z tej karty nie zostało wykonane.`;
+      case "pt-BR":
+        return `${task} foi mesclada antes da sua resposta, então nada deste cartão foi feito.`;
+      case "ru":
+        return `Задача ${task} слита до вашего ответа, поэтому здесь ничего не сделано.`;
+      case "vi":
+        return `${task} đã được gộp trước khi bạn trả lời, nên không có gì trên thẻ này được thực hiện.`;
+      case "zh-Hans":
+        return `${task} 在你回答之前已合并，因此这张卡片上的事都没有执行。`;
+      case "zh-Hant":
+        return `${task} 在你回答之前已合併，因此這張卡片上的事都沒有執行。`;
+      case "en-XA":
+        return `[${task} ɱéŕĝéð ƀéƒöŕé ýöû áñšŵéŕéð, šö ñöţĥîñĝ ĥéŕé ŵáš ðöñé. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${task}‮ merged before you answered, so nothing here was done.‬`;
+    }
+    return `${task} merged before you answered, so nothing here was done.`;
+  }
+  function cardEndedTaskReleased(input) {
+    const task = input.task;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُصدرت ${task} قبل أن تجيب، لذا لم يُنفَّذ شيء مما هنا.`;
+      case "cs":
+        return `Úkol ${task} byl vydán dřív, než jste odpověděli, takže se nic z této karty neprovedlo.`;
+      case "de":
+        return `${task} wurde veröffentlicht, bevor du geantwortet hast, daher wurde hier nichts ausgeführt.`;
+      case "es":
+        return `${task} se publicó antes de que respondieras, así que no se hizo nada de esta tarjeta.`;
+      case "fr":
+        return `${task} a été publiée avant votre réponse, donc rien n’a été fait ici.`;
+      case "ja":
+        return `回答の前に ${task} がリリースされたため、このカードの内容は何も実行されていません。`;
+      case "ko":
+        return `답하시기 전에 ${task} 작업이 릴리스되어, 이 카드의 내용은 아무것도 실행되지 않았어요.`;
+      case "pl":
+        return `Zadanie ${task} zostało wydane, zanim padła twoja odpowiedź, więc nic z tej karty nie zostało wykonane.`;
+      case "pt-BR":
+        return `${task} foi publicada antes da sua resposta, então nada deste cartão foi feito.`;
+      case "ru":
+        return `Задача ${task} вошла в релиз до вашего ответа, поэтому здесь ничего не сделано.`;
+      case "vi":
+        return `${task} đã được phát hành trước khi bạn trả lời, nên không có gì trên thẻ này được thực hiện.`;
+      case "zh-Hans":
+        return `${task} 在你回答之前已发布，因此这张卡片上的事都没有执行。`;
+      case "zh-Hant":
+        return `${task} 在你回答之前已發布，因此這張卡片上的事都沒有執行。`;
+      case "en-XA":
+        return `[${task} ŵáš ŕéļéášéð ƀéƒöŕé ýöû áñšŵéŕéð, šö ñöţĥîñĝ ĥéŕé ŵáš ðöñé. ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${task}‮ was released before you answered, so nothing here was done.‬`;
+    }
+    return `${task} was released before you answered, so nothing here was done.`;
+  }
+  function cardEndedTaskSentence(input) {
+    const line = input.line;
+    const sentence = input.sentence;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${line} نائب القبطان: «${sentence}»`;
+      case "cs":
+        return `${line} Váš první důstojník: „${sentence}“`;
+      case "de":
+        return `${line} Dein erster Offizier: „${sentence}“`;
+      case "es":
+        return `${line} Tu primer oficial: «${sentence}»`;
+      case "fr":
+        return `${line} Votre second : « ${sentence} »`;
+      case "ja":
+        return `${line}一等航海士：「${sentence}」`;
+      case "ko":
+        return `${line} 일등항해사: “${sentence}”`;
+      case "pl":
+        return `${line} Twój pierwszy oficer: „${sentence}”`;
+      case "pt-BR":
+        return `${line} Seu imediato: “${sentence}”`;
+      case "ru":
+        return `${line} Ваш старпом: «${sentence}»`;
+      case "vi":
+        return `${line} Thuyền phó của bạn: “${sentence}”`;
+      case "zh-Hans":
+        return `${line}你的大副：“${sentence}”`;
+      case "zh-Hant":
+        return `${line}你的大副：「${sentence}」`;
+      case "en-XA":
+        return `[${line} Ýöûŕ ƒîŕšţ ɱáţé: “${sentence}” ~~~~~~~]`;
+      case "ar-XB":
+        return `${line}‮ Your first mate: “‬${sentence}‮”‬`;
+    }
+    return `${line} Your first mate: “${sentence}”`;
+  }
   function cardFileInChange() {
     switch (currentLanguage()) {
       case "ar":
@@ -363484,6 +363774,14 @@ var PhoneCardCatalog = (function(exports) {
     cardEndedPutOffTimeLine,
     cardEndedPutOffWordLine,
     cardEndedSettledLine,
+    cardEndedTaskCarriedOn,
+    cardEndedTaskClosed,
+    cardEndedTaskDropped,
+    cardEndedTaskFailed,
+    cardEndedTaskFinished,
+    cardEndedTaskMerged,
+    cardEndedTaskReleased,
+    cardEndedTaskSentence,
     cardFileInChange,
     cardFileInFolder,
     cardFileLabel,
@@ -372934,6 +373232,14 @@ var PhoneCardCatalog = (function(exports) {
     "cardEndedPutOffTimeLine": ["time"],
     "cardEndedPutOffWordLine": [],
     "cardEndedSettledLine": ["reason"],
+    "cardEndedTaskCarriedOn": ["other", "task"],
+    "cardEndedTaskClosed": ["task"],
+    "cardEndedTaskDropped": ["task"],
+    "cardEndedTaskFailed": ["task"],
+    "cardEndedTaskFinished": ["task"],
+    "cardEndedTaskMerged": ["task"],
+    "cardEndedTaskReleased": ["task"],
+    "cardEndedTaskSentence": ["line", "sentence"],
     "cardFileInChange": [],
     "cardFileInFolder": ["folder"],
     "cardFileLabel": [],
@@ -382389,6 +382695,14 @@ var PhoneCardCatalog = (function(exports) {
     cardEndedPutOffTimeLine,
     cardEndedPutOffWordLine,
     cardEndedSettledLine,
+    cardEndedTaskCarriedOn,
+    cardEndedTaskClosed,
+    cardEndedTaskDropped,
+    cardEndedTaskFailed,
+    cardEndedTaskFinished,
+    cardEndedTaskMerged,
+    cardEndedTaskReleased,
+    cardEndedTaskSentence,
     cardFileInChange,
     cardFileInFolder,
     cardFileLabel,

@@ -1090,6 +1090,14 @@
     <string name="cardEndedPutOffTimeLine">Đã hoãn theo trả lời của bạn đến %1$s. Thẻ sẽ quay lại lúc đó.</string>
     <string name="cardEndedPutOffWordLine">Đã hoãn theo trả lời của bạn cho đến khi có lời bạn. Thuyền phó đưa thẻ trở lại khi bạn yêu cầu.</string>
     <string name="cardEndedSettledLine">Đã chốt theo trả lời của bạn: %1$s. Không có gì trên thẻ này đang chờ bạn.</string>
+    <string name="cardEndedTaskCarriedOn">%2$s được %1$s tiếp nối trước khi bạn trả lời, nên không có gì trên thẻ này được thực hiện.</string>
+    <string name="cardEndedTaskClosed">%1$s đã đóng trước khi bạn trả lời, nên không có gì trên thẻ này được thực hiện.</string>
+    <string name="cardEndedTaskDropped">%1$s đã bị bỏ qua trước khi bạn trả lời, nên không có gì trên thẻ này được thực hiện.</string>
+    <string name="cardEndedTaskFailed">%1$s không thành công trước khi bạn trả lời, nên không có gì trên thẻ này được thực hiện.</string>
+    <string name="cardEndedTaskFinished">%1$s đã hoàn thành trước khi bạn trả lời, nên không có gì trên thẻ này được thực hiện.</string>
+    <string name="cardEndedTaskMerged">%1$s đã được gộp trước khi bạn trả lời, nên không có gì trên thẻ này được thực hiện.</string>
+    <string name="cardEndedTaskReleased">%1$s đã được phát hành trước khi bạn trả lời, nên không có gì trên thẻ này được thực hiện.</string>
+    <string name="cardEndedTaskSentence">%1$s Thuyền phó của bạn: “%2$s”</string>
     <string name="cardFileInChange">trong thay đổi</string>
     <string name="cardFileInFolder">đã lưu trong thư mục %1$s</string>
     <string name="cardFileLabel">Tệp</string>

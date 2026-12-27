@@ -925,6 +925,14 @@
 "cardEndedPutOffTimeLine" = "Odloženo vaší odpovědí do %1$@. Pak se vrátí.";
 "cardEndedPutOffWordLine" = "Odloženo vaší odpovědí, dokud neřeknete. Váš první důstojník ji vrátí, až o to požádáte.";
 "cardEndedSettledLine" = "Vyřešeno vaší odpovědí: %1$@. Nic na této kartě na vás nečeká.";
+"cardEndedTaskCarriedOn" = "Úkol %2$@ převzal úkol %1$@ dřív, než jste odpověděli, takže se nic z této karty neprovedlo.";
+"cardEndedTaskClosed" = "Úkol %1$@ se uzavřel dřív, než jste odpověděli, takže se nic z této karty neprovedlo.";
+"cardEndedTaskDropped" = "Úkol %1$@ byl vzdán dřív, než jste odpověděli, takže se nic z této karty neprovedlo.";
+"cardEndedTaskFailed" = "Úkol %1$@ selhal dřív, než jste odpověděli, takže se nic z této karty neprovedlo.";
+"cardEndedTaskFinished" = "Úkol %1$@ byl dokončen dřív, než jste odpověděli, takže se nic z této karty neprovedlo.";
+"cardEndedTaskMerged" = "Úkol %1$@ byl sloučen dřív, než jste odpověděli, takže se nic z této karty neprovedlo.";
+"cardEndedTaskReleased" = "Úkol %1$@ byl vydán dřív, než jste odpověděli, takže se nic z této karty neprovedlo.";
+"cardEndedTaskSentence" = "%1$@ Váš první důstojník: „%2$@“";
 "cardFileInChange" = "ve změně";
 "cardFileInFolder" = "uloženo ve složce %1$@";
 "cardFileLabel" = "Soubor";

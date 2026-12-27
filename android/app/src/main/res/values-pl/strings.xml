@@ -1252,6 +1252,14 @@
     <string name="cardEndedPutOffTimeLine">Odroczona twoją odpowiedzią do %1$s. Wtedy wróci.</string>
     <string name="cardEndedPutOffWordLine">Odroczona twoją odpowiedzią, aż dasz znać. Pierwszy oficer przywróci ją, gdy poprosisz.</string>
     <string name="cardEndedSettledLine">Rozstrzygnięte twoją odpowiedzią: %1$s. Nic w tej sprawie nie czeka na ciebie.</string>
+    <string name="cardEndedTaskCarriedOn">Zadanie %2$s przejęło zadanie %1$s, zanim padła twoja odpowiedź, więc nic z tej karty nie zostało wykonane.</string>
+    <string name="cardEndedTaskClosed">Zadanie %1$s zostało zamknięte, zanim padła twoja odpowiedź, więc nic z tej karty nie zostało wykonane.</string>
+    <string name="cardEndedTaskDropped">Zadanie %1$s zostało porzucone, zanim padła twoja odpowiedź, więc nic z tej karty nie zostało wykonane.</string>
+    <string name="cardEndedTaskFailed">Zadanie %1$s zakończyło się niepowodzeniem, zanim padła twoja odpowiedź, więc nic z tej karty nie zostało wykonane.</string>
+    <string name="cardEndedTaskFinished">Zadanie %1$s zostało ukończone, zanim padła twoja odpowiedź, więc nic z tej karty nie zostało wykonane.</string>
+    <string name="cardEndedTaskMerged">Zadanie %1$s zostało scalone, zanim padła twoja odpowiedź, więc nic z tej karty nie zostało wykonane.</string>
+    <string name="cardEndedTaskReleased">Zadanie %1$s zostało wydane, zanim padła twoja odpowiedź, więc nic z tej karty nie zostało wykonane.</string>
+    <string name="cardEndedTaskSentence">%1$s Twój pierwszy oficer: „%2$s”</string>
     <string name="cardFileInChange">w zmianie</string>
     <string name="cardFileInFolder">zapisany w folderze %1$s</string>
     <string name="cardFileLabel">Plik</string>

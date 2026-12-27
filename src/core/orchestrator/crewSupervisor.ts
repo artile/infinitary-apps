@@ -1675,7 +1675,7 @@ export class CrewSupervisor {
   /** The corner only puts a card aside (INF-2794); it never reaches the card's author. */
   close(cardId: string): void {
     // An ended card's minus closes it: nothing on it can wait (INF-3071).
-    if (this.cards.ended.close(cardId)) return;
+    if (this.cards.closeEnded(cardId)) return;
     const card = this.cards.shown(cardId);
     if (card) this.cards.dismiss(card);
   }
@@ -1690,7 +1690,7 @@ export class CrewSupervisor {
     // words go as the reply its field already sends, before it closes.
     if (this.cards.ended.has(cardId)) {
       if (words) this.cardActions.replyWithEndedClose(cardId, words);
-      this.cards.ended.close(cardId);
+      this.cards.closeEnded(cardId);
       return;
     }
     const card = this.cards.shown(cardId);

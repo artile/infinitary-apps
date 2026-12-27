@@ -89,6 +89,8 @@ export type SettleCards = {
   openMergeAction(taskId: string, scope?: { review?: string }): OpenMergeAction | undefined;
   releaseNotes(taskId: string): void;
   retireTaskCards(taskId: string, reason: string, options?: { keepNotes?: boolean }): void;
+  /** Whether a question the task's close left marked ended stands in for its closing note. */
+  standsForClose(taskId: string, answering: boolean): boolean;
   releaseMerged(taskIds: readonly string[]): void;
   drawsMergedLine(card: Card): boolean;
   scheduleBroadcast(): void;

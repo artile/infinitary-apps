@@ -1090,6 +1090,14 @@
     <string name="cardEndedPutOffTimeLine">あなたの返信で %1$s まで後回しにしました。そのときに戻ってきます。</string>
     <string name="cardEndedPutOffWordLine">あなたの返信で、あなたの指示まで後回しにしました。頼めば一等航海士が戻します。</string>
     <string name="cardEndedSettledLine">あなたの返信で決まりました: %1$s。このカードであなたを待っているものはありません。</string>
+    <string name="cardEndedTaskCarriedOn">回答の前に %1$s が %2$s を引き継いだため、このカードの内容は何も実行されていません。</string>
+    <string name="cardEndedTaskClosed">回答の前に %1$s が閉じられたため、このカードの内容は何も実行されていません。</string>
+    <string name="cardEndedTaskDropped">回答の前に %1$s が取りやめになったため、このカードの内容は何も実行されていません。</string>
+    <string name="cardEndedTaskFailed">回答の前に %1$s が失敗したため、このカードの内容は何も実行されていません。</string>
+    <string name="cardEndedTaskFinished">回答の前に %1$s が完了したため、このカードの内容は何も実行されていません。</string>
+    <string name="cardEndedTaskMerged">回答の前に %1$s がマージされたため、このカードの内容は何も実行されていません。</string>
+    <string name="cardEndedTaskReleased">回答の前に %1$s がリリースされたため、このカードの内容は何も実行されていません。</string>
+    <string name="cardEndedTaskSentence">%1$s一等航海士：「%2$s」</string>
     <string name="cardFileInChange">変更に含まれる</string>
     <string name="cardFileInFolder">フォルダ %1$s に保存しました</string>
     <string name="cardFileLabel">ファイル</string>

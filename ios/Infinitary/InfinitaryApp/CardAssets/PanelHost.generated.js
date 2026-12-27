@@ -10107,7 +10107,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     repoId: string()
   });
   const cardEndedSchema = object({
-    by: _enum(["crewmate", "firstmate"]),
+    by: _enum(["crewmate", "firstmate", "host"]),
     /** The author's reason, written for the captain; absent when it gave none. */
     reason: string().optional(),
     at: number$1(),
@@ -10117,7 +10117,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
      * The fact `line` was worded from, so each view words it in its own
      * language (`endedLineWords`); absent on a card ended before it was saved.
      */
-    said: saidSchema.optional()
+    said: saidSchema.optional(),
+    /**
+     * The card stands in for the closing note that would have answered the
+     * captain's message, so its Close answers it. Saved on the row only: the
+     * stack the views draw leaves it out.
+     */
+    answers: literal(true).optional()
   });
   const pastCarriedSchema = strictObject({
     notes: cardNotesSchema.optional(),
@@ -10773,7 +10779,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     /** An accepted sighting of that exact update, shared by every updated view. */
     currentUpdateSeen: boolean().optional(),
     /**
-     * Its author ended it while the captain had seen it (INF-3071): the record
+     * Its author ended it while the captain had seen it (INF-3071), or the app
+     * did as its task closed with it unanswered (INF-18590): the record
      * has closed it, and the stack keeps drawing it with no actions, one Close
      * and this app line until the captain closes it. Host stamp, never an
      * author's; absent on every live card.

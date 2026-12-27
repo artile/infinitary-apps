@@ -32,7 +32,6 @@ import {
   SCENE_OBSERVATIONS_SINCE,
   speaksSince,
 } from "@shared/contractFeatures";
-import { ENDED_CLOSE_LABEL, endedLineOf } from "@shared/endedCard";
 import type { FmEvent } from "@shared/events";
 import { englishOf, said } from "@shared/i18n/said";
 import { PROTOCOL_VERSION, VIEW_FLOOR } from "@shared/ipc";
@@ -74,6 +73,7 @@ import {
   controlListener,
 } from "./phoneControlBody";
 import { clearPhoneCards, phoneCrewCardCommand, raiseGoogleQuestionCard } from "./phoneCrewCards";
+import { raiseEndedCard, raiseTaskEndedCard } from "./phoneEndedCards";
 import { phoneGoogleControls, startPhoneGoogle } from "./phoneGoogle";
 import { phoneHeavyCards } from "./phoneHeavyCards";
 import type { PhoneHomeControls } from "./phoneHomeControls";
@@ -2335,38 +2335,13 @@ export async function startPhoneHome(
           result = { leader: "Sampler result", target: "Latency findings" };
           break;
         }
-        case "POST ended-card-fixture": {
-          // INF-3071: the first mate ends its own card after the captain saw it, so it stays, ended.
-          for (const card of core.services.supervisor.cards.snapshot())
-            await core.dispatch(
-              card.noteDone && !card.noteDone.closesTask
-                ? "inf:cards:note-done"
-                : "inf:cards:close",
-              [card.id],
-            );
-          const supervisor = core.services.supervisor;
-          const reason = "The crewmate on this task answered it under its own card.";
-          const id = supervisor.addFirstmateCard({
-            id: "meter-plan",
-            title: "The meter reads kWh",
-            body: "<p>The meter reads kilowatt-hours.</p>",
-            actions: [
-              { id: "build", label: "Approve and build", default: true },
-              { id: "defer", label: "Save and defer" },
-            ],
-          });
-          const shown = supervisor.cards.shown(id)!;
-          supervisor.cards.seen(id, shown.offerId!);
-          supervisor.closeCard(id, { kind: "firstmate" }, reason);
-          result = {
-            id,
-            title: shown.title,
-            chip: englishOf(said("uiCardKindEnded")),
-            close: ENDED_CLOSE_LABEL,
-            line: endedLineOf("firstmate", reason).line,
-          };
+        // A card its author ended (INF-3071), then a question its task's failure ended (INF-18590).
+        case "POST ended-card-fixture":
+          result = await raiseEndedCard(core);
           break;
-        }
+        case "POST task-ended-card-fixture":
+          result = await raiseTaskEndedCard(core);
+          break;
         case "POST ended-card-state": {
           let body = "";
           for await (const chunk of request) body += chunk.toString();
