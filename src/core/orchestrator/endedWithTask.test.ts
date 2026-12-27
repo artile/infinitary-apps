@@ -434,6 +434,10 @@ describe("the first mate's own close, with a question the captain had seen", () 
       closing_sentence: "You no longer want it.",
     });
     await firstmate.tick();
+    // The first turn, still open here, would take the reply as a steer and make no new prompt.
+    f.session.emitTurnEnd("I stopped it.");
+    f.session.resolveNextPrompt();
+    await firstmate.tick();
     f.supervisor.cardActions.replyToCard("card-charts", "Please make it public after all.");
     await vi.waitFor(() =>
       expect(f.session.prompts.at(-1)).toContain("Please make it public after all."),
