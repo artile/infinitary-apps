@@ -554,7 +554,10 @@ export function ModelLevels({
                 position: "sticky",
                 top: 0,
                 zIndex: 1,
-                background: "var(--bg-2)",
+                // The rows scroll under the field, so it keeps the theme's
+                // solid fill where the see-through window makes --bg-2 55%
+                // (settingsScreen.css).
+                background: "var(--settings-solid-bg-2, var(--bg-2))",
                 paddingBottom: 4,
               }}
             >
