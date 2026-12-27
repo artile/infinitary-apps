@@ -30,6 +30,7 @@ import { CardNotifier } from "../notifications";
 import type { TaskDelivery } from "../storage/taskRecords";
 import { seedTask } from "../tasks/seedTask";
 import type { CardService } from "./cardService";
+import { standsForClose } from "./endedWithTask";
 
 fakeCrewTimersEachTest();
 
@@ -149,6 +150,36 @@ describe("a question the captain had seen, when its task ends", () => {
     fresh.close(h.cardId);
     expect(drawn(fresh.cards, h.taskId)).toEqual([]);
     fresh.disposeAll();
+  });
+
+  // The closing note it replaces counted as read once any view drew it.
+  it("is new until a view reads its ending, and stays read, and up, after a restart", async () => {
+    const h = await asked();
+    await h.supervisor.settling.settle.reportCardSettle(h.taskId, "discard");
+    await tick();
+    expect(standsForClose(h.stack.ended, h.tasks, h.taskId, false)).toBe(true);
+    const shownIn = (cards: CardService) =>
+      cards.ended.stack().find((card) => card.id === h.cardId);
+    const card = shownIn(h.stack);
+    if (!card?.lifecycleId || !card.currentUpdateId) throw new Error("no update to read");
+    h.stack.seenUpdate(h.cardId, card.lifecycleId, "an-update-from-before");
+    h.stack.seenUpdate(h.cardId, "an-earlier-lifecycle", card.currentUpdateId);
+    expect(shownIn(h.stack)?.currentUpdateSeen).toBe(false);
+    h.supervisor.disposeAll();
+
+    const home = { paths: h.paths, db: h.db, workspace: h.workspace };
+    const unread = reboot(home, vi.fn());
+    expect(shownIn(unread.cards)?.currentUpdateSeen).toBe(false);
+    unread.cards.seenUpdate(h.cardId, card.lifecycleId, card.currentUpdateId);
+    expect(shownIn(unread.cards)?.currentUpdateSeen).toBe(true);
+    unread.disposeAll();
+
+    const read = reboot(home, vi.fn());
+    expect(shownIn(read.cards)).toMatchObject({
+      currentUpdateId: card.currentUpdateId,
+      currentUpdateSeen: true,
+    });
+    read.disposeAll();
   });
 
   // The plan's own trap: ten failures in one minute once took nine cards down.
@@ -376,6 +407,13 @@ describe("the first mate's own close, with a question the captain had seen", () 
         .map((card) => card.id)
         .sort(),
     ).toEqual(["card-berths", "card-charts"]);
+    // Only the news is unread: a phone counts a card not marked read as new.
+    expect(cards.ended.stack().map(({ id, currentUpdateSeen }) => [id, currentUpdateSeen])).toEqual(
+      expect.arrayContaining([
+        ["card-berths", false],
+        ["card-charts", true],
+      ]),
+    );
     expect(show.mock.calls).toEqual([
       [
         {

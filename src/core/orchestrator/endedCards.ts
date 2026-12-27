@@ -114,6 +114,18 @@ export class EndedCards {
     this.open.scheduleBroadcast();
   }
 
+  /** A view drew the ending of a card standing in for a closing note; false for any other update, or one already read. */
+  noteRead(id: string, lifecycleId: string, updateId: string): boolean {
+    const card = this.cards.get(id);
+    if (!card?.ended?.note || card.ended.read || card.lifecycleId !== lifecycleId) return false;
+    if (updateId !== endingUpdate(card.ended)) return false;
+    const ended = { ...card.ended, read: true as const };
+    this.store.markEnded(id, ended);
+    this.cards.set(id, { ...card, ended });
+    this.open.scheduleBroadcast();
+    return true;
+  }
+
   /** The cards standing in for a closing note that answers the captain's message, each shaped as the note it stands in for. */
   answers(): Card[] {
     return [...this.cards.values()].flatMap((card) =>
@@ -170,7 +182,9 @@ export class EndedCards {
  * An ended card as the stack draws it: as the captain last saw it, with no
  * actions, no hold, update or merge parts to act on, no line saying what a
  * merge would do, no steps of a plan to do, and one Close, as a note's button
- * and in the corner. What its Close answers stays the core's own.
+ * and in the corner. What its Close answers stays the core's own. The ending
+ * of one standing in for a closing note is an update to read, as the note was;
+ * any other ended card has nothing new on it.
  */
 function endedView(card: Card): Card {
   const {
@@ -189,6 +203,9 @@ function endedView(card: Card): Card {
   return {
     ...rest,
     ...(ended ? { ended: drawnEnding(ended) } : {}),
+    ...(ended?.note
+      ? { currentUpdateId: endingUpdate(ended), currentUpdateSeen: ended.read === true }
+      : { currentUpdateSeen: true }),
     body: withoutPlanStepsPanel(withoutMergeClosesLine(rest.body)),
     actions: [],
     corner: endedCornerOf(),
@@ -197,6 +214,9 @@ function endedView(card: Card): Card {
   };
 }
 
-function drawnEnding({ answers: _answers, ...ended }: CardEnded): CardEnded {
+function drawnEnding({ answers: _answers, read: _read, ...ended }: CardEnded): CardEnded {
   return ended;
 }
+
+/** The ending's own update id, which no update released before it carries. */
+const endingUpdate = (ended: CardEnded): string => `ended-${ended.at}`;

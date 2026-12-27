@@ -73,7 +73,7 @@ The phone apps need no change for this: their alerts come from these pushes, and
   It drops a held moment whose card was seen,
   ended or left the stage,
   the same test a withdrawal uses (`withdrawable`);
-  an ended card standing in for a closing note keeps its moment until it is closed.
+  an ended card standing in for a closing note keeps its moment until it is read or closed.
   Held moments live in memory only, so a first mate that ends forgets them.
 - Someone is at a computer while that computer's window program says so (`SomeoneHere`, `src/core/someoneHere.ts`).
   Each program reads its own computer (`Attendance`, `src/main/attendance.ts`): someone is there while no away reason holds (the screen off, locked, the screen saver or another person's session; `docs/ambient-music.md`, "When nobody is at the computer"), the keyboard or mouse was touched in the last five minutes, and the program would show a card there, in a window in front or a notification it posts itself.
@@ -139,7 +139,7 @@ A notification for a card the captain has since seen, answered or closed is with
 A pushed card is withdrawn once its newest version was seen anywhere (`currentUpdateSeen`),
 or once it left the stage:
 gone,
-ended (one standing in for a closing note goes only once closed),
+ended (one standing in for a closing note only once read or closed),
 or waiting on its author's answer to the captain's reply.
 The record does not say which window or device saw a card, so a card seen on the phone itself or in a view of another Mac is withdrawn too.
 A card seen before the relay answered its push is withdrawn once the relay takes it, against the newest cards broadcast; a push whose card was seen or left the stage while the relay had not answered is withdrawn alone once it does, even if a newer update of the card now waits unread; and only while the phone keeps the push address and key that push went to; a phone that hands the same ones again still shows it, while a new address or key forgets the pushes sent to the old ones.

@@ -10124,6 +10124,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
      */
     note: literal(true).optional(),
     /**
+     * The captain read that news, on any view. Saved on the row only: the stack
+     * the views draw says it as `Card.currentUpdateSeen`.
+     */
+    read: literal(true).optional(),
+    /**
      * That note would have answered the captain's message, so the card's Close
      * answers it. Saved on the row only: the stack the views draw leaves it out.
      */

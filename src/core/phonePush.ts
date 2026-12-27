@@ -701,12 +701,13 @@ function seal(key: string, what: PhonePushCard | PhonePushWithdrawal): string {
 /**
  * Whether a card pushed to a phone is withdrawn: its newest version was
  * seen, or it is no longer on the stage. An ended card is done too, but one
- * standing in for its task's closing note is the news itself until it is closed.
+ * standing in for its task's closing note is the news itself until it is read
+ * or closed.
  */
 export function withdrawable(card: Card | undefined): boolean {
   if (!card) return true;
-  if (card.ended) return card.ended.note !== true;
-  return !onStage(card) || card.currentUpdateSeen === true;
+  if (card.currentUpdateSeen === true) return true;
+  return card.ended ? card.ended.note !== true : !onStage(card);
 }
 
 /**

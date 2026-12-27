@@ -767,6 +767,7 @@ export class CardService {
 
   /** Accept only the released update actually drawn, never an old lifecycle or prepared successor. */
   seenUpdate(cardId: string, lifecycleId: string, updateId: string): void {
+    if (this.ended.noteRead(cardId, lifecycleId, updateId)) return;
     const card = this.cards.get(cardId);
     const shown = card && this.onTheStage(card);
     if (
