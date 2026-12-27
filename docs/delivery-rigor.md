@@ -1441,8 +1441,30 @@ A refusal written with no kind at all is beyond the check; the weekly audit read
 A yes the captain gives on a crewmate's own consent card is kept and served onward, so no later agent on the same work asks for it again (INF-3170 piece 2).
 The crewmate marks the yes action with `emit_card`'s `allows`: an ordinary action with no effect, and `covers`, what a yes allows, in the card's own words.
 The host refuses a mark on an action with an effect, on an action the card lacks, on the validation approval's own action, and with nothing it covers.
-The host draws a strip under the card's body saying what the click is kept as, and keeps the offer on the task beside the card's offer (`delivery.allowanceOffers`); a revision without a mark offers none.
-Only the captain's own click on that action, or their spoken yes on a call, records the yes (`delivery.captainAllowances`, `CaptainAllowance`): their click as words (`choiceWords`), what it covers and the card.
+A button that also sends the card's answers says yes only through them,
+so on a body that asks a question with options the mark's `when` names the answers that mean yes,
+each `{question, values}`,
+and the host refuses a mark without it (`allowsRefusal`).
+It also refuses a `when` naming a question or value the body does not offer, a value two options share, or an option that arrives picked.
+When the click itself is the yes whatever is picked, the crewmate names every option of one required question, or asks on a card of its own with no question.
+The host draws a strip under the card's body saying what the click is kept as and, on one line, the answers it waits on as alternatives,
+and keeps the offer on the task beside the card's offer (`delivery.allowanceOffers`);
+a revision without a mark offers none.
+Only the captain's own click on that action,
+or their spoken yes on a call,
+records the yes (`delivery.captainAllowances`,
+`CaptainAllowance`):
+their click as words (`choiceWords`,
+with their answer to every question the `when` names,
+a no or no answer included),
+what it covers and the card.
+With a `when`,
+the click keeps a yes only when the captain picked one of its answers:
+a no,
+a skipped question's Default,
+words under Something else alone and a click that carried no answers keep nothing,
+and the choice still reaches the crewmate (`yesSaid`).
+Any one named answer keeps it, so a card with several names them all, and its `covers` limits the yes to what was picked.
 A click from the card's own script records nothing, and a click on an older offer of the card is refused, so the card shows its current yes.
 The timeline gets a row quoting the yes.
 The captain's own click on Merge records one more kind of yes: what an after-merge step the merge card listed names in `uses`, kept on that step's task with the merge card as its card (`docs/task-graph.md`, INF-4574); a merge the app makes on its own records nothing.
