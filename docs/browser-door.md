@@ -20,6 +20,11 @@ A browser keeps its key for one origin, so the port never moves.
   on connections that device passes the door ("At the built-in Tailscale device").
 
 It never listens on a wildcard, a public or another private address.
+While it serves the Tailscale app's name,
+a Linux home looks whether its own firewall may keep the port closed,
+which under ufw it may only where Tailscale's own packet rules are turned off,
+and Settings -> Devices then shows the one command that opens it (`docs/devices.md`,
+"A home's firewall").
 A paired browser counts as another computer's window, so an administrator's policy that allows no `computer-windows` (`docs/managed-policy.md`) keeps all of them closed.
 Built-in Tailscale itself follows the policy for phones and computers that run work (`docs/devices.md`, "Built-in Tailscale"), so it can be on while the door stays closed there.
 
@@ -67,6 +72,8 @@ A browser keeps its key for one origin, so one paired at the app's name pairs ag
 and never otherwise (`tailscale status --json`,
 `src/core/browsers/tailscaleApp.ts`).
 It hears where the built-in device stands from its own status (`builtInReading`, `src/core/browsers/builtInTailscale.ts`).
+The look at a Linux home's firewall also asks it whether its own packet rules are off (`tailscale debug prefs`,
+`docs/devices.md`, "A home's firewall").
 Settings -> Devices says where that leaves a browser on another device:
 
 | Tailscale here, built in or its app | Settings says |

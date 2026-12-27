@@ -7258,6 +7258,8 @@ settingsDevicesExpiredComputerReady
 settingsDevicesExpiredLink		
 settingsDevicesExpiredPhone		
 settingsDevicesExpiredPhoneReady		
+settingsDevicesFirewallBoth		
+settingsDevicesFirewallBrowsers		
 settingsDevicesFirewallHere		
 settingsDevicesFirewallNixos		
 settingsDevicesFirewallRunOnce		

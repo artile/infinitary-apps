@@ -528,7 +528,7 @@ async function buildServices(
   });
   startTimings.mark("devices");
   const paired = startPairedBrowsers(
-    { paths, app: host.app, standIns, policy, emit },
+    { paths, app: host.app, standIns, policy, emit, pairing: homeDevices.pairing },
     { localYes: yesAtHome.localYes, computer: homeDevices.computer },
   );
   const {

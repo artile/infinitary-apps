@@ -2495,6 +2495,9 @@ A Linux home looks at its own firewall (`firewallKeepsOut`, `src/core/devices/fi
 - **ufw** (Ubuntu, and Omarchy's own): on while its settings file, `/etc/ufw/ufw.conf`, says `ENABLED=yes`.
   Its rules are an administrator's to read, so while it is on the port may be closed.
 - **firewalld** (Fedora): running while its service is active, unless `firewall-cmd --query-port` answers that the port is open, or, where it will not answer this user, its default zone is Fedora Workstation's own, which lets every port from 1025 in.
+  Under firewalld's server policy, which Ubuntu ships, each query raises the desktop's password prompt,
+  so the home asks polkit first, with `pkcheck`, which raises none, and queries only where this user may read the ports.
+  Where they may not, the warning stays after the port is opened.
 - **NixOS's own firewall** (on a computer that has `/etc/NIXOS`): its rules are Nix store files any user may read, named by its unit's `ExecStart` (`systemctl cat`, or the unit file in `/etc/systemd/system`).
   With the iptables backend, while the `firewall` service is active, the port may be closed unless its start script has an `ip46tables -A nixos-fw -p tcp --dport` line for the port or a range holding it, with no interface; a start script it cannot read keeps the warning.
   With the nftables backend, while the `nftables` service is active, the port may be closed unless the rules file holding `table inet nixos-fw` has a `tcp dport { ... } accept` set taking it, with no interface; an `nftables` service with no such table is no warning.
@@ -2502,12 +2505,40 @@ A Linux home looks at its own firewall (`firewallKeepsOut`, `src/core/devices/fi
 
 Anything else is no warning: a firewall it cannot tell of is never said to keep devices out.
 Pairing looks again at most once every ten seconds - each time Settings -> Devices reads where devices find this computer, and with each new link - and pushes what it found when it changed (`PairingAddresses.checkFirewall`).
+
+A browser on another device dials the browser door's port instead (`docs/browser-door.md`), which a firewall that lets the connection's in may still keep out.
+So a Linux home looks at that port the same way (`ownBrowserFirewallLook`) and says what it found beside the first as `browserFirewall`,
+but only while the door serves the Tailscale app's name (`HomeBrowserDoor.portElsewhere`).
+A door that serves this computer alone is reached over loopback, which no firewall stops, so nobody is asked to open a port nothing dials.
+One that serves only the built-in Tailscale device's name takes its connections from that device, which come to no port of this computer's (`docs/browser-door.md`, "At the built-in Tailscale device").
+Pairing follows the door (`offerBrowserDoor`) and looks again at once when browsers on other devices start or stop dialing its port, whatever the ten seconds say;
+a change during a look is looked at once that look ends.
+Once every look has ended, what the home says of the door's port is what it found with the door as it now is.
+
+Browsers on other devices dial that port at the computer's Tailscale addresses alone.
+Tailscale's own packet rules, on by default on Linux, take that traffic in at the head of the kernel's `INPUT` chain,
+which ufw's rules and NixOS's iptables rules come last in,
+so while Tailscale's are on neither firewall is asked about it.
+Under those two the home names the door's port only where Tailscale's own setting says its rules are off (`tailscale set --netfilter-mode=off`),
+and says nothing of browsers where it cannot read the setting (`tailscaleRulesOff`, `src/core/browsers/tailscaleApp.ts`: `NetfilterMode` 0 in `tailscale debug prefs`, which any user may read).
+Tailscale's third mode, `nodivert`, leaves its rules for the person to put in the chain, so it is not off.
+The rules of firewalld, and NixOS's nftables rules, sit in tables of their own, which judge the traffic whatever Tailscale's took in, so the setting changes nothing there.
+A Windows home does not look at the browser door's port, so it does not follow the door: its one line opens the connection's port alone.
+
 Settings -> Devices then says, in `--warn`, "The firewall on this computer may keep your other computers out." and "To let them in, run this once in a terminal:" over `sudo ufw allow 47623/tcp`, or `sudo firewall-cmd --permanent --add-port=47623/tcp && sudo firewall-cmd --reload`; for NixOS, "To let them in, add this to your NixOS configuration and rebuild it:" over `networking.firewall.allowedTCPPorts = [ 47623 ];` (`firewallWords`, `src/shared/homeAddresses.ts`; design skill `components/devices/DevicesTab`, "A home's firewall").
+Where the browser door's port may be closed too,
+the first line is "The firewall on this computer may keep out your other computers,
+and browsers on your other devices." and the one way names both ports,
+such as `sudo ufw allow 47623,47624/tcp`;
+where it alone may be,
+"The firewall on this computer may keep out browsers on your other devices." over the way for 47624 (`browserFirewallWords`).
 A Windows home reads Windows Defender Firewall's policy through `HNetCfg.FwPolicy2`, which any user may read, with Windows' own PowerShell (`windowsFirewallKeepsOut`): each network profile in use now, and each enabled incoming TCP rule that names this app's program or none (`windowsFirewallSchema`, with the port, the program, the profiles that keep devices out, and whether a rule blocks this app or the profile blocks every incoming connection).
 A profile keeps devices out while it is on and blocks every incoming connection, while a rule blocks this app or the port, or while no rule allows them and it blocks what no rule allows, as it does unless someone changed it.
 Windows asks its person when this app first listens and writes a rule from their answer, so the warning names the profiles the answer left closed.
 Settings -> Devices then says "To let them in, run this once in PowerShell as an administrator:" over one line that lets the profile's rules apply where it blocked every incoming connection, removes the rule that blocks this app where one does, and adds one that allows this app's program at the port on those profiles (`windowsFirewallWay`, `src/shared/homeAddresses.ts`).
 It stands in the open link or command panel while one for another computer is open, and otherwise under the ways box; the command for another user on this computer never takes it, since that user dials loopback.
+What it says of browsers stands in the panel of Control from a web browser while its link at the Tailscale app's name is open, and otherwise under the ways box, so the tab names each port once.
+A link at the built-in device's name carries no such line, since it names no port here.
 A server with no window says it from `<app> link`: under a link it prints the same two lines and the way, read the same way on Linux and Windows (`docs/run.md`, "A link by command").
 A Mac never looks: macOS asks its person before its firewall keeps Infinitary out.
 The new field keeps older windows reading the addresses: one that knows only `firewall` shows no warning for a Windows home.
