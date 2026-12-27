@@ -488,7 +488,13 @@ The next one is refused (`tool-not-offered` below).
 A reply that calls only offered tools, or none, starts the count again.
 The count is read from the conversation, which a refused reply never joins, so a later try gets one more reply rather than three.
 A request that offered no tools, such as a summary, has nothing to answer the call, so it is refused at once, and the connection check still refuses any tool but its own.
-A name outside the safe tool names is refused too, since a server would refuse it when it was sent back: a missing or empty one, one over 64 characters, and one holding anything but ASCII letters, digits, `_` and `-` or starting with a digit or `-`.
+A name outside the safe tool names is refused too,
+since a server would refuse it when it was sent back:
+a missing or empty one,
+one over 64 characters,
+and one holding anything but ASCII letters,
+digits,
+`_` and `-` or starting with a digit or `-`.
 Chat requests usage and a terminal finish reason; Responses keeps the checked output cap.
 A narrow payload policy enforces storage consent and refuses remote continuation, background requests and service-tier changes.
 The connection transport remains the only sender and ignores Pi's URL, headers and availability marker except for validating the expected operation.
@@ -497,11 +503,14 @@ A reply that uses its full output allowance and stops there is kept as a shorten
 A finished reply needs words, a tool call or reasoning: a reasoning model that ends its turn with reasoning alone, sent as words or as replay details, is kept, and a finished reply with none of the three is refused as an incompatible protocol.
 The one exception is the reply right after the turn's tool results: a model with nothing to add may end its turn there with no words, as a LiteLLM proxy in front of Vertex AI does now and then, and that reply is kept.
 A reply cut off because the reply allowance was trimmed to fit the window is not kept: it becomes the same context refusal, so a retry that cannot recover shows the refusal instead of the cut text.
-A reply refused by one of these text and tool rules fails the turn by the rule's name (`CUSTOM_REPLY_RULES` in `src/shared/customReplyRules.ts`), which `turn_failed` carries as `replyRefused` beside words that say the rule or limit and quote nothing from the reply (`CustomReplyRefusedError`).
+A reply refused by one of these text and tool rules fails the turn by the rule's name (`CUSTOM_REPLY_RULES` in `src/shared/customReplyRules.ts`),
+which `turn_failed` carries as `replyRefused` beside words that say the rule or limit and quote nothing from the reply (`CustomReplyRefusedError`).
 The first rule met is the one named.
 The app reads one rule for a reply and for the conversation it joins (`callRule`), so a reply it accepted never blocks a later request.
 A conversation saved by an earlier version can still break a rule: its request is refused before anything is sent, with `conversation` set, and no later try in it can pass.
-The retry stops at the third refusal in a row by one rule, and at the first where the conversation breaks it or the model was already told three times that a tool is not offered ([inbox](inbox.md), "Stuck at its provider").
+The retry stops at the third refusal in a row by one rule,
+and at the first where the conversation breaks it or the model was already told three times that a tool is not offered ([inbox](inbox.md),
+"Stuck at its provider").
 A stream that ends early, an error the server sends inside a stream and a reply over a size limit name no rule and keep the honest retry.
 The price stays unknown when the server sends no usage.
 A reply that did not stop at its output limit keeps a zero token count, so a long chat still shortens from the character estimate.

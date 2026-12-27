@@ -3147,6 +3147,7 @@
     <string name="feedFileSettingsCleared">Projet %2$s · son .infinitary/settings.json à %1$s ne fixe plus rien, donc les réglages enregistrés du projet s’appliquent à nouveau.</string>
     <string name="feedFileSettingsWaiting">Projet %2$s · son .infinitary/settings.json a changé à %1$s dans une modification que tu n’as pas fusionnée. Applique-la dans Réglages → Projets.</string>
     <string name="feedFinished">Terminée</string>
+    <string name="feedFirstMateConversationUnsendable">La conversation de votre second ne peut plus être envoyée ; il continue donc dans une nouvelle conversation.</string>
     <string name="feedFirstMateMovedKeptConversation">Votre second est passé à %2$s (%1$s) ; il garde sa conversation.</string>
     <string name="feedFirstMateMovedNewConversation">Votre second est passé à %2$s (%1$s) ; il y commence une nouvelle conversation.</string>
     <string name="feedFirstMateProblem">Second · problème : %1$s</string>

@@ -172,6 +172,7 @@
   "feedFileSettingsCleared": "Projekt {name} · jeho soubor .infinitary/settings.json v commitu {commit} teď nic nenastavuje, takže znovu platí vlastní uložené nastavení projektu.",
   "feedFileSettingsWaiting": "Projekt {name} · jeho soubor .infinitary/settings.json se změnil v commitu {commit}, ve změně sloučené bez vás. Použijte ho v Nastavení → Projekty.",
   "feedFinished": "Dokončeno",
+  "feedFirstMateConversationUnsendable": "Konverzaci vašeho prvního důstojníka už nelze odeslat, takže pokračuje v nové konverzaci.",
   "feedFirstMateMovedKeptConversation": "Váš první důstojník přešel na poskytovatele {provider} ({model}); svou konverzaci si ponechává.",
   "feedFirstMateMovedNewConversation": "Váš první důstojník přešel na poskytovatele {provider} ({model}); začíná tam novou konverzaci.",
   "feedFirstMateProblem": "První důstojník · problém: {problem}",

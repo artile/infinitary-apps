@@ -2639,6 +2639,7 @@
 "feedFileSettingsCleared" = "Projet %2$@ · son .infinitary/settings.json à %1$@ ne fixe plus rien, donc les réglages enregistrés du projet s’appliquent à nouveau.";
 "feedFileSettingsWaiting" = "Projet %2$@ · son .infinitary/settings.json a changé à %1$@ dans une modification que tu n’as pas fusionnée. Applique-la dans Réglages → Projets.";
 "feedFinished" = "Terminée";
+"feedFirstMateConversationUnsendable" = "La conversation de votre second ne peut plus être envoyée ; il continue donc dans une nouvelle conversation.";
 "feedFirstMateMovedKeptConversation" = "Votre second est passé à %2$@ (%1$@) ; il garde sa conversation.";
 "feedFirstMateMovedNewConversation" = "Votre second est passé à %2$@ (%1$@) ; il y commence une nouvelle conversation.";
 "feedFirstMateProblem" = "Second · problème : %1$@";

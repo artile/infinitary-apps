@@ -172,6 +172,7 @@
   "feedFileSettingsCleared": "Projekt {name} · plik .infinitary/settings.json w wersji {commit} niczego już nie ustawia, więc znów obowiązują zapisane ustawienia samego projektu.",
   "feedFileSettingsWaiting": "Projekt {name} · plik .infinitary/settings.json zmienił się w wersji {commit}, w zmianie scalonej nie przez ciebie. Zastosuj go w sekcji Ustawienia → Projekty.",
   "feedFinished": "Ukończone",
+  "feedFirstMateConversationUnsendable": "Rozmowy twojego pierwszego oficera nie można już wysłać, więc kontynuuje w nowej rozmowie.",
   "feedFirstMateMovedKeptConversation": "Twój pierwszy oficer przeszedł na {provider} ({model}); zachowuje swoją rozmowę.",
   "feedFirstMateMovedNewConversation": "Twój pierwszy oficer przeszedł na {provider} ({model}); zaczyna tam nową rozmowę.",
   "feedFirstMateProblem": "Pierwszy oficer · problem: {problem}",

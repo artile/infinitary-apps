@@ -3248,6 +3248,7 @@
     <string name="feedFileSettingsCleared">Проект %2$s · его .infinitary/settings.json на коммите %1$s теперь ничего не задаёт, поэтому снова действуют настройки, сохранённые для проекта.</string>
     <string name="feedFileSettingsWaiting">Проект %2$s · его .infinitary/settings.json изменился на коммите %1$s в изменении, которое вы не сливали. Примените его в разделе Настройки → Проекты.</string>
     <string name="feedFinished">Завершена</string>
+    <string name="feedFirstMateConversationUnsendable">Разговор старпома больше нельзя отправить, поэтому он продолжает в новом разговоре.</string>
     <string name="feedFirstMateMovedKeptConversation">Старпом перешёл на %2$s (%1$s); его разговор сохраняется.</string>
     <string name="feedFirstMateMovedNewConversation">Старпом перешёл на %2$s (%1$s); там он начнёт новый разговор.</string>
     <string name="feedFirstMateProblem">Старпом · проблема: %1$s</string>

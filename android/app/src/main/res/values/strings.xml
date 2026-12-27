@@ -3046,6 +3046,7 @@
     <string name="feedFileSettingsCleared">Project %2$s · its .infinitary/settings.json at %1$s sets nothing now, so the project\'s own saved settings apply again.</string>
     <string name="feedFileSettingsWaiting">Project %2$s · its .infinitary/settings.json changed at %1$s in a change you did not merge. Apply it in Settings → Projects.</string>
     <string name="feedFinished">Finished</string>
+    <string name="feedFirstMateConversationUnsendable">Your first mate\'s conversation can no longer be sent, so it carries on in a new conversation.</string>
     <string name="feedFirstMateMovedKeptConversation">Your first mate moved to %2$s (%1$s); it keeps its conversation.</string>
     <string name="feedFirstMateMovedNewConversation">Your first mate moved to %2$s (%1$s); it starts a new conversation there.</string>
     <string name="feedFirstMateProblem">First mate · problem: %1$s</string>

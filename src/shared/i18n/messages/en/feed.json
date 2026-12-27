@@ -164,6 +164,7 @@
   "feedFileSettingsCleared": "Project {name} · its .infinitary/settings.json at {commit} sets nothing now, so the project's own saved settings apply again.",
   "feedFileSettingsWaiting": "Project {name} · its .infinitary/settings.json changed at {commit} in a change you did not merge. Apply it in Settings → Projects.",
   "feedFinished": "Finished",
+  "feedFirstMateConversationUnsendable": "Your first mate's conversation can no longer be sent, so it carries on in a new conversation.",
   "feedFirstMateMovedKeptConversation": "Your first mate moved to {provider} ({model}); it keeps its conversation.",
   "feedFirstMateMovedNewConversation": "Your first mate moved to {provider} ({model}); it starts a new conversation there.",
   "feedFirstMateProblem": "First mate · problem: {problem}",

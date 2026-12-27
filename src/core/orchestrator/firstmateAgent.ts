@@ -7,6 +7,7 @@ import type { ActionName } from "@shared/actions";
 import type { AttachmentRef } from "@shared/attachments";
 import { AUTOMATIC_EMOTE_WORDS, type HostReplyEmote } from "@shared/emotes";
 import { isFeedbackRequest } from "@shared/feedback";
+import { said, saidLine } from "@shared/i18n/said";
 import type { LastTurnReply } from "@shared/lastTurn";
 import { ridingAndMore } from "@shared/pictureSets";
 import { plainProblem } from "@shared/plainProblem";
@@ -1620,9 +1621,9 @@ export class FirstmateAgent {
       } else this.options.settings.setFirstmateSessionFile(null);
       const recent = digestFor(this.options.settings.getFirstmateSeatDigest(), "");
       const refused = end.failure?.replyRefused;
+      // i18n-exempt: served to the first mate model, not shown to a person
       const spent = refused
-        ? // i18n-exempt: served to the first mate model, not shown to a person
-          `The previous conversation held something its custom connection's rules refuse (${refused.rule}), so no more could be sent in it.`
+        ? `The previous conversation held something its custom connection's rules refuse (${refused.rule}), so no more could be sent in it.`
         : "The previous conversation reached the model's context limit.";
       this.options.inbox.enqueue(
         FIRSTMATE_RECIPIENT,
@@ -1634,9 +1635,11 @@ export class FirstmateAgent {
       this.options.inbox.endOutage(FIRSTMATE_RECIPIENT);
       this.options.broadcastEvent({
         type: "firstmate_note",
-        text: refused
-          ? "Your first mate could not send its conversation any more and is continuing with recent context in a new conversation."
-          : "Your first mate reached the conversation limit and is continuing with recent context in a new conversation.",
+        ...(refused
+          ? saidLine(said("feedFirstMateConversationUnsendable"))
+          : {
+              text: "Your first mate reached the conversation limit and is continuing with recent context in a new conversation.",
+            }),
       });
     }
     this.settleTurn(

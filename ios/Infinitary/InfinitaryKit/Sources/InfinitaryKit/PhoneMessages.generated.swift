@@ -2745,6 +2745,7 @@ public enum PhoneMessages {
     public static func `feedFileSettingsCleared`(`commit`: String, `name`: String) -> String { PhoneWords.format("feedFileSettingsCleared", [`commit`, `name`]) }
     public static func `feedFileSettingsWaiting`(`commit`: String, `name`: String) -> String { PhoneWords.format("feedFileSettingsWaiting", [`commit`, `name`]) }
     public static func `feedFinished`() -> String { PhoneWords.format("feedFinished", []) }
+    public static func `feedFirstMateConversationUnsendable`() -> String { PhoneWords.format("feedFirstMateConversationUnsendable", []) }
     public static func `feedFirstMateMovedKeptConversation`(`model`: String, `provider`: String) -> String { PhoneWords.format("feedFirstMateMovedKeptConversation", [`model`, `provider`]) }
     public static func `feedFirstMateMovedNewConversation`(`model`: String, `provider`: String) -> String { PhoneWords.format("feedFirstMateMovedNewConversation", [`model`, `provider`]) }
     public static func `feedFirstMateProblem`(`problem`: String) -> String { PhoneWords.format("feedFirstMateProblem", [`problem`]) }
@@ -13614,6 +13615,7 @@ extension PhoneWords {
         "feedFileSettingsCleared": ["commit", "name"],
         "feedFileSettingsWaiting": ["commit", "name"],
         "feedFinished": [],
+        "feedFirstMateConversationUnsendable": [],
         "feedFirstMateMovedKeptConversation": ["model", "provider"],
         "feedFirstMateMovedNewConversation": ["model", "provider"],
         "feedFirstMateProblem": ["problem"],

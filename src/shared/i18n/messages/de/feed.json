@@ -164,6 +164,7 @@
   "feedFileSettingsCleared": "Projekt {name} · seine .infinitary/settings.json bei {commit} legt nichts mehr fest, daher gelten wieder die gespeicherten Einstellungen des Projekts.",
   "feedFileSettingsWaiting": "Projekt {name} · seine .infinitary/settings.json wurde bei {commit} in einer Änderung geändert, die du nicht zusammengeführt hast. Übernimm sie unter Einstellungen → Projekte.",
   "feedFinished": "Abgeschlossen",
+  "feedFirstMateConversationUnsendable": "Die Unterhaltung deines ersten Offiziers kann nicht mehr gesendet werden, daher macht er in einer neuen Unterhaltung weiter.",
   "feedFirstMateMovedKeptConversation": "Dein erster Offizier ist zu {provider} ({model}) gewechselt; die Unterhaltung bleibt erhalten.",
   "feedFirstMateMovedNewConversation": "Dein erster Offizier ist zu {provider} ({model}) gewechselt; er beginnt dort eine neue Unterhaltung.",
   "feedFirstMateProblem": "Erster Offizier · Problem: {problem}",

@@ -32278,6 +32278,43 @@ var PhoneCardCatalog = (function(exports) {
     }
     return `${provider} refused your first mate on ${model} the same way each time, so your first mate stopped trying. Your messages are kept.`;
   }
+  function cardFirstmateReplyRefusedStopped(input) {
+    const model = input.model;
+    const problem = input.problem;
+    switch (currentLanguage()) {
+      case "ar":
+        return `رفض Infinitary ما أرسله ${model}: ${problem}. توقف نائب القبطان عن المحاولة، ورسائلك محفوظة.`;
+      case "cs":
+        return `Infinitary odmítl, co poslal model ${model}: ${problem}. Váš první důstojník to přestal zkoušet a vaše zprávy zůstávají uložené.`;
+      case "de":
+        return `Infinitary hat abgelehnt, was ${model} gesendet hat: ${problem}. Dein erster Offizier versucht es nicht weiter, und deine Nachrichten bleiben gespeichert.`;
+      case "es":
+        return `Infinitary rechazó lo que envió ${model}: ${problem}. Tu primer oficial dejó de intentarlo y tus mensajes se guardan.`;
+      case "fr":
+        return `Infinitary a refusé ce que ${model} a envoyé : ${problem}. Votre second a cessé d’essayer, et vos messages sont conservés.`;
+      case "ja":
+        return `Infinitary は ${model} が送った内容を拒否しました: ${problem}。一等航海士は再試行を止めました。メッセージは保存されています。`;
+      case "ko":
+        return `${model} 모델이 보낸 내용을 Infinitary가 거부했어요: ${problem}. 일등항해사가 재시도를 멈췄고, 메시지는 저장돼 있어요.`;
+      case "pl":
+        return `Infinitary odrzucił to, co wysłał model ${model}: ${problem}. Twój pierwszy oficer przestał próbować, a twoje wiadomości są zachowane.`;
+      case "pt-BR":
+        return `O Infinitary recusou o que ${model} enviou: ${problem}. Seu imediato parou de tentar, e suas mensagens ficam guardadas.`;
+      case "ru":
+        return `Infinitary отклонил то, что прислала модель ${model}: ${problem}. Ваш старпом прекратил попытки, а ваши сообщения сохранены.`;
+      case "vi":
+        return `Infinitary đã từ chối nội dung ${model} gửi: ${problem}. Thuyền phó của bạn đã ngừng thử, và tin nhắn của bạn được giữ lại.`;
+      case "zh-Hans":
+        return `Infinitary 拒绝了 ${model} 发送的内容：${problem}。大副已停止重试，你的消息已保存。`;
+      case "zh-Hant":
+        return `Infinitary 拒絕了 ${model} 傳送的內容：${problem}。大副已停止重試，你的訊息已儲存。`;
+      case "en-XA":
+        return `[Îñƒîñîţáŕý ŕéƒûšéð ŵĥáţ ${model} šéñţ: ${problem}. Ýöûŕ ƒîŕšţ ɱáţé šţöþþéð ţŕýîñĝ, áñð ýöûŕ ɱéššáĝéš áŕé ķéþţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Infinitary refused what ‬${model}‮ sent: ‬${problem}‮. Your first mate stopped trying, and your messages are kept.‬`;
+    }
+    return `Infinitary refused what ${model} sent: ${problem}. Your first mate stopped trying, and your messages are kept.`;
+  }
   function cardGateStripHeading(input) {
     const label = input.label;
     switch (currentLanguage()) {
@@ -98150,6 +98187,41 @@ var PhoneCardCatalog = (function(exports) {
     }
     return `Finished`;
   }
+  function feedFirstMateConversationUnsendable() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يعد من الممكن إرسال محادثة نائب القبطان، فهو يتابع في محادثة جديدة.`;
+      case "cs":
+        return `Konverzaci vašeho prvního důstojníka už nelze odeslat, takže pokračuje v nové konverzaci.`;
+      case "de":
+        return `Die Unterhaltung deines ersten Offiziers kann nicht mehr gesendet werden, daher macht er in einer neuen Unterhaltung weiter.`;
+      case "es":
+        return `La conversación de tu primer oficial ya no se puede enviar, así que sigue en una nueva conversación.`;
+      case "fr":
+        return `La conversation de votre second ne peut plus être envoyée ; il continue donc dans une nouvelle conversation.`;
+      case "ja":
+        return `一等航海士の会話を送信できなくなったため、新しい会話で続けます。`;
+      case "ko":
+        return `일등항해사의 대화를 더 이상 보낼 수 없어 새 대화로 이어가요.`;
+      case "pl":
+        return `Rozmowy twojego pierwszego oficera nie można już wysłać, więc kontynuuje w nowej rozmowie.`;
+      case "pt-BR":
+        return `A conversa do seu imediato não pode mais ser enviada, então ele continua em uma nova conversa.`;
+      case "ru":
+        return `Разговор старпома больше нельзя отправить, поэтому он продолжает в новом разговоре.`;
+      case "vi":
+        return `Không thể gửi cuộc trò chuyện của thuyền phó nữa, nên nó tiếp tục trong một cuộc trò chuyện mới.`;
+      case "zh-Hans":
+        return `你的大副的对话已无法再发送，所以它在新对话中继续。`;
+      case "zh-Hant":
+        return `你的大副的對話已無法再傳送，所以它在新對話中繼續。`;
+      case "en-XA":
+        return `[Ýöûŕ ƒîŕšţ ɱáţé'š çöñṽéŕšáţîöñ çáñ ñö ļöñĝéŕ ƀé šéñţ, šö îţ çáŕŕîéš öñ îñ á ñéŵ çöñṽéŕšáţîöñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your first mate's conversation can no longer be sent, so it carries on in a new conversation.‬`;
+    }
+    return `Your first mate's conversation can no longer be sent, so it carries on in a new conversation.`;
+  }
   function feedFirstMateMovedKeptConversation(input) {
     const model = input.model;
     const provider = input.provider;
@@ -100633,6 +100705,391 @@ var PhoneCardCatalog = (function(exports) {
       default:
         return `${rounds} repairs did not get the checks to pass - your first mate will ask you what to do`;
     }
+  }
+  function feedReplyCallIdCharacters() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أرسل النموذج معرّف استدعاء أداة فيه حرف لا يستطيع Infinitary إعادة إرساله`;
+      case "cs":
+        return `model poslal id volání nástroje se znakem, který Infinitary neumí poslat zpět`;
+      case "de":
+        return `das Modell hat eine Werkzeugaufruf-ID mit einem Zeichen gesendet, das Infinitary nicht zurücksenden kann`;
+      case "es":
+        return `el modelo envió un id de llamada a herramienta con un carácter que Infinitary no puede devolver`;
+      case "fr":
+        return `le modèle a envoyé un identifiant d’appel d’outil avec un caractère qu’Infinitary ne peut pas renvoyer`;
+      case "ja":
+        return `モデルが送ったツール呼び出し ID に、Infinitary が送り返せない文字が含まれています`;
+      case "ko":
+        return `모델이 보낸 도구 호출 ID에 Infinitary가 되돌려 보낼 수 없는 문자가 있습니다`;
+      case "pl":
+        return `model wysłał identyfikator wywołania narzędzia ze znakiem, którego Infinitary nie może odesłać`;
+      case "pt-BR":
+        return `o modelo enviou um id de chamada de ferramenta com um caractere que o Infinitary não consegue devolver`;
+      case "ru":
+        return `модель прислала идентификатор вызова инструмента с символом, который Infinitary не может отправить обратно`;
+      case "vi":
+        return `mô hình đã gửi id lệnh gọi công cụ có ký tự mà Infinitary không thể gửi lại`;
+      case "zh-Hans":
+        return `模型发送的工具调用 ID 中有 Infinitary 无法发回的字符`;
+      case "zh-Hant":
+        return `模型傳送的工具呼叫 ID 中有 Infinitary 無法傳回的字元`;
+      case "en-XA":
+        return `[ţĥé ɱöðéļ šéñţ á ţööļ çáļļ îð ŵîţĥ á çĥáŕáçţéŕ Îñƒîñîţáŕý çáññöţ šéñð ƀáçķ ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮the model sent a tool call id with a character Infinitary cannot send back‬`;
+    }
+    return `the model sent a tool call id with a character Infinitary cannot send back`;
+  }
+  function feedReplyCallIdEmpty() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أرسل النموذج استدعاء أداة بلا معرّف، وهو ما لا يقبله Infinitary`;
+      case "cs":
+        return `model poslal volání nástroje bez id, což Infinitary nepřijímá`;
+      case "de":
+        return `das Modell hat einen Werkzeugaufruf ohne ID gesendet, was Infinitary nicht annimmt`;
+      case "es":
+        return `el modelo envió una llamada a herramienta sin id, algo que Infinitary no acepta`;
+      case "fr":
+        return `le modèle a envoyé un appel d’outil sans identifiant, ce qu’Infinitary n’accepte pas`;
+      case "ja":
+        return `モデルが ID のないツール呼び出しを送りました。Infinitary はこれを受け付けません`;
+      case "ko":
+        return `모델이 ID 없는 도구 호출을 보냈고, Infinitary는 이를 받지 않습니다`;
+      case "pl":
+        return `model wysłał wywołanie narzędzia bez identyfikatora, czego Infinitary nie przyjmuje`;
+      case "pt-BR":
+        return `o modelo enviou uma chamada de ferramenta sem id, o que o Infinitary não aceita`;
+      case "ru":
+        return `модель прислала вызов инструмента без идентификатора, а Infinitary такого не принимает`;
+      case "vi":
+        return `mô hình đã gửi một lệnh gọi công cụ không có id, điều mà Infinitary không chấp nhận`;
+      case "zh-Hans":
+        return `模型发送了没有 ID 的工具调用，Infinitary 不接受这种调用`;
+      case "zh-Hant":
+        return `模型傳送了沒有 ID 的工具呼叫，Infinitary 不接受這種呼叫`;
+      case "en-XA":
+        return `[ţĥé ɱöðéļ šéñţ á ţööļ çáļļ ŵîţĥ ñö îð, ŵĥîçĥ Îñƒîñîţáŕý ðöéš ñöţ áççéþţ ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮the model sent a tool call with no id, which Infinitary does not accept‬`;
+    }
+    return `the model sent a tool call with no id, which Infinitary does not accept`;
+  }
+  function feedReplyCallIdLong() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أرسل النموذج معرّف استدعاء أداة يزيد على 524,288 حرفًا، وهو أقصى ما يقبله Infinitary`;
+      case "cs":
+        return `model poslal id volání nástroje delší než 524 288 znaků, což je nejvíc, kolik Infinitary přijímá`;
+      case "de":
+        return `das Modell hat eine Werkzeugaufruf-ID mit mehr als 524.288 Zeichen gesendet, mehr nimmt Infinitary nicht an`;
+      case "es":
+        return `el modelo envió un id de llamada a herramienta de más de 524.288 caracteres, el máximo que Infinitary acepta`;
+      case "fr":
+        return `le modèle a envoyé un identifiant d’appel d’outil de plus de 524 288 caractères, le maximum qu’Infinitary accepte`;
+      case "ja":
+        return `モデルが送ったツール呼び出し ID が、Infinitary の上限である 524,288 文字を超えています`;
+      case "ko":
+        return `모델이 보낸 도구 호출 ID가 Infinitary에서 받는 최대 길이인 524,288자를 넘었습니다`;
+      case "pl":
+        return `model wysłał identyfikator wywołania narzędzia dłuższy niż 524 288 znaków, a więcej Infinitary nie przyjmuje`;
+      case "pt-BR":
+        return `o modelo enviou um id de chamada de ferramenta com mais de 524.288 caracteres, o máximo que o Infinitary aceita`;
+      case "ru":
+        return `модель прислала идентификатор вызова инструмента длиннее 524 288 символов, а больше Infinitary не принимает`;
+      case "vi":
+        return `mô hình đã gửi id lệnh gọi công cụ dài hơn 524.288 ký tự, mức tối đa mà Infinitary chấp nhận`;
+      case "zh-Hans":
+        return `模型发送的工具调用 ID 超过 524,288 个字符，这是 Infinitary 接受的上限`;
+      case "zh-Hant":
+        return `模型傳送的工具呼叫 ID 超過 524,288 個字元，這是 Infinitary 接受的上限`;
+      case "en-XA":
+        return `[ţĥé ɱöðéļ šéñţ á ţööļ çáļļ îð öṽéŕ 524,288 çĥáŕáçţéŕš, ţĥé ɱöšţ Îñƒîñîţáŕý áççéþţš ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮the model sent a tool call id over 524,288 characters, the most Infinitary accepts‬`;
+    }
+    return `the model sent a tool call id over 524,288 characters, the most Infinitary accepts`;
+  }
+  function feedReplyCallIdReused() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أرسل النموذج معرّف استدعاء أداة سبق أن استخدمه في هذه المحادثة، وهو ما لا يقبله Infinitary`;
+      case "cs":
+        return `model poslal id volání nástroje, které už v této konverzaci použil, což Infinitary nepřijímá`;
+      case "de":
+        return `das Modell hat eine Werkzeugaufruf-ID gesendet, die es in dieser Unterhaltung schon verwendet hatte, was Infinitary nicht annimmt`;
+      case "es":
+        return `el modelo envió un id de llamada a herramienta que ya había usado en esta conversación, algo que Infinitary no acepta`;
+      case "fr":
+        return `le modèle a envoyé un identifiant d’appel d’outil déjà utilisé dans cette conversation, ce qu’Infinitary n’accepte pas`;
+      case "ja":
+        return `モデルが、この会話ですでに使ったツール呼び出し ID を送りました。Infinitary はこれを受け付けません`;
+      case "ko":
+        return `모델이 이 대화에서 이미 쓴 도구 호출 ID를 다시 보냈고, Infinitary는 이를 받지 않습니다`;
+      case "pl":
+        return `model wysłał identyfikator wywołania narzędzia, którego już użył w tej rozmowie, czego Infinitary nie przyjmuje`;
+      case "pt-BR":
+        return `o modelo enviou um id de chamada de ferramenta que já tinha usado nesta conversa, o que o Infinitary não aceita`;
+      case "ru":
+        return `модель прислала идентификатор вызова инструмента, который уже использовала в этом разговоре, а Infinitary такого не принимает`;
+      case "vi":
+        return `mô hình đã gửi id lệnh gọi công cụ mà nó đã dùng trong cuộc trò chuyện này, điều mà Infinitary không chấp nhận`;
+      case "zh-Hans":
+        return `模型发送了在此对话中已用过的工具调用 ID，Infinitary 不接受重复的 ID`;
+      case "zh-Hant":
+        return `模型傳送了在此對話中已用過的工具呼叫 ID，Infinitary 不接受重複的 ID`;
+      case "en-XA":
+        return `[ţĥé ɱöðéļ šéñţ á ţööļ çáļļ îð îţ ĥáð áļŕéáðý ûšéð îñ ţĥîš çöñṽéŕšáţîöñ, ŵĥîçĥ Îñƒîñîţáŕý ðöéš ñöţ áççéþţ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮the model sent a tool call id it had already used in this conversation, which Infinitary does not accept‬`;
+    }
+    return `the model sent a tool call id it had already used in this conversation, which Infinitary does not accept`;
+  }
+  function feedReplyEmpty() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أنهى النموذج دوره بلا كلمات ولا استدعاء أداة ولا تفكير، وهو ما لا يقبله Infinitary`;
+      case "cs":
+        return `model ukončil svůj tah beze slov, volání nástroje i uvažování, což Infinitary nepřijímá`;
+      case "de":
+        return `das Modell hat seinen Zug ohne Worte, Werkzeugaufruf oder Überlegungen beendet, was Infinitary nicht annimmt`;
+      case "es":
+        return `el modelo terminó su turno sin palabras, llamada a herramienta ni razonamiento, algo que Infinitary no acepta`;
+      case "fr":
+        return `le modèle a terminé son tour sans texte, appel d’outil ni raisonnement, ce qu’Infinitary n’accepte pas`;
+      case "ja":
+        return `モデルが、言葉もツール呼び出しも思考もないままターンを終えました。Infinitary はこれを受け付けません`;
+      case "ko":
+        return `모델이 말도 도구 호출도 추론도 없이 차례를 끝냈고, Infinitary는 이를 받지 않습니다`;
+      case "pl":
+        return `model zakończył turę bez słów, wywołania narzędzia i rozumowania, czego Infinitary nie przyjmuje`;
+      case "pt-BR":
+        return `o modelo terminou o turno sem palavras, chamada de ferramenta nem raciocínio, o que o Infinitary não aceita`;
+      case "ru":
+        return `модель закончила ход без слов, вызова инструмента и рассуждений, а Infinitary такого не принимает`;
+      case "vi":
+        return `mô hình đã kết thúc lượt mà không có lời nào, lệnh gọi công cụ hay suy luận, điều mà Infinitary không chấp nhận`;
+      case "zh-Hans":
+        return `模型结束回合时没有文字、工具调用或思考内容，Infinitary 不接受这种回复`;
+      case "zh-Hant":
+        return `模型結束回合時沒有文字、工具呼叫或思考內容，Infinitary 不接受這種回覆`;
+      case "en-XA":
+        return `[ţĥé ɱöðéļ éñðéð îţš ţûŕñ ŵîţĥ ñö ŵöŕðš, ţööļ çáļļ öŕ ŕéášöñîñĝ, ŵĥîçĥ Îñƒîñîţáŕý ðöéš ñöţ áççéþţ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮the model ended its turn with no words, tool call or reasoning, which Infinitary does not accept‬`;
+    }
+    return `the model ended its turn with no words, tool call or reasoning, which Infinitary does not accept`;
+  }
+  function feedReplySecretEcho() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كرّر رد الخادم مفتاح الاتصال أو سرًّا آخر من أسراره، فلم يحتفظ به Infinitary`;
+      case "cs":
+        return `odpověď serveru zopakovala klíč připojení nebo jiný jeho tajný údaj, takže ji Infinitary neuložil`;
+      case "de":
+        return `die Antwort des Servers enthielt den Schlüssel der Verbindung oder ein anderes ihrer Geheimnisse, deshalb hat Infinitary sie nicht behalten`;
+      case "es":
+        return `la respuesta del servidor repitió la clave de la conexión u otro de sus secretos, así que Infinitary no la guardó`;
+      case "fr":
+        return `la réponse du serveur a répété la clé de la connexion ou un autre de ses secrets, donc Infinitary ne l’a pas gardée`;
+      case "ja":
+        return `サーバーの返信に接続のキーまたはほかの秘密情報が含まれていたため、Infinitary は返信を保存しませんでした`;
+      case "ko":
+        return `서버의 답장에 연결의 키나 다른 비밀 정보가 그대로 들어 있어 Infinitary가 보관하지 않았습니다`;
+      case "pl":
+        return `odpowiedź serwera powtórzyła klucz połączenia lub inny jego sekret, więc Infinitary jej nie zachował`;
+      case "pt-BR":
+        return `a resposta do servidor repetiu a chave da conexão ou outro dos segredos dela, então o Infinitary não a guardou`;
+      case "ru":
+        return `ответ сервера повторил ключ подключения или другой его секрет, поэтому Infinitary его не сохранил`;
+      case "vi":
+        return `phản hồi của máy chủ lặp lại khóa của kết nối hoặc một bí mật khác của kết nối, nên Infinitary không giữ lại phản hồi đó`;
+      case "zh-Hans":
+        return `服务器的回复中重复了该连接的密钥或其他机密，因此 Infinitary 没有保留该回复`;
+      case "zh-Hant":
+        return `伺服器的回覆中重複了該連線的金鑰或其他機密，因此 Infinitary 沒有保留該回覆`;
+      case "en-XA":
+        return `[ţĥé šéŕṽéŕ'š ŕéþļý ŕéþéáţéð ţĥé çöññéçţîöñ'š ķéý öŕ áñöţĥéŕ öƒ îţš šéçŕéţš, šö Îñƒîñîţáŕý ðîð ñöţ ķééþ îţ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮the server's reply repeated the connection's key or another of its secrets, so Infinitary did not keep it‬`;
+    }
+    return `the server's reply repeated the connection's key or another of its secrets, so Infinitary did not keep it`;
+  }
+  function feedReplyToolNameCharacters() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `استدعى النموذج أداة باسم لا يقبله Infinitary: يبدأ الاسم بحرف أو _ ولا يحوي إلا الحروف a-z والأرقام و_ و-`;
+      case "cs":
+        return `model zavolal nástroj názvem, který Infinitary nepřijímá: název začíná písmenem nebo _ a obsahuje jen písmena a-z, číslice, _ a -`;
+      case "de":
+        return `das Modell hat ein Werkzeug mit einem Namen aufgerufen, den Infinitary nicht annimmt: Ein Name beginnt mit einem Buchstaben oder _ und enthält nur Buchstaben a-z, Ziffern, _ und -`;
+      case "es":
+        return `el modelo llamó a una herramienta con un nombre que Infinitary no acepta: un nombre empieza por una letra o _ y solo contiene letras a-z, dígitos, _ y -`;
+      case "fr":
+        return `le modèle a appelé un outil par un nom qu’Infinitary n’accepte pas : un nom commence par une lettre ou _ et ne contient que des lettres a-z, des chiffres, _ et -`;
+      case "ja":
+        return `モデルが、Infinitary が受け付けない名前でツールを呼び出しました。名前は英字または _ で始まり、a-z の英字、数字、_、- だけを使えます`;
+      case "ko":
+        return `모델이 Infinitary에서 받지 않는 이름으로 도구를 호출했습니다. 이름은 영문자나 _로 시작하고 영문자 a-z, 숫자, _, -만 쓸 수 있습니다`;
+      case "pl":
+        return `model wywołał narzędzie nazwą, której Infinitary nie przyjmuje: nazwa zaczyna się od litery lub _ i zawiera tylko litery a-z, cyfry, _ i -`;
+      case "pt-BR":
+        return `o modelo chamou uma ferramenta por um nome que o Infinitary não aceita: um nome começa com uma letra ou _ e só contém letras a-z, dígitos, _ e -`;
+      case "ru":
+        return `модель вызвала инструмент именем, которое Infinitary не принимает: имя начинается с буквы или _ и содержит только буквы a-z, цифры, _ и -`;
+      case "vi":
+        return `mô hình đã gọi công cụ bằng một tên mà Infinitary không chấp nhận: tên bắt đầu bằng chữ cái hoặc _ và chỉ chứa chữ cái a-z, chữ số, _ và -`;
+      case "zh-Hans":
+        return `模型用 Infinitary 不接受的名称调用了工具：名称须以字母或 _ 开头，且只能包含字母 a-z、数字、_ 和 -`;
+      case "zh-Hant":
+        return `模型用 Infinitary 不接受的名稱呼叫了工具：名稱須以字母或 _ 開頭，且只能包含字母 a-z、數字、_ 和 -`;
+      case "en-XA":
+        return `[ţĥé ɱöðéļ çáļļéð á ţööļ ƀý á ñáɱé Îñƒîñîţáŕý ðöéš ñöţ áççéþţ: á ñáɱé šţáŕţš ŵîţĥ á ļéţţéŕ öŕ _ áñð ĥöļðš öñļý ļéţţéŕš á-ž, ðîĝîţš, _ áñð - ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮the model called a tool by a name Infinitary does not accept: a name starts with a letter or _ and holds only letters a-z, digits, _ and -‬`;
+    }
+    return `the model called a tool by a name Infinitary does not accept: a name starts with a letter or _ and holds only letters a-z, digits, _ and -`;
+  }
+  function feedReplyToolNameEmpty() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `استدعى النموذج أداة دون أن يسمّيها، وهو ما لا يقبله Infinitary`;
+      case "cs":
+        return `model zavolal nástroj, aniž ho pojmenoval, což Infinitary nepřijímá`;
+      case "de":
+        return `das Modell hat ein Werkzeug aufgerufen, ohne es zu nennen, was Infinitary nicht annimmt`;
+      case "es":
+        return `el modelo llamó a una herramienta sin nombrarla, algo que Infinitary no acepta`;
+      case "fr":
+        return `le modèle a appelé un outil sans le nommer, ce qu’Infinitary n’accepte pas`;
+      case "ja":
+        return `モデルが名前のないツールを呼び出しました。Infinitary はこれを受け付けません`;
+      case "ko":
+        return `모델이 이름 없이 도구를 호출했고, Infinitary는 이를 받지 않습니다`;
+      case "pl":
+        return `model wywołał narzędzie bez podania jego nazwy, czego Infinitary nie przyjmuje`;
+      case "pt-BR":
+        return `o modelo chamou uma ferramenta sem dizer o nome dela, o que o Infinitary não aceita`;
+      case "ru":
+        return `модель вызвала инструмент, не назвав его, а Infinitary такого не принимает`;
+      case "vi":
+        return `mô hình đã gọi công cụ mà không nêu tên, điều mà Infinitary không chấp nhận`;
+      case "zh-Hans":
+        return `模型调用工具时没有给出名称，Infinitary 不接受这种调用`;
+      case "zh-Hant":
+        return `模型呼叫工具時沒有給出名稱，Infinitary 不接受這種呼叫`;
+      case "en-XA":
+        return `[ţĥé ɱöðéļ çáļļéð á ţööļ ŵîţĥöûţ ñáɱîñĝ îţ, ŵĥîçĥ Îñƒîñîţáŕý ðöéš ñöţ áççéþţ ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮the model called a tool without naming it, which Infinitary does not accept‬`;
+    }
+    return `the model called a tool without naming it, which Infinitary does not accept`;
+  }
+  function feedReplyToolNameLong() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `استدعى النموذج أداة باسم يزيد على 64 حرفًا، وهو أقصى ما يقبله Infinitary`;
+      case "cs":
+        return `model zavolal nástroj názvem delším než 64 znaků, což je nejvíc, kolik Infinitary přijímá`;
+      case "de":
+        return `das Modell hat ein Werkzeug mit einem Namen von mehr als 64 Zeichen aufgerufen, mehr nimmt Infinitary nicht an`;
+      case "es":
+        return `el modelo llamó a una herramienta con un nombre de más de 64 caracteres, el máximo que Infinitary acepta`;
+      case "fr":
+        return `le modèle a appelé un outil par un nom de plus de 64 caractères, le maximum qu’Infinitary accepte`;
+      case "ja":
+        return `モデルが、Infinitary の上限である 64 文字を超える名前でツールを呼び出しました`;
+      case "ko":
+        return `모델이 Infinitary에서 받는 최대 길이인 64자를 넘는 이름으로 도구를 호출했습니다`;
+      case "pl":
+        return `model wywołał narzędzie nazwą dłuższą niż 64 znaki, a więcej Infinitary nie przyjmuje`;
+      case "pt-BR":
+        return `o modelo chamou uma ferramenta por um nome com mais de 64 caracteres, o máximo que o Infinitary aceita`;
+      case "ru":
+        return `модель вызвала инструмент именем длиннее 64 символов, а больше Infinitary не принимает`;
+      case "vi":
+        return `mô hình đã gọi công cụ bằng một tên dài hơn 64 ký tự, mức tối đa mà Infinitary chấp nhận`;
+      case "zh-Hans":
+        return `模型调用工具时用的名称超过 64 个字符，这是 Infinitary 接受的上限`;
+      case "zh-Hant":
+        return `模型呼叫工具時用的名稱超過 64 個字元，這是 Infinitary 接受的上限`;
+      case "en-XA":
+        return `[ţĥé ɱöðéļ çáļļéð á ţööļ ƀý á ñáɱé öṽéŕ 64 çĥáŕáçţéŕš, ţĥé ɱöšţ Îñƒîñîţáŕý áççéþţš ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮the model called a tool by a name over 64 characters, the most Infinitary accepts‬`;
+    }
+    return `the model called a tool by a name over 64 characters, the most Infinitary accepts`;
+  }
+  function feedReplyToolNotOffered() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ظل النموذج يستدعي أدوات لم تُعرض عليه، رغم تنبيهه في كل مرة`;
+      case "cs":
+        return `model dál volal nástroje, které mu nebyly nabídnuty, i když na to byl pokaždé upozorněn`;
+      case "de":
+        return `das Modell hat weiter Werkzeuge aufgerufen, die ihm nicht angeboten wurden, obwohl es jedes Mal darauf hingewiesen wurde`;
+      case "es":
+        return `el modelo siguió llamando a herramientas que no se le ofrecieron, aunque se le avisó cada vez`;
+      case "fr":
+        return `le modèle a continué d’appeler des outils qui ne lui étaient pas proposés, malgré un rappel à chaque fois`;
+      case "ja":
+        return `モデルが、毎回知らされたにもかかわらず、提供されていないツールを呼び出し続けました`;
+      case "ko":
+        return `매번 알려 줬는데도 모델이 제공되지 않은 도구를 계속 호출했습니다`;
+      case "pl":
+        return `model wciąż wywoływał narzędzia, których mu nie udostępniono, mimo że za każdym razem był o tym informowany`;
+      case "pt-BR":
+        return `o modelo continuou chamando ferramentas que não lhe foram oferecidas, mesmo avisado a cada vez`;
+      case "ru":
+        return `модель продолжала вызывать инструменты, которые ей не предлагали, хотя каждый раз получала об этом сообщение`;
+      case "vi":
+        return `mô hình cứ gọi những công cụ không được cung cấp, dù lần nào cũng được báo`;
+      case "zh-Hans":
+        return `模型一直调用未提供给它的工具，尽管每次都已告知`;
+      case "zh-Hant":
+        return `模型一直呼叫未提供給它的工具，儘管每次都已告知`;
+      case "en-XA":
+        return `[ţĥé ɱöðéļ ķéþţ çáļļîñĝ ţööļš îţ ŵáš ñöţ öƒƒéŕéð, áƒţéŕ ƀéîñĝ ţöļð éáçĥ ţîɱé ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮the model kept calling tools it was not offered, after being told each time‬`;
+    }
+    return `the model kept calling tools it was not offered, after being told each time`;
+  }
+  function feedReplyToolResults() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `استدعاء أداة في هذه المحادثة ليست له نتيجة مطابقة، لذا لا يستطيع Infinitary إرسال المحادثة`;
+      case "cs":
+        return `volání nástroje v této konverzaci nemá odpovídající výsledek, takže Infinitary nemůže konverzaci odeslat`;
+      case "de":
+        return `ein Werkzeugaufruf in dieser Unterhaltung hat kein passendes Ergebnis, deshalb kann Infinitary die Unterhaltung nicht senden`;
+      case "es":
+        return `una llamada a herramienta de esta conversación no tiene su resultado, así que Infinitary no puede enviar la conversación`;
+      case "fr":
+        return `un appel d’outil de cette conversation n’a pas de résultat correspondant, donc Infinitary ne peut pas envoyer la conversation`;
+      case "ja":
+        return `この会話のツール呼び出しに対応する結果がないため、Infinitary は会話を送信できません`;
+      case "ko":
+        return `이 대화의 도구 호출에 맞는 결과가 없어 Infinitary가 대화를 보낼 수 없습니다`;
+      case "pl":
+        return `wywołanie narzędzia w tej rozmowie nie ma pasującego wyniku, więc Infinitary nie może wysłać rozmowy`;
+      case "pt-BR":
+        return `uma chamada de ferramenta desta conversa não tem o resultado correspondente, então o Infinitary não pode enviar a conversa`;
+      case "ru":
+        return `у вызова инструмента в этом разговоре нет соответствующего результата, поэтому Infinitary не может отправить разговор`;
+      case "vi":
+        return `một lệnh gọi công cụ trong cuộc trò chuyện này không có kết quả tương ứng, nên Infinitary không thể gửi cuộc trò chuyện`;
+      case "zh-Hans":
+        return `此对话中有一次工具调用没有对应的结果，因此 Infinitary 无法发送该对话`;
+      case "zh-Hant":
+        return `此對話中有一次工具呼叫沒有對應的結果，因此 Infinitary 無法傳送該對話`;
+      case "en-XA":
+        return `[á ţööļ çáļļ îñ ţĥîš çöñṽéŕšáţîöñ ĥáš ñö ɱáţçĥîñĝ ŕéšûļţ, šö Îñƒîñîţáŕý çáññöţ šéñð ţĥé çöñṽéŕšáţîöñ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮a tool call in this conversation has no matching result, so Infinitary cannot send the conversation‬`;
+    }
+    return `a tool call in this conversation has no matching result, so Infinitary cannot send the conversation`;
   }
   function feedReported(input) {
     const summary = input.summary;
@@ -363725,6 +364182,7 @@ var PhoneCardCatalog = (function(exports) {
     cardFirstmateRefusedMove,
     cardFirstmateRefusedNoOther,
     cardFirstmateRefusedStopped,
+    cardFirstmateReplyRefusedStopped,
     cardGateStripHeading,
     cardGateStripNote,
     cardGotIt,
@@ -365456,6 +365914,7 @@ var PhoneCardCatalog = (function(exports) {
     feedFileSettingsCleared,
     feedFileSettingsWaiting,
     feedFinished,
+    feedFirstMateConversationUnsendable,
     feedFirstMateMovedKeptConversation,
     feedFirstMateMovedNewConversation,
     feedFirstMateProblem,
@@ -365522,6 +365981,17 @@ var PhoneCardCatalog = (function(exports) {
     feedReleased,
     feedRemembered,
     feedRepairsCapped,
+    feedReplyCallIdCharacters,
+    feedReplyCallIdEmpty,
+    feedReplyCallIdLong,
+    feedReplyCallIdReused,
+    feedReplyEmpty,
+    feedReplySecretEcho,
+    feedReplyToolNameCharacters,
+    feedReplyToolNameEmpty,
+    feedReplyToolNameLong,
+    feedReplyToolNotOffered,
+    feedReplyToolResults,
     feedReported,
     feedReportedBare,
     feedRepositoryMoved,
@@ -373181,6 +373651,7 @@ var PhoneCardCatalog = (function(exports) {
     "cardFirstmateRefusedMove": ["model"],
     "cardFirstmateRefusedNoOther": [],
     "cardFirstmateRefusedStopped": ["model", "provider"],
+    "cardFirstmateReplyRefusedStopped": ["model", "problem"],
     "cardGateStripHeading": ["label"],
     "cardGateStripNote": [],
     "cardGotIt": [],
@@ -374912,6 +375383,7 @@ var PhoneCardCatalog = (function(exports) {
     "feedFileSettingsCleared": ["commit", "name"],
     "feedFileSettingsWaiting": ["commit", "name"],
     "feedFinished": [],
+    "feedFirstMateConversationUnsendable": [],
     "feedFirstMateMovedKeptConversation": ["model", "provider"],
     "feedFirstMateMovedNewConversation": ["model", "provider"],
     "feedFirstMateProblem": ["problem"],
@@ -374978,6 +375450,17 @@ var PhoneCardCatalog = (function(exports) {
     "feedReleased": [],
     "feedRemembered": ["text"],
     "feedRepairsCapped": ["rounds"],
+    "feedReplyCallIdCharacters": [],
+    "feedReplyCallIdEmpty": [],
+    "feedReplyCallIdLong": [],
+    "feedReplyCallIdReused": [],
+    "feedReplyEmpty": [],
+    "feedReplySecretEcho": [],
+    "feedReplyToolNameCharacters": [],
+    "feedReplyToolNameEmpty": [],
+    "feedReplyToolNameLong": [],
+    "feedReplyToolNotOffered": [],
+    "feedReplyToolResults": [],
     "feedReported": ["summary"],
     "feedReportedBare": [],
     "feedRepositoryMoved": ["repository"],
@@ -382642,6 +383125,7 @@ var PhoneCardCatalog = (function(exports) {
     cardFirstmateRefusedMove,
     cardFirstmateRefusedNoOther,
     cardFirstmateRefusedStopped,
+    cardFirstmateReplyRefusedStopped,
     cardGateStripHeading,
     cardGateStripNote,
     cardGotIt,
@@ -384373,6 +384857,7 @@ var PhoneCardCatalog = (function(exports) {
     feedFileSettingsCleared,
     feedFileSettingsWaiting,
     feedFinished,
+    feedFirstMateConversationUnsendable,
     feedFirstMateMovedKeptConversation,
     feedFirstMateMovedNewConversation,
     feedFirstMateProblem,
@@ -384439,6 +384924,17 @@ var PhoneCardCatalog = (function(exports) {
     feedReleased,
     feedRemembered,
     feedRepairsCapped,
+    feedReplyCallIdCharacters,
+    feedReplyCallIdEmpty,
+    feedReplyCallIdLong,
+    feedReplyCallIdReused,
+    feedReplyEmpty,
+    feedReplySecretEcho,
+    feedReplyToolNameCharacters,
+    feedReplyToolNameEmpty,
+    feedReplyToolNameLong,
+    feedReplyToolNotOffered,
+    feedReplyToolResults,
     feedReported,
     feedReportedBare,
     feedRepositoryMoved,

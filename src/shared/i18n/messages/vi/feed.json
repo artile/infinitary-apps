@@ -160,6 +160,7 @@
   "feedFileSettingsCleared": "Dự án {name} · tệp .infinitary/settings.json tại {commit} hiện không đặt mục nào, nên cài đặt đã lưu của dự án được áp dụng lại.",
   "feedFileSettingsWaiting": "Dự án {name} · tệp .infinitary/settings.json đã thay đổi tại {commit} trong một thay đổi bạn chưa gộp. Hãy áp dụng trong Cài đặt → Dự án.",
   "feedFinished": "Đã hoàn tất",
+  "feedFirstMateConversationUnsendable": "Không thể gửi cuộc trò chuyện của thuyền phó nữa, nên nó tiếp tục trong một cuộc trò chuyện mới.",
   "feedFirstMateMovedKeptConversation": "Thuyền phó của bạn đã chuyển sang {provider} ({model}); cuộc trò chuyện vẫn được giữ nguyên.",
   "feedFirstMateMovedNewConversation": "Thuyền phó của bạn đã chuyển sang {provider} ({model}); nó sẽ bắt đầu một cuộc trò chuyện mới tại đó.",
   "feedFirstMateProblem": "Thuyền phó · sự cố: {problem}",

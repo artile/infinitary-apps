@@ -168,6 +168,7 @@
   "feedFileSettingsCleared": "Proyecto {name} · su .infinitary/settings.json en {commit} ya no establece nada, así que vuelven a aplicarse los ajustes guardados del proyecto.",
   "feedFileSettingsWaiting": "Proyecto {name} · su .infinitary/settings.json cambió en {commit} en un cambio que no fusionaste. Aplícalo en Configuración → Proyectos.",
   "feedFinished": "Terminada",
+  "feedFirstMateConversationUnsendable": "La conversación de tu primer oficial ya no se puede enviar, así que sigue en una nueva conversación.",
   "feedFirstMateMovedKeptConversation": "Tu primer oficial pasó a {provider} ({model}); conserva su conversación.",
   "feedFirstMateMovedNewConversation": "Tu primer oficial pasó a {provider} ({model}); comienza una nueva conversación allí.",
   "feedFirstMateProblem": "Primer oficial · problema: {problem}",

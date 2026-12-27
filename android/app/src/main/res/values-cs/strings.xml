@@ -3248,6 +3248,7 @@
     <string name="feedFileSettingsCleared">Projekt %2$s · jeho soubor .infinitary/settings.json v commitu %1$s teď nic nenastavuje, takže znovu platí vlastní uložené nastavení projektu.</string>
     <string name="feedFileSettingsWaiting">Projekt %2$s · jeho soubor .infinitary/settings.json se změnil v commitu %1$s, ve změně sloučené bez vás. Použijte ho v Nastavení → Projekty.</string>
     <string name="feedFinished">Dokončeno</string>
+    <string name="feedFirstMateConversationUnsendable">Konverzaci vašeho prvního důstojníka už nelze odeslat, takže pokračuje v nové konverzaci.</string>
     <string name="feedFirstMateMovedKeptConversation">Váš první důstojník přešel na poskytovatele %2$s (%1$s); svou konverzaci si ponechává.</string>
     <string name="feedFirstMateMovedNewConversation">Váš první důstojník přešel na poskytovatele %2$s (%1$s); začíná tam novou konverzaci.</string>
     <string name="feedFirstMateProblem">První důstojník · problém: %1$s</string>

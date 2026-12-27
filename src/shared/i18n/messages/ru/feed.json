@@ -172,6 +172,7 @@
   "feedFileSettingsCleared": "Проект {name} · его .infinitary/settings.json на коммите {commit} теперь ничего не задаёт, поэтому снова действуют настройки, сохранённые для проекта.",
   "feedFileSettingsWaiting": "Проект {name} · его .infinitary/settings.json изменился на коммите {commit} в изменении, которое вы не сливали. Примените его в разделе Настройки → Проекты.",
   "feedFinished": "Завершена",
+  "feedFirstMateConversationUnsendable": "Разговор старпома больше нельзя отправить, поэтому он продолжает в новом разговоре.",
   "feedFirstMateMovedKeptConversation": "Старпом перешёл на {provider} ({model}); его разговор сохраняется.",
   "feedFirstMateMovedNewConversation": "Старпом перешёл на {provider} ({model}); там он начнёт новый разговор.",
   "feedFirstMateProblem": "Старпом · проблема: {problem}",
