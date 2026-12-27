@@ -1161,7 +1161,14 @@ export class TaskBrowsers {
     }
     const current = () => !cancelled() && options.stillOpening?.() !== false;
     const page = current()
-      ? await this.openPageIn(taskId, browser, first, options.kept === true, cancelled)
+      ? await this.openPageIn(
+          taskId,
+          browser,
+          first,
+          options.kept === true,
+          { ...browser.size },
+          cancelled,
+        )
       : undefined;
     if (!page || "refused" in page || !current()) {
       if (page && !("refused" in page)) page.close();
@@ -1239,6 +1246,7 @@ export class TaskBrowsers {
     browser: Browser,
     entry: PageEntry,
     kept: boolean,
+    viewport: HostBrowserViewport,
     cancelled = this.policyCancellation(),
   ): Promise<HostBrowserPage | ReturnType<typeof browserPolicyRefusal> | undefined> {
     if (cancelled()) return browserPolicyRefusal();
@@ -1258,7 +1266,7 @@ export class TaskBrowsers {
       // opened, at most UNSIGNED_INSTALL_MS (docs/architecture.md §1).
       closeUnsigned = installedOnly ? guard.admitUnsigned?.(UNSIGNED_INSTALL_MS) : undefined;
       const page = await this.options.host.open({
-        viewport: { ...browser.size },
+        viewport,
         proxy: {
           host: guard.host,
           port: guard.port,
@@ -1379,7 +1387,8 @@ export class TaskBrowsers {
     url: string,
   ): Promise<HostLoadOutcome | undefined> {
     const entry = this.newEntry(taskId);
-    const page = await this.openPageIn(taskId, browser, entry, kept);
+    const viewport = { ...browser.size };
+    const page = await this.openPageIn(taskId, browser, entry, kept, viewport);
     if (!page || "refused" in page) return undefined;
     if (this.browsers.get(taskId) !== browser) {
       page.close();
@@ -1391,6 +1400,10 @@ export class TaskBrowsers {
     const before = browser.pages;
     browser.pages = [entry];
     browser.current = entry;
+    // A resize while it opened went to the pages it replaces; this one follows.
+    if (!sameSize(viewport, browser.size)) {
+      void page.resize({ ...browser.size }).catch(() => undefined);
+    }
     browser.firstUrl = url;
     if (kept) browser.kept = true;
     else {

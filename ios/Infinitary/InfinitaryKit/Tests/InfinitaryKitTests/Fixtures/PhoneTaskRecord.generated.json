@@ -10269,6 +10269,10 @@
         {
           "kind": "crewmate",
           "label": "Crewmate"
+        },
+        {
+          "kind": "browser",
+          "label": "Browser"
         }
       ],
       "files": {
