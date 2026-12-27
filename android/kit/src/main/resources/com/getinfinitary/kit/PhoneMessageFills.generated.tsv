@@ -2762,6 +2762,7 @@ feedFirstMateProblem	problem
 feedFirstMateRenewedInstructions	model,provider	
 feedFirstMateSaid	text	
 feedFirstMateSet	text	
+feedFirstmateInterrupted		
 feedFirstmateStepFiled	change	
 feedFirstmateStepFiledWhy	change,why	
 feedFirstmateWaitedOnCommand	command	
@@ -10013,6 +10014,7 @@ shellGateWhere
 shellKeyReminderHint		
 shellKeyReminderNotTyping		
 shellLastTurnFromCommand	command	
+shellLastTurnInterrupted		
 shellLastTurnPictureOnly		
 shellLastTurnRevert		
 shellLastTurnReverted		

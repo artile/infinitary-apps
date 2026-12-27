@@ -2655,6 +2655,7 @@
 "feedFirstMateRenewedInstructions" = "Pokyny vašeho prvního důstojníka se změnily, takže pokračuje v nové konverzaci u poskytovatele %2$@ (%1$@).";
 "feedFirstMateSaid" = "První důstojník: %1$@";
 "feedFirstMateSet" = "První důstojník · %1$@";
+"feedFirstmateInterrupted" = "Přerušili jste svého prvního důstojníka.";
 "feedFirstmateStepFiled" = "Zařazeno pro vašeho prvního důstojníka po sloučení změny %1$@, jak uváděla její karta sloučení";
 "feedFirstmateStepFiledWhy" = "Zařazeno pro vašeho prvního důstojníka po sloučení změny %1$@, jak uváděla její karta sloučení: %2$@";
 "feedFirstmateWaitedOnCommand" = "váš první důstojník to zkusí znovu sám – příkaz aplikace %1$@ neodpověděl včas";
@@ -9679,6 +9680,7 @@
 "shellKeyReminderHint" = "stiskněte ji jednou a tento tip zmizí";
 "shellKeyReminderNotTyping" = "když nepíšete";
 "shellLastTurnFromCommand" = "Z příkazu %1$@";
+"shellLastTurnInterrupted" = "Přerušeno";
 "shellLastTurnPictureOnly" = "Obrázek";
 "shellLastTurnRevert" = "Vzít zpět poslední zprávu";
 "shellLastTurnReverted" = "Vzato zpět";

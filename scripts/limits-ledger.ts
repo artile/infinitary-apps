@@ -928,6 +928,11 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     FIRSTMATE_MAX_MODEL_TURNS: physical("the turn ends saying it stopped after 40 model requests"),
     CLASSIFIER_MAX_OUTPUT_TOKENS: physical("a cut-short answer is still read for its option word"),
   },
+  "src/core/orchestrator/seatOpening.ts": {
+    OPENING_LIMIT_MS: outside(
+      "a conversation takes seconds to open, and one that never answered held every later message; the opening ends, the message waits on the lane, and the failure card offers Retry",
+    ),
+  },
   "src/core/orchestrator/workflowEvidence.ts": {
     SHORT_READ_MAX_CHARS: physical("jobs past it are left out; the answer counts how many"),
   },

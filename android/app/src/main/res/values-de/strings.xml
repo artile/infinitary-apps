@@ -3090,6 +3090,7 @@
     <string name="feedFirstMateRenewedInstructions">Die Anweisungen deines ersten Offiziers haben sich geändert, daher macht er in einer neuen Unterhaltung auf %2$s (%1$s) weiter.</string>
     <string name="feedFirstMateSaid">Erster Offizier: %1$s</string>
     <string name="feedFirstMateSet">Erster Offizier · %1$s</string>
+    <string name="feedFirstmateInterrupted">Du hast deinen ersten Offizier unterbrochen.</string>
     <string name="feedFirstmateStepFiled">Für deinen ersten Offizier angelegt, als %1$s zusammengeführt wurde, wie seine Karte zum Zusammenführen es aufführte</string>
     <string name="feedFirstmateStepFiledWhy">Für deinen ersten Offizier angelegt, als %1$s zusammengeführt wurde, wie seine Karte zum Zusammenführen es aufführte: %2$s</string>
     <string name="feedFirstmateWaitedOnCommand">dein erster Offizier versucht es von selbst erneut – der App-Befehl %1$s hat nicht rechtzeitig geantwortet</string>
@@ -11022,6 +11023,7 @@
     <string name="shellKeyReminderHint">einmal drücken, dann endet dieser Hinweis</string>
     <string name="shellKeyReminderNotTyping">außer beim Tippen</string>
     <string name="shellLastTurnFromCommand">Von %1$s</string>
+    <string name="shellLastTurnInterrupted">Unterbrochen</string>
     <string name="shellLastTurnPictureOnly">Ein Bild</string>
     <string name="shellLastTurnRevert">Deine letzte Nachricht zurücknehmen</string>
     <string name="shellLastTurnReverted">Zurückgenommen</string>

@@ -3198,6 +3198,7 @@
     <string name="feedFirstMateRenewedInstructions">As instruções do seu imediato mudaram, então ele continua em uma nova conversa em %2$s (%1$s).</string>
     <string name="feedFirstMateSaid">Imediato: %1$s</string>
     <string name="feedFirstMateSet">Imediato · %1$s</string>
+    <string name="feedFirstmateInterrupted">Você interrompeu seu imediato.</string>
     <string name="feedFirstmateStepFiled">Registrada para seu imediato quando %1$s foi mesclada, como o cartão de mesclagem listava</string>
     <string name="feedFirstmateStepFiledWhy">Registrada para seu imediato quando %1$s foi mesclada, como o cartão de mesclagem listava: %2$s</string>
     <string name="feedFirstmateWaitedOnCommand">seu imediato vai tentar de novo sozinho - o comando do app %1$s não respondeu a tempo</string>
@@ -11357,6 +11358,7 @@
     <string name="shellKeyReminderHint">pressione uma vez e isto para</string>
     <string name="shellKeyReminderNotTyping">quando não estiver digitando</string>
     <string name="shellLastTurnFromCommand">De %1$s</string>
+    <string name="shellLastTurnInterrupted">Interrompida</string>
     <string name="shellLastTurnPictureOnly">Uma imagem</string>
     <string name="shellLastTurnRevert">Reverter sua última mensagem</string>
     <string name="shellLastTurnReverted">Revertida</string>

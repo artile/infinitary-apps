@@ -2982,6 +2982,7 @@
     <string name="feedFirstMateRenewedInstructions">일등항해사의 지침이 바뀌어 %2$s (%1$s)에서 새 대화로 이어가요.</string>
     <string name="feedFirstMateSaid">일등항해사: %1$s</string>
     <string name="feedFirstMateSet">일등항해사 · %1$s</string>
+    <string name="feedFirstmateInterrupted">일등항해사를 중간에 멈췄어요.</string>
     <string name="feedFirstmateStepFiled">%1$s 병합 때 병합 카드에 적힌 대로 일등항해사의 일로 등록함</string>
     <string name="feedFirstmateStepFiledWhy">%1$s 병합 때 병합 카드에 적힌 대로 일등항해사의 일로 등록함: %2$s</string>
     <string name="feedFirstmateWaitedOnCommand">일등항해사가 알아서 다시 시도해요. 앱 명령 %1$s이(가) 제때 응답하지 않았어요</string>
@@ -10687,6 +10688,7 @@
     <string name="shellKeyReminderHint">한 번 누르면 더 이상 보이지 않아요</string>
     <string name="shellKeyReminderNotTyping">입력 중이 아닐 때</string>
     <string name="shellLastTurnFromCommand">%1$s에서</string>
+    <string name="shellLastTurnInterrupted">중간에 멈춤</string>
     <string name="shellLastTurnPictureOnly">사진</string>
     <string name="shellLastTurnRevert">마지막 메시지 되돌리기</string>
     <string name="shellLastTurnReverted">되돌림</string>

@@ -2655,6 +2655,7 @@
 "feedFirstMateRenewedInstructions" = "일등항해사의 지침이 바뀌어 %2$@ (%1$@)에서 새 대화로 이어가요.";
 "feedFirstMateSaid" = "일등항해사: %1$@";
 "feedFirstMateSet" = "일등항해사 · %1$@";
+"feedFirstmateInterrupted" = "일등항해사를 중간에 멈췄어요.";
 "feedFirstmateStepFiled" = "%1$@ 병합 때 병합 카드에 적힌 대로 일등항해사의 일로 등록함";
 "feedFirstmateStepFiledWhy" = "%1$@ 병합 때 병합 카드에 적힌 대로 일등항해사의 일로 등록함: %2$@";
 "feedFirstmateWaitedOnCommand" = "일등항해사가 알아서 다시 시도해요. 앱 명령 %1$@이(가) 제때 응답하지 않았어요";
@@ -9681,6 +9682,7 @@
 "shellKeyReminderHint" = "한 번 누르면 더 이상 보이지 않아요";
 "shellKeyReminderNotTyping" = "입력 중이 아닐 때";
 "shellLastTurnFromCommand" = "%1$@에서";
+"shellLastTurnInterrupted" = "중간에 멈춤";
 "shellLastTurnPictureOnly" = "사진";
 "shellLastTurnRevert" = "마지막 메시지 되돌리기";
 "shellLastTurnReverted" = "되돌림";

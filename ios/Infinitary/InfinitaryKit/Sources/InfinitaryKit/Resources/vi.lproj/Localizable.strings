@@ -2655,6 +2655,7 @@
 "feedFirstMateRenewedInstructions" = "Hướng dẫn của thuyền phó đã thay đổi, nên nó tiếp tục trong một cuộc trò chuyện mới trên %2$@ (%1$@).";
 "feedFirstMateSaid" = "Thuyền phó: %1$@";
 "feedFirstMateSet" = "Thuyền phó · %1$@";
+"feedFirstmateInterrupted" = "Bạn đã ngắt thuyền phó của mình.";
 "feedFirstmateStepFiled" = "Đã chuyển cho thuyền phó của bạn khi %1$@ được gộp, đúng như thẻ gộp đã liệt kê";
 "feedFirstmateStepFiledWhy" = "Đã chuyển cho thuyền phó của bạn khi %1$@ được gộp, đúng như thẻ gộp đã liệt kê: %2$@";
 "feedFirstmateWaitedOnCommand" = "thuyền phó của bạn sẽ tự thử lại - lệnh %1$@ của ứng dụng không trả lời kịp";
@@ -9679,6 +9680,7 @@
 "shellKeyReminderHint" = "nhấn một lần để ẩn gợi ý này";
 "shellKeyReminderNotTyping" = "khi không gõ chữ";
 "shellLastTurnFromCommand" = "Từ %1$@";
+"shellLastTurnInterrupted" = "Đã ngắt";
 "shellLastTurnPictureOnly" = "Một ảnh";
 "shellLastTurnRevert" = "Hoàn tác tin nhắn gần nhất của bạn";
 "shellLastTurnReverted" = "Đã hoàn tác";

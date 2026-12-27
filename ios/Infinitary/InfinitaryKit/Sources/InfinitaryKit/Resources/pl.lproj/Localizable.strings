@@ -2655,6 +2655,7 @@
 "feedFirstMateRenewedInstructions" = "Instrukcje twojego pierwszego oficera się zmieniły, więc kontynuuje w nowej rozmowie na %2$@ (%1$@).";
 "feedFirstMateSaid" = "Pierwszy oficer: %1$@";
 "feedFirstMateSet" = "Pierwszy oficer · %1$@";
+"feedFirstmateInterrupted" = "Przerwano pracę twojego pierwszego oficera.";
 "feedFirstmateStepFiled" = "Dodano dla twojego pierwszego oficera po scaleniu zmiany %1$@, zgodnie z jej kartą scalenia";
 "feedFirstmateStepFiledWhy" = "Dodano dla twojego pierwszego oficera po scaleniu zmiany %1$@, zgodnie z jej kartą scalenia: %2$@";
 "feedFirstmateWaitedOnCommand" = "twój pierwszy oficer sam spróbuje ponownie – polecenie aplikacji %1$@ nie odpowiedziało na czas";
@@ -9679,6 +9680,7 @@
 "shellKeyReminderHint" = "naciśnij go raz, a to zniknie";
 "shellKeyReminderNotTyping" = "gdy nie piszesz";
 "shellLastTurnFromCommand" = "Z polecenia %1$@";
+"shellLastTurnInterrupted" = "Przerwano";
 "shellLastTurnPictureOnly" = "Obraz";
 "shellLastTurnRevert" = "Cofnij swoją ostatnią wiadomość";
 "shellLastTurnReverted" = "Cofnięto";

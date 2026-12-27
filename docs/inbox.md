@@ -337,6 +337,25 @@ It stays due one grace after its cut attempt began, so the next launch's sweep d
   A cut never spends a try, so a quit can come as often as it likes; the three tries still bound every refusal.
   A turn that itself takes the app down, such as one that runs it out of memory, is replayed once, then held ("A turn the app stops under twice", below).
 
+## A turn the captain interrupted
+
+A first mate's turn the captain interrupted (`docs/firstmate-runaway-hardening.md`, "The person's stop") settles its rows in one transaction (`FirstmateStop.close`):
+
+- Each captain's message the turn was on,
+  or had read as a steer,
+  is set aside with what ran marked on its row (`InboxStore.holdBack`,
+  `interrupted` on `captain-turn`),
+  so no drain serves it,
+  before or after a restart.
+  Its reply line is the typed `interrupted` one, and its message stays open.
+- `FirstmateStop.tryAgain` puts it back in its own place (`InboxStore.putBack`) and tells the turn that serves it about the interrupt; a second press finds nothing to put back.
+- A message sent into the turn that it never read, and every other row it was serving, is due at once with its attempt given back.
+
+The stopped command's late answer does not take a message set aside this way up again:
+it is an ordinary wake,
+which neither reads nor judges that message (`AnswerDeliveryCheck.waitingOn`).
+Such a message does not keep another message's answer waiting (`AnswerDeliveryCheck.laneEmpty`), and one the captain takes back leaves the lane as any other does.
+
 ## A turn the app stops under twice
 
 A crewmate turn can be what takes the app down, such as one that runs the computer out of memory, and since a cut never spends a try, every launch would run that turn again (INF-9988, part 6).
@@ -432,11 +451,14 @@ The rule is `src/core/orchestrator/routineWakes.ts`; `FirstmateLane` reads it fo
 - **A card click keeps its turn alone.**
   A closing choice on a card is its own captain turn, so no report borrows its authority; the reports it left go by their own times.
   So is an answer a captain's message still waits on (`docs/task-capture.md`, "Waiting for an answer"): it goes at once and alone.
+  Only the line saying why the first mate's last turn stopped (`turn-resumed`) goes with one served alone, since it is about the turn just before.
+  That line leaves the turn as it found it: the effort is the one its other rows give, and the line is no source an action could name (`tellsLastStop`).
 - **A close takes its waiting report with it.**
   Closing a task deletes the rows still waiting for it (`InboxStore.purgeTask`), as it always has, so a report whose task closes before its turn is never read.
 - **At once means at once.**
   Each row is due on its own and the earliest wins (`laneDue`), so a waiting report never moves another row's time.
   The lane reads every pending row, and a turn takes at most twenty: when more wait, both sorts have a share (`turnRows`), so neither keeps the other out.
+  The line saying why the last turn stopped is taken first, however many wait.
 - **Restarts and retries.**
   The wait is kept nowhere but in the row's age and this process's own last turn.
   A row recorded before the app opened, or one a turn took and gave back, has had its wait and goes at once.

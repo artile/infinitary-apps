@@ -3198,6 +3198,7 @@
     <string name="feedFirstMateRenewedInstructions">Les instructions de votre second ont changé ; il continue donc dans une nouvelle conversation sur %2$s (%1$s).</string>
     <string name="feedFirstMateSaid">Second : %1$s</string>
     <string name="feedFirstMateSet">Second · %1$s</string>
+    <string name="feedFirstmateInterrupted">Vous avez interrompu votre second.</string>
     <string name="feedFirstmateStepFiled">Enregistrée pour votre second quand %1$s a été fusionnée, comme sa carte de fusion l’indiquait</string>
     <string name="feedFirstmateStepFiledWhy">Enregistrée pour votre second quand %1$s a été fusionnée, comme sa carte de fusion l’indiquait : %2$s</string>
     <string name="feedFirstmateWaitedOnCommand">votre second réessaiera de lui-même – la commande de l’app %1$s n’a pas répondu à temps</string>
@@ -11357,6 +11358,7 @@
     <string name="shellKeyReminderHint">appuyez une fois et ce rappel s’arrête</string>
     <string name="shellKeyReminderNotTyping">hors saisie</string>
     <string name="shellLastTurnFromCommand">Depuis %1$s</string>
+    <string name="shellLastTurnInterrupted">Interrompu</string>
     <string name="shellLastTurnPictureOnly">Une image</string>
     <string name="shellLastTurnRevert">Annuler votre dernier message</string>
     <string name="shellLastTurnReverted">Annulé</string>

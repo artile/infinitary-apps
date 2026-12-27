@@ -1539,6 +1539,10 @@
                         "type": "boolean",
                         "const": true
                       },
+                      "interrupted": {
+                        "type": "boolean",
+                        "const": true
+                      },
                       "words": {
                         "type": "string"
                       }
@@ -1629,6 +1633,10 @@
                                 ]
                               },
                               "withdrawn": {
+                                "type": "boolean",
+                                "const": true
+                              },
+                              "interrupted": {
                                 "type": "boolean",
                                 "const": true
                               },
@@ -1771,6 +1779,10 @@
                               ]
                             },
                             "withdrawn": {
+                              "type": "boolean",
+                              "const": true
+                            },
+                            "interrupted": {
                               "type": "boolean",
                               "const": true
                             },
@@ -2267,6 +2279,10 @@
                               ]
                             },
                             "withdrawn": {
+                              "type": "boolean",
+                              "const": true
+                            },
+                            "interrupted": {
                               "type": "boolean",
                               "const": true
                             },
@@ -193668,6 +193684,10 @@
                                   "type": "boolean",
                                   "const": true
                                 },
+                                "interrupted": {
+                                  "type": "boolean",
+                                  "const": true
+                                },
                                 "askId": {
                                   "type": "string"
                                 }
@@ -201409,6 +201429,10 @@
                 "type": "string"
               },
               "withdrawn": {
+                "type": "boolean",
+                "const": true
+              },
+              "interrupted": {
                 "type": "boolean",
                 "const": true
               },

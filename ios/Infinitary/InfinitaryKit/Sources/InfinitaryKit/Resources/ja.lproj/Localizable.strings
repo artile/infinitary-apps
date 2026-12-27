@@ -2655,6 +2655,7 @@
 "feedFirstMateRenewedInstructions" = "一等航海士の指示が変わったため、%2$@ (%1$@) の新しい会話で続けます。";
 "feedFirstMateSaid" = "一等航海士：%1$@";
 "feedFirstMateSet" = "一等航海士 · %1$@";
+"feedFirstmateInterrupted" = "一等航海士を中断しました。";
 "feedFirstmateStepFiled" = "%1$@ のマージ時に、マージカードの記載どおり一等航海士の作業として登録";
 "feedFirstmateStepFiledWhy" = "%1$@ のマージ時に、マージカードの記載どおり一等航海士の作業として登録: %2$@";
 "feedFirstmateWaitedOnCommand" = "一等航海士が自動でもう一度試します - アプリのコマンド %1$@ が時間内に応答しませんでした";
@@ -9679,6 +9680,7 @@
 "shellKeyReminderHint" = "一度押すとこの表示は出なくなります";
 "shellKeyReminderNotTyping" = "入力中以外";
 "shellLastTurnFromCommand" = "%1$@ から";
+"shellLastTurnInterrupted" = "中断しました";
 "shellLastTurnPictureOnly" = "画像";
 "shellLastTurnRevert" = "最後のメッセージを取り消す";
 "shellLastTurnReverted" = "取り消し済み";

@@ -2768,6 +2768,7 @@ public enum PhoneMessages {
     public static func `feedFirstMateRenewedInstructions`(`model`: String, `provider`: String) -> String { PhoneWords.format("feedFirstMateRenewedInstructions", [`model`, `provider`]) }
     public static func `feedFirstMateSaid`(`text`: String) -> String { PhoneWords.format("feedFirstMateSaid", [`text`]) }
     public static func `feedFirstMateSet`(`text`: String) -> String { PhoneWords.format("feedFirstMateSet", [`text`]) }
+    public static func `feedFirstmateInterrupted`() -> String { PhoneWords.format("feedFirstmateInterrupted", []) }
     public static func `feedFirstmateStepFiled`(`change`: String) -> String { PhoneWords.format("feedFirstmateStepFiled", [`change`]) }
     public static func `feedFirstmateStepFiledWhy`(`change`: String, `why`: String) -> String { PhoneWords.format("feedFirstmateStepFiledWhy", [`change`, `why`]) }
     public static func `feedFirstmateWaitedOnCommand`(`command`: String) -> String { PhoneWords.format("feedFirstmateWaitedOnCommand", [`command`]) }
@@ -10019,6 +10020,7 @@ public enum PhoneMessages {
     public static func `shellKeyReminderHint`() -> String { PhoneWords.format("shellKeyReminderHint", []) }
     public static func `shellKeyReminderNotTyping`() -> String { PhoneWords.format("shellKeyReminderNotTyping", []) }
     public static func `shellLastTurnFromCommand`(`command`: String) -> String { PhoneWords.format("shellLastTurnFromCommand", [`command`]) }
+    public static func `shellLastTurnInterrupted`() -> String { PhoneWords.format("shellLastTurnInterrupted", []) }
     public static func `shellLastTurnPictureOnly`() -> String { PhoneWords.format("shellLastTurnPictureOnly", []) }
     public static func `shellLastTurnRevert`() -> String { PhoneWords.format("shellLastTurnRevert", []) }
     public static func `shellLastTurnReverted`() -> String { PhoneWords.format("shellLastTurnReverted", []) }
@@ -13659,6 +13661,7 @@ extension PhoneWords {
         "feedFirstMateRenewedInstructions": ["model", "provider"],
         "feedFirstMateSaid": ["text"],
         "feedFirstMateSet": ["text"],
+        "feedFirstmateInterrupted": [],
         "feedFirstmateStepFiled": ["change"],
         "feedFirstmateStepFiledWhy": ["change", "why"],
         "feedFirstmateWaitedOnCommand": ["command"],
@@ -20910,6 +20913,7 @@ extension PhoneWords {
         "shellKeyReminderHint": [],
         "shellKeyReminderNotTyping": [],
         "shellLastTurnFromCommand": ["command"],
+        "shellLastTurnInterrupted": [],
         "shellLastTurnPictureOnly": [],
         "shellLastTurnRevert": [],
         "shellLastTurnReverted": [],

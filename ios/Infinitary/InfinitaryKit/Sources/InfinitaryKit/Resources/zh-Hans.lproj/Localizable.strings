@@ -2655,6 +2655,7 @@
 "feedFirstMateRenewedInstructions" = "你的大副的指令已更改，所以它在 %2$@ (%1$@) 上的新对话中继续。";
 "feedFirstMateSaid" = "大副：%1$@";
 "feedFirstMateSet" = "大副 · %1$@";
+"feedFirstmateInterrupted" = "你中断了大副。";
 "feedFirstmateStepFiled" = "%1$@ 合并时，按其合并卡片所列，记为大副的任务";
 "feedFirstmateStepFiledWhy" = "%1$@ 合并时，按其合并卡片所列，记为大副的任务：%2$@";
 "feedFirstmateWaitedOnCommand" = "你的大副会自动重试——应用的命令 %1$@ 没有及时响应";
@@ -9679,6 +9680,7 @@
 "shellKeyReminderHint" = "按一次后不再显示";
 "shellKeyReminderNotTyping" = "不在打字时";
 "shellLastTurnFromCommand" = "来自 %1$@";
+"shellLastTurnInterrupted" = "已中断";
 "shellLastTurnPictureOnly" = "一张图片";
 "shellLastTurnRevert" = "撤回你的上一条消息";
 "shellLastTurnReverted" = "已撤回";

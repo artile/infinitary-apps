@@ -38,7 +38,7 @@ export type SessionBackend = "pi" | "claude" | "antigravity";
 /**
  * What a backend can honestly deliver on the control plane. Steer is the
  * axis that splits the field: the Firstmate role requires native mid-turn
- * steer (steer-only turns, captain rev-5); crewmates tolerate an explicit
+ * steer (a message never cuts its turn, captain rev-5); crewmates tolerate an explicit
  * followup-queue emulation (deliver as the next turn, surfaced honestly).
  * `steer: "none"` is deliberately not representable - it is never built.
  * A role states what it needs on its spec (`needs`), and a factory refuses
@@ -674,6 +674,22 @@ export type ModelSession = {
    * that summarizes before sending implements it.
    */
   cutSummary?(failure: string): boolean;
+  /**
+   * A person's stop: the open turn, or the client's own, ends within
+   * `END_TURN_WAIT_MS` even when the backend ignores its stop, with no
+   * `turn_failed` for it. A backend that had to be let go of stays let go,
+   * so the owner opens the conversation again from its saved id. The bounds'
+   * watcher answers it for every backend (`BoundsWatcher`), so no backend
+   * implements it; an owner of an unwatched session has only `abort`.
+   */
+  endTurn?(): Promise<void>;
+  /**
+   * Lets go at once, for a turn that ignored its stop: nothing more is
+   * written to the saved conversation, `closed` resolves without waiting for
+   * what ignored the stop, and the open prompt may never settle. A backend
+   * whose `dispose` already does that leaves it out.
+   */
+  letGoNow?(): void;
   /**
    * Stops the running turn where nothing it did is lost, for an update
    * (docs/alpha.md, "Saving work before an update"): once asked, no tool call starts and none is

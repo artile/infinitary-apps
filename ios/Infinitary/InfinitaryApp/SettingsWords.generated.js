@@ -32096,6 +32096,12 @@ ${events}` : prompt;
      */
     withdrawn: literal(true).optional(),
     /**
+     * The captain interrupted the turn that was on this message, which waits
+     * for their Try again (docs/firstmate-runaway-hardening.md, "The person's
+     * stop"). `text` keeps the catalog words in English, as for `withdrawn`.
+     */
+    interrupted: literal(true).optional(),
+    /**
      * The Firstmate's closing words as it wrote them, line breaks kept, when
      * they differ from the one-line `text`: the conversation shows them
      * (docs/composer.md "The conversation"). Absent, it shows `text`.
@@ -33064,6 +33070,8 @@ ${events}` : prompt;
       words: string().optional(),
       /** Taken back before any turn read it (src/shared/lastTurn.ts). */
       withdrawn: literal(true).optional(),
+      /** Its turn was interrupted, and it waits for Try again (src/shared/lastTurn.ts). */
+      interrupted: literal(true).optional(),
       /**
        * The message the line stands beside: the newest, or one the captain
        * took back, whose undo the turn did or no turn read (docs/task-capture.md,

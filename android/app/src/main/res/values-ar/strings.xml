@@ -3522,6 +3522,7 @@
     <string name="feedFirstMateRenewedInstructions">تغيّرت تعليمات نائب القبطان، فهو يتابع في محادثة جديدة على %2$s (%1$s).</string>
     <string name="feedFirstMateSaid">نائب القبطان: %1$s</string>
     <string name="feedFirstMateSet">نائب القبطان · %1$s</string>
+    <string name="feedFirstmateInterrupted">لقد قاطعت نائب القبطان.</string>
     <string name="feedFirstmateStepFiled">سُجّلت لنائب القبطان عند دمج %1$s، كما ذكرت بطاقة الدمج</string>
     <string name="feedFirstmateStepFiledWhy">سُجّلت لنائب القبطان عند دمج %1$s، كما ذكرت بطاقة الدمج: %2$s</string>
     <string name="feedFirstmateWaitedOnCommand">سيعيد نائب القبطان المحاولة من تلقاء نفسه - لم يُجب أمر التطبيق %1$s في الوقت المحدد</string>
@@ -12362,6 +12363,7 @@
     <string name="shellKeyReminderHint">اضغطه مرة واحدة ولن يظهر هذا بعدها</string>
     <string name="shellKeyReminderNotTyping">في غير أثناء الكتابة</string>
     <string name="shellLastTurnFromCommand">من %1$s</string>
+    <string name="shellLastTurnInterrupted">تمت المقاطعة</string>
     <string name="shellLastTurnPictureOnly">صورة</string>
     <string name="shellLastTurnRevert">التراجع عن آخر رسالة لك</string>
     <string name="shellLastTurnReverted">تم التراجع</string>
