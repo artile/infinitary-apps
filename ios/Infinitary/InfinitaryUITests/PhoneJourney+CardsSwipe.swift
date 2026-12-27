@@ -460,11 +460,17 @@ extension PhoneJourney {
         if holding { words.press(forDuration: 1.2) } else { tapOnPhone(chevron) }
         let level = app.buttons[try XCTUnwrap(fixture["levelRow"] as? String)].firstMatch
         XCTAssertTrue(waitForPhonePress(level, timeout: 10), "The menu must list the computer's levels: \(app.debugDescription)")
-        if let name { picture("\(name)-menu") }
+        if let name {
+            waitForSteadyTarget(level)
+            picture("\(name)-menu")
+        }
         tapOnPhone(level)
         let model = app.buttons[try XCTUnwrap(fixture["modelRow"] as? String)].firstMatch
         XCTAssertTrue(waitForPhonePress(model, timeout: 10), "The level must list its models: \(app.debugDescription)")
-        if let name { picture("\(name)-level") }
+        if let name {
+            waitForSteadyTarget(model)
+            picture("\(name)-level")
+        }
         tapOnPhone(model)
         XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "label ENDSWITH %@", try XCTUnwrap(fixture["model"] as? String)), object: words, timeout: 10),
                        .completed, "A pick must show in the button: \(words.label)")
