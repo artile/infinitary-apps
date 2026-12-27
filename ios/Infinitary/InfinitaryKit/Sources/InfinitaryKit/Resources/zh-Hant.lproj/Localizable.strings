@@ -2883,10 +2883,12 @@
 "integrationsAskWhole" = "完整請求";
 "integrationsAsksAlwaysHereLine" = "同樣如此，之後在這些相同位置的呼叫會在任何任務中直接執行，不再詢問，直到你在設定中移除它們。";
 "integrationsClientFileNotTaken" = "此版本的 Infinitary 中，%1$@ 不接受用戶端檔案。";
+"integrationsConfirmGone" = "問題的原文已不再保留。";
 "integrationsConfirmKeeps" = "「一律」類選擇由 %1$@ 保存，而不是 Infinitary。";
 "integrationsConfirmNotNow" = "暫時不要";
 "integrationsConfirmNothingAsks" = "「%1$@」已設定為不經 Infinitary 詢問直接進行。在這裡選擇「一律」後，%2$@ 在該選擇適用的範圍內不再詢問，因此那裡不會再有任何詢問。這個選擇由 %2$@ 保存，而不是 Infinitary。";
 "integrationsConfirmSendAsks" = "只要你對「%1$@」的設定是「詢問你」，凡是你尚未以其他方式允許的，Infinitary 仍會每次詢問你。在這裡選擇「一律」會停止 %2$@ 對每一次的詢問，因此你已允許的那些將不再有任何詢問。這個選擇由 %2$@ 保存，而不是 Infinitary。";
+"integrationsConfirmShown" = "問題的原文只顯示在這張卡片上。";
 "integrationsConfirmStepLine" = "這個問題是關於 %3$@ 的，這是「%1$@」需要的一次讀取。你的點擊會回答它，然後「%1$@」繼續進行，%2$@ 可能會在下一步前再次詢問。";
 "integrationsConfirmStepTitle" = "%2$@ 在 %3$@（「%1$@」的一個步驟）前詢問你";
 "integrationsConfirmTitle" = "%2$@ 在「%1$@」前詢問你";
@@ -8042,6 +8044,7 @@
 "settingsOutsideDataDeleteButton" = "刪除";
 "settingsOutsideDataDescription" = "在 %1$@ 以及執行你工作的電腦上的每一段已儲存的對話中，把你的大副和船員讀過的 %3$@替換成一則說明。它在被讀取 %2$@ 天後也會自行刪除。";
 "settingsOutsideDataGoogleContent" = "Google 內容";
+"settingsOutsideDataOldCopies" = "舊副本（例如搬到另一台電腦後留下的內容）會一直保留，直到被移除。";
 "settingsOutsideDataXContent" = "X 內容";
 "settingsPanelsAppOnlyHides" = "應用程式內建的面板只能隱藏";
 "settingsPanelsBottom" = "下方";

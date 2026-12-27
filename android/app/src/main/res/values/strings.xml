@@ -3342,10 +3342,12 @@
     <string name="integrationsAskWhole">The whole request</string>
     <string name="integrationsAsksAlwaysHereLine">The same, and later calls in these same places run from any task without asking until you remove them in Settings.</string>
     <string name="integrationsClientFileNotTaken">%1$s takes no client file in this version of Infinitary.</string>
+    <string name="integrationsConfirmGone">The question’s own words are no longer kept.</string>
     <string name="integrationsConfirmKeeps">An Always choice is kept by %1$s, not by Infinitary.</string>
     <string name="integrationsConfirmNotNow">Not now</string>
     <string name="integrationsConfirmNothingAsks">“%1$s” is set to run with no question from Infinitary. After an Always choice here, %2$s stops asking where that choice reaches, so nothing asks before it there. %2$s keeps it, not Infinitary.</string>
     <string name="integrationsConfirmSendAsks">While your setting for “%1$s” is Asks you, Infinitary still asks you before each one you have not allowed another way. An Always choice here stops %2$s’s question on every one, so those you already allowed then go with no question. %2$s keeps it, not Infinitary.</string>
+    <string name="integrationsConfirmShown">The question’s own words show only on this card.</string>
     <string name="integrationsConfirmStepLine">This question is about %3$s, a read that “%1$s” needs. Your click answers it, then “%1$s” goes on, and %2$s may ask again before its next step.</string>
     <string name="integrationsConfirmStepTitle">%2$s asks before %3$s, a step of “%1$s”</string>
     <string name="integrationsConfirmTitle">%2$s asks before “%1$s”</string>
@@ -9209,6 +9211,7 @@
     <string name="settingsOutsideDataDeleteButton">Delete</string>
     <string name="settingsOutsideDataDescription">Replaces the %3$s your first mate and crew read with a note, in every saved conversation, on %1$s and on the computers that run your work. It also goes on its own %2$s days after it was read.</string>
     <string name="settingsOutsideDataGoogleContent">Google content</string>
+    <string name="settingsOutsideDataOldCopies">Old copies, such as what a move to another computer left behind, stay until they are removed.</string>
     <string name="settingsOutsideDataXContent">X content</string>
     <string name="settingsPanelsAppOnlyHides">The app\'s own panels can only be hidden</string>
     <string name="settingsPanelsBottom">Bottom</string>

@@ -3570,10 +3570,12 @@
     <string name="integrationsAskWhole">Celý požadavek</string>
     <string name="integrationsAsksAlwaysHereLine">Totéž a pozdější volání na stejných místech poběží z jakéhokoli úkolu bez ptaní, dokud je neodeberete v Nastavení.</string>
     <string name="integrationsClientFileNotTaken">%1$s v této verzi aplikace Infinitary nepřijímá soubor klienta.</string>
+    <string name="integrationsConfirmGone">Samotné znění otázky už není uložené.</string>
     <string name="integrationsConfirmKeeps">Volbu „Vždy“ si pamatuje %1$s, ne aplikace Infinitary.</string>
     <string name="integrationsConfirmNotNow">Teď ne</string>
     <string name="integrationsConfirmNothingAsks">Akce „%1$s“ je nastavená tak, aby běžela bez dotazu aplikace Infinitary. Po volbě „Vždy“ zde se %2$s přestane ptát tam, kam tato volba sahá, takže se tam před ní nic nezeptá. Volbu si pamatuje %2$s, ne aplikace Infinitary.</string>
     <string name="integrationsConfirmSendAsks">Dokud je u akce „%1$s“ nastaveno „Zeptá se vás“, aplikace Infinitary se vás dál ptá před každým odesláním, které není povolené jinak. Volba „Vždy“ zde zruší dotaz, který klade %2$s, u všech odeslání, takže ta už povolená pak proběhnou bez dotazu. Volbu si pamatuje %2$s, ne aplikace Infinitary.</string>
+    <string name="integrationsConfirmShown">Samotné znění otázky se zobrazuje jen na této kartě.</string>
     <string name="integrationsConfirmStepLine">Tato otázka se týká kroku %3$s, čtení, které akce „%1$s“ potřebuje. Vaším kliknutím na ni odpovíte, akce „%1$s“ pak pokračuje a %2$s se může před dalším krokem zeptat znovu.</string>
     <string name="integrationsConfirmStepTitle">%2$s se ptá před krokem %3$s, který patří k akci „%1$s“</string>
     <string name="integrationsConfirmTitle">%2$s se ptá před akcí „%1$s“</string>
@@ -9791,6 +9793,7 @@
     <string name="settingsOutsideDataDeleteButton">Smazat</string>
     <string name="settingsOutsideDataDescription">Ve všech uložených konverzacích nahradí poznámkou data, která četli váš první důstojník a posádka: %3$s. Platí to pro %1$s i pro počítače, na kterých běží vaše práce. Data se navíc smažou sama po uplynutí lhůty od přečtení (počet dní: %2$s).</string>
     <string name="settingsOutsideDataGoogleContent">obsah z Googlu</string>
+    <string name="settingsOutsideDataOldCopies">Staré kopie, například to, co zůstalo po přesunu na jiný počítač, zůstávají, dokud nebudou odebrány.</string>
     <string name="settingsOutsideDataXContent">obsah z X</string>
     <string name="settingsPanelsAppOnlyHides">Vlastní panely aplikace lze jen skrýt</string>
     <string name="settingsPanelsBottom">Dole</string>

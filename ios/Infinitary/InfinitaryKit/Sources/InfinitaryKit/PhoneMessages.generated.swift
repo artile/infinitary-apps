@@ -3002,10 +3002,12 @@ public enum PhoneMessages {
     public static func `integrationsAskWhole`() -> String { PhoneWords.format("integrationsAskWhole", []) }
     public static func `integrationsAsksAlwaysHereLine`() -> String { PhoneWords.format("integrationsAsksAlwaysHereLine", []) }
     public static func `integrationsClientFileNotTaken`(`name`: String) -> String { PhoneWords.format("integrationsClientFileNotTaken", [`name`]) }
+    public static func `integrationsConfirmGone`() -> String { PhoneWords.format("integrationsConfirmGone", []) }
     public static func `integrationsConfirmKeeps`(`asker`: String) -> String { PhoneWords.format("integrationsConfirmKeeps", [`asker`]) }
     public static func `integrationsConfirmNotNow`() -> String { PhoneWords.format("integrationsConfirmNotNow", []) }
     public static func `integrationsConfirmNothingAsks`(`action`: String, `asker`: String) -> String { PhoneWords.format("integrationsConfirmNothingAsks", [`action`, `asker`]) }
     public static func `integrationsConfirmSendAsks`(`action`: String, `asker`: String) -> String { PhoneWords.format("integrationsConfirmSendAsks", [`action`, `asker`]) }
+    public static func `integrationsConfirmShown`() -> String { PhoneWords.format("integrationsConfirmShown", []) }
     public static func `integrationsConfirmStepLine`(`action`: String, `asker`: String, `step`: String) -> String { PhoneWords.format("integrationsConfirmStepLine", [`action`, `asker`, `step`]) }
     public static func `integrationsConfirmStepTitle`(`action`: String, `asker`: String, `step`: String) -> String { PhoneWords.format("integrationsConfirmStepTitle", [`action`, `asker`, `step`]) }
     public static func `integrationsConfirmTitle`(`action`: String, `asker`: String) -> String { PhoneWords.format("integrationsConfirmTitle", [`action`, `asker`]) }
@@ -8338,6 +8340,7 @@ public enum PhoneMessages {
     public static func `settingsOutsideDataDeleteButton`() -> String { PhoneWords.format("settingsOutsideDataDeleteButton", []) }
     public static func `settingsOutsideDataDescription`(`computer`: String, `days`: String, `what`: String) -> String { PhoneWords.format("settingsOutsideDataDescription", [`computer`, `days`, `what`]) }
     public static func `settingsOutsideDataGoogleContent`() -> String { PhoneWords.format("settingsOutsideDataGoogleContent", []) }
+    public static func `settingsOutsideDataOldCopies`() -> String { PhoneWords.format("settingsOutsideDataOldCopies", []) }
     public static func `settingsOutsideDataXContent`() -> String { PhoneWords.format("settingsOutsideDataXContent", []) }
     public static func `settingsPanelsAppOnlyHides`() -> String { PhoneWords.format("settingsPanelsAppOnlyHides", []) }
     public static func `settingsPanelsBottom`() -> String { PhoneWords.format("settingsPanelsBottom", []) }
@@ -13888,10 +13891,12 @@ extension PhoneWords {
         "integrationsAskWhole": [],
         "integrationsAsksAlwaysHereLine": [],
         "integrationsClientFileNotTaken": ["name"],
+        "integrationsConfirmGone": [],
         "integrationsConfirmKeeps": ["asker"],
         "integrationsConfirmNotNow": [],
         "integrationsConfirmNothingAsks": ["action", "asker"],
         "integrationsConfirmSendAsks": ["action", "asker"],
+        "integrationsConfirmShown": [],
         "integrationsConfirmStepLine": ["action", "asker", "step"],
         "integrationsConfirmStepTitle": ["action", "asker", "step"],
         "integrationsConfirmTitle": ["action", "asker"],
@@ -19224,6 +19229,7 @@ extension PhoneWords {
         "settingsOutsideDataDeleteButton": [],
         "settingsOutsideDataDescription": ["computer", "days", "what"],
         "settingsOutsideDataGoogleContent": [],
+        "settingsOutsideDataOldCopies": [],
         "settingsOutsideDataXContent": [],
         "settingsPanelsAppOnlyHides": [],
         "settingsPanelsBottom": [],

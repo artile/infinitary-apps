@@ -2883,10 +2883,12 @@
 "integrationsAskWhole" = "La requête complète";
 "integrationsAsksAlwaysHereLine" = "La même chose, et les appels suivants dans ces mêmes endroits s’exécutent depuis n’importe quelle tâche sans demander, jusqu’à leur retrait dans les Réglages.";
 "integrationsClientFileNotTaken" = "%1$@ n’accepte pas de fichier de client dans cette version d’Infinitary.";
+"integrationsConfirmGone" = "Le texte de la question n’est plus conservé.";
 "integrationsConfirmKeeps" = "Un choix « toujours » est gardé par %1$@, pas par Infinitary.";
 "integrationsConfirmNotNow" = "Pas maintenant";
 "integrationsConfirmNothingAsks" = "« %1$@ » est réglée pour s’exécuter sans question d’Infinitary. Après un choix « toujours » ici, %2$@ ne demande plus là où ce choix s’applique : rien ne demande alors avant. %2$@ le garde, pas Infinitary.";
 "integrationsConfirmSendAsks" = "Tant que votre réglage pour « %1$@ » est « Vous demande », Infinitary vous demande toujours avant chacun que vous n’avez pas déjà autorisé autrement. Un choix « toujours » ici arrête la question de %2$@ pour chacun : ceux déjà autorisés partent alors sans question. %2$@ le garde, pas Infinitary.";
+"integrationsConfirmShown" = "Le texte de la question ne s’affiche que sur cette carte.";
 "integrationsConfirmStepLine" = "Cette question porte sur %3$@, une lecture dont « %1$@ » a besoin. Votre clic y répond, puis « %1$@ » continue, et %2$@ peut redemander avant son étape suivante.";
 "integrationsConfirmStepTitle" = "%2$@ demande avant %3$@, une étape de « %1$@ »";
 "integrationsConfirmTitle" = "%2$@ demande avant « %1$@ »";
@@ -8042,6 +8044,7 @@
 "settingsOutsideDataDeleteButton" = "Supprimer";
 "settingsOutsideDataDescription" = "Remplace par une note le %3$@ que votre second et votre équipage ont lu, dans chaque conversation enregistrée, sur %1$@ et sur les ordinateurs qui exécutent votre travail. Il disparaît aussi de lui-même %2$@ jours après avoir été lu.";
 "settingsOutsideDataGoogleContent" = "contenu Google";
+"settingsOutsideDataOldCopies" = "Les anciennes copies, comme ce qu’un déplacement vers un autre ordinateur a laissé, restent jusqu’à ce qu’elles soient retirées.";
 "settingsOutsideDataXContent" = "contenu X";
 "settingsPanelsAppOnlyHides" = "Les panneaux de l’app ne peuvent qu’être masqués";
 "settingsPanelsBottom" = "Bas";

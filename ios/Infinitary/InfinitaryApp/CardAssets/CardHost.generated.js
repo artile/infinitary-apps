@@ -21013,10 +21013,11 @@ ${FRAME_KEYBOARD_SCRIPT}
     "data-inf-review-advice",
     "data-inf-review-advice-block"
   ];
+  const PLACE_QUESTION = "data-inf-place-question";
   const PICTURE_PREFIX = `${APP_FRAME_SCHEME}://${CARD_PICTURE_HOST}/`;
   const MEDIA_PREFIX = `${APP_FRAME_SCHEME}://${CARD_MEDIA_HOST}/`;
   function isPart(node2, name) {
-    if (PART_TAGS.has(name)) return true;
+    if (PART_TAGS.has(name) || node2.attribs?.[PLACE_QUESTION] !== void 0) return true;
     const role = node2.attribs?.role?.trim().toLowerCase();
     return role !== void 0 && QUESTION_ROLES.has(role);
   }
@@ -21035,6 +21036,8 @@ ${FRAME_KEYBOARD_SCRIPT}
     const name = node2.name?.toLowerCase() ?? "";
     if (HOST_FRAGMENTS.some((attribute) => node2.attribs?.[attribute] !== void 0)) return "";
     if (!includeScripts && NON_COPY.has(name)) return "";
+    const question = node2.attribs?.[PLACE_QUESTION];
+    if (question !== void 0) return `${PLACE_QUESTION}="${question}"`;
     const attributes = Object.entries(node2.attribs ?? {}).map(
       ([key, value]) => [key.toLowerCase(), attributeValue(key.toLowerCase(), value)]
     ).sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0).map(([key, value]) => `${key}="${value}"`).join(" ");
@@ -21106,7 +21109,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     const result = [];
     const blocks = [];
     const headings = [];
-    const words2 = (node2) => node2.type === Text$1 ? node2.data ?? "" : NON_COPY.has(node2.name ?? "") || isHostFragment(node2) ? "" : (node2.children ?? []).map((child) => words2(child)).join(" ");
+    const words2 = (node2) => node2.type === Text$1 ? node2.data ?? "" : NON_COPY.has(node2.name ?? "") || isHostFragment(node2) || node2.attribs?.[PLACE_QUESTION] !== void 0 ? "" : (node2.children ?? []).map((child) => words2(child)).join(" ");
     const walk = (nodes, ownerId) => {
       for (const node2 of nodes) {
         if (!ELEMENT_TYPES.has(node2.type)) continue;
@@ -22835,8 +22838,23 @@ ${CARD_MAXIMIZED_STYLE}`;
       ...note.span ? { span: { ...note.span, ...endPart !== void 0 ? { endPart } : {} } } : {}
     };
   }
+  function onQuestion(parts, target) {
+    const question = parts.find((part) => part.key.startsWith(PLACE_QUESTION));
+    if (!question) return void 0;
+    if (target) {
+      const from = parts.find((part) => part.start === target.start);
+      const to = target.span?.endPart ?? target.start;
+      const holds = target.start === BODY_PART_START || from?.key.includes(PLACE_QUESTION) || target.start <= question.start && to >= question.start;
+      if (!holds) return void 0;
+    }
+    return {
+      target: { start: question.start, kind: "question", excerpt: m.integrationsConfirmShown() },
+      key: question.key
+    };
+  }
   function pickedNote(input2) {
-    const { picked, parts, source, originalToRendered } = input2;
+    const { parts, source, originalToRendered } = input2;
+    const picked = onQuestion(parts, input2.picked)?.target ?? input2.picked;
     const part = parts.find((candidate) => candidate.start === picked.start);
     if (!part) return void 0;
     const sourceParts = cardNoteParts(source);

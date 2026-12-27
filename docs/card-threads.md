@@ -1049,6 +1049,9 @@ A missing part says “This part is no longer in the card”.
 A home older than notes on blocks cannot find such a note's place and tells the author so, and the note's words and comment still arrive.
 A view without the body bridge says “This part cannot be shown in this view”, rather than declaring the part missing.
 Edit in that view explains that editing is unavailable, rather than silently doing nothing.
+A place's own question, such as Google's before it reads mail, is one part of its card whatever it says.
+A note whose words take it in sits on it whole and quotes the app's line for it (`docs/task-retention.md`, "Words from outside").
+The host makes the same of a note an older window sends.
 The author reads a Pointed at block after the captain's words, with the kind, excerpt, range offsets, body line and optional comment.
 Each note on a card's part also names its place in words, so a reader can tell which of many like words it marks: the label or line holding the picked words, the question legend or else the heading above them, and on a rule's run card (`docs/automation.md`, "A run's card") the row's task, card title and card id, as `body line 1, in "Start a plan now", under question "What happens with #406?", in the row for INF-12 "Plans for this round's issues" (card card-1)`.
 The host reads that place when the note is sent, from the card's body as the captain saw it and as the card's frame draws it (`cardBodyMarkup` over `cardBodyHtml`, whose part text the frame counts a note's characters in), with the app's own words in English or in the app's language, whichever holds the quoted words, and saves it on the note as `where` (`src/shared/cardNoteWhere.ts`), replacing any a view sent.

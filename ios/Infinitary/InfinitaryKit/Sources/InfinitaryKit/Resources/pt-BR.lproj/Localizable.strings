@@ -2883,10 +2883,12 @@
 "integrationsAskWhole" = "A solicitação completa";
 "integrationsAsksAlwaysHereLine" = "O mesmo, e as chamadas seguintes nestes mesmos lugares rodam de qualquer tarefa sem perguntar até você removê-las em Ajustes.";
 "integrationsClientFileNotTaken" = "%1$@ não aceita arquivo de cliente nesta versão do Infinitary.";
+"integrationsConfirmGone" = "O texto da pergunta não é mais mantido.";
 "integrationsConfirmKeeps" = "Uma escolha “sempre” é guardada pelo %1$@, não pelo Infinitary.";
 "integrationsConfirmNotNow" = "Agora não";
 "integrationsConfirmNothingAsks" = "“%1$@” está configurada para seguir sem nenhuma pergunta do Infinitary. Depois de uma escolha “sempre” aqui, o %2$@ para de perguntar até onde essa escolha alcança, então ali nada pergunta antes. Quem a guarda é o %2$@, não o Infinitary.";
 "integrationsConfirmSendAsks" = "Enquanto sua configuração para “%1$@” for “Pergunta a você”, o Infinitary ainda pergunta a você antes de cada um que você não permitiu de outra forma. Uma escolha “sempre” aqui encerra a pergunta do %2$@ em todos, então os já permitidos passam sem pergunta. Quem a guarda é o %2$@, não o Infinitary.";
+"integrationsConfirmShown" = "O texto da pergunta aparece somente neste cartão.";
 "integrationsConfirmStepLine" = "Esta pergunta é sobre %3$@, uma leitura de que “%1$@” precisa. Seu clique responde a ela, depois “%1$@” continua, e o %2$@ pode perguntar de novo antes da próxima etapa.";
 "integrationsConfirmStepTitle" = "%2$@ pergunta antes de %3$@, uma etapa de “%1$@”";
 "integrationsConfirmTitle" = "%2$@ pergunta antes de “%1$@”";
@@ -8042,6 +8044,7 @@
 "settingsOutsideDataDeleteButton" = "Excluir";
 "settingsOutsideDataDescription" = "Substitui por uma nota o %3$@ que seu imediato e sua tripulação leram, em cada conversa salva que %1$@ e os computadores que executam seu trabalho guardam. Ele também some sozinho %2$@ dias depois de ser lido.";
 "settingsOutsideDataGoogleContent" = "conteúdo do Google";
+"settingsOutsideDataOldCopies" = "Cópias antigas, como o que uma mudança para outro computador deixou para trás, ficam até serem removidas.";
 "settingsOutsideDataXContent" = "conteúdo do X";
 "settingsPanelsAppOnlyHides" = "Os painéis do próprio app só podem ser ocultados";
 "settingsPanelsBottom" = "Embaixo";

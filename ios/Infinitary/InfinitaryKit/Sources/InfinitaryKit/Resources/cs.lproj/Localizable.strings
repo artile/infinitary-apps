@@ -2883,10 +2883,12 @@
 "integrationsAskWhole" = "Celý požadavek";
 "integrationsAsksAlwaysHereLine" = "Totéž a pozdější volání na stejných místech poběží z jakéhokoli úkolu bez ptaní, dokud je neodeberete v Nastavení.";
 "integrationsClientFileNotTaken" = "%1$@ v této verzi aplikace Infinitary nepřijímá soubor klienta.";
+"integrationsConfirmGone" = "Samotné znění otázky už není uložené.";
 "integrationsConfirmKeeps" = "Volbu „Vždy“ si pamatuje %1$@, ne aplikace Infinitary.";
 "integrationsConfirmNotNow" = "Teď ne";
 "integrationsConfirmNothingAsks" = "Akce „%1$@“ je nastavená tak, aby běžela bez dotazu aplikace Infinitary. Po volbě „Vždy“ zde se %2$@ přestane ptát tam, kam tato volba sahá, takže se tam před ní nic nezeptá. Volbu si pamatuje %2$@, ne aplikace Infinitary.";
 "integrationsConfirmSendAsks" = "Dokud je u akce „%1$@“ nastaveno „Zeptá se vás“, aplikace Infinitary se vás dál ptá před každým odesláním, které není povolené jinak. Volba „Vždy“ zde zruší dotaz, který klade %2$@, u všech odeslání, takže ta už povolená pak proběhnou bez dotazu. Volbu si pamatuje %2$@, ne aplikace Infinitary.";
+"integrationsConfirmShown" = "Samotné znění otázky se zobrazuje jen na této kartě.";
 "integrationsConfirmStepLine" = "Tato otázka se týká kroku %3$@, čtení, které akce „%1$@“ potřebuje. Vaším kliknutím na ni odpovíte, akce „%1$@“ pak pokračuje a %2$@ se může před dalším krokem zeptat znovu.";
 "integrationsConfirmStepTitle" = "%2$@ se ptá před krokem %3$@, který patří k akci „%1$@“";
 "integrationsConfirmTitle" = "%2$@ se ptá před akcí „%1$@“";
@@ -8042,6 +8044,7 @@
 "settingsOutsideDataDeleteButton" = "Smazat";
 "settingsOutsideDataDescription" = "Ve všech uložených konverzacích nahradí poznámkou data, která četli váš první důstojník a posádka: %3$@. Platí to pro %1$@ i pro počítače, na kterých běží vaše práce. Data se navíc smažou sama po uplynutí lhůty od přečtení (počet dní: %2$@).";
 "settingsOutsideDataGoogleContent" = "obsah z Googlu";
+"settingsOutsideDataOldCopies" = "Staré kopie, například to, co zůstalo po přesunu na jiný počítač, zůstávají, dokud nebudou odebrány.";
 "settingsOutsideDataXContent" = "obsah z X";
 "settingsPanelsAppOnlyHides" = "Vlastní panely aplikace lze jen skrýt";
 "settingsPanelsBottom" = "Dole";

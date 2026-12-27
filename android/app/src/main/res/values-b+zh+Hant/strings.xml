@@ -3228,10 +3228,12 @@
     <string name="integrationsAskWhole">完整請求</string>
     <string name="integrationsAsksAlwaysHereLine">同樣如此，之後在這些相同位置的呼叫會在任何任務中直接執行，不再詢問，直到你在設定中移除它們。</string>
     <string name="integrationsClientFileNotTaken">此版本的 Infinitary 中，%1$s 不接受用戶端檔案。</string>
+    <string name="integrationsConfirmGone">問題的原文已不再保留。</string>
     <string name="integrationsConfirmKeeps">「一律」類選擇由 %1$s 保存，而不是 Infinitary。</string>
     <string name="integrationsConfirmNotNow">暫時不要</string>
     <string name="integrationsConfirmNothingAsks">「%1$s」已設定為不經 Infinitary 詢問直接進行。在這裡選擇「一律」後，%2$s 在該選擇適用的範圍內不再詢問，因此那裡不會再有任何詢問。這個選擇由 %2$s 保存，而不是 Infinitary。</string>
     <string name="integrationsConfirmSendAsks">只要你對「%1$s」的設定是「詢問你」，凡是你尚未以其他方式允許的，Infinitary 仍會每次詢問你。在這裡選擇「一律」會停止 %2$s 對每一次的詢問，因此你已允許的那些將不再有任何詢問。這個選擇由 %2$s 保存，而不是 Infinitary。</string>
+    <string name="integrationsConfirmShown">問題的原文只顯示在這張卡片上。</string>
     <string name="integrationsConfirmStepLine">這個問題是關於 %3$s 的，這是「%1$s」需要的一次讀取。你的點擊會回答它，然後「%1$s」繼續進行，%2$s 可能會在下一步前再次詢問。</string>
     <string name="integrationsConfirmStepTitle">%2$s 在 %3$s（「%1$s」的一個步驟）前詢問你</string>
     <string name="integrationsConfirmTitle">%2$s 在「%1$s」前詢問你</string>
@@ -8918,6 +8920,7 @@
     <string name="settingsOutsideDataDeleteButton">刪除</string>
     <string name="settingsOutsideDataDescription">在 %1$s 以及執行你工作的電腦上的每一段已儲存的對話中，把你的大副和船員讀過的 %3$s替換成一則說明。它在被讀取 %2$s 天後也會自行刪除。</string>
     <string name="settingsOutsideDataGoogleContent">Google 內容</string>
+    <string name="settingsOutsideDataOldCopies">舊副本（例如搬到另一台電腦後留下的內容）會一直保留，直到被移除。</string>
     <string name="settingsOutsideDataXContent">X 內容</string>
     <string name="settingsPanelsAppOnlyHides">應用程式內建的面板只能隱藏</string>
     <string name="settingsPanelsBottom">下方</string>

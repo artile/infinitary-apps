@@ -108649,6 +108649,41 @@ var PhoneCardCatalog = (function(exports) {
     }
     return `${name} takes no client file in this version of Infinitary.`;
   }
+  function integrationsConfirmGone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم تعد كلمات السؤال نفسها محفوظة.`;
+      case "cs":
+        return `Samotné znění otázky už není uložené.`;
+      case "de":
+        return `Der Wortlaut der Frage ist nicht mehr gespeichert.`;
+      case "es":
+        return `El texto de la pregunta ya no se conserva.`;
+      case "fr":
+        return `Le texte de la question n’est plus conservé.`;
+      case "ja":
+        return `質問の本文はもう保存されていません。`;
+      case "ko":
+        return `질문 내용은 더 이상 보관되지 않아요.`;
+      case "pl":
+        return `Treść pytania nie jest już przechowywana.`;
+      case "pt-BR":
+        return `O texto da pergunta não é mais mantido.`;
+      case "ru":
+        return `Текст вопроса больше не хранится.`;
+      case "vi":
+        return `Nội dung câu hỏi không còn được lưu giữ.`;
+      case "zh-Hans":
+        return `问题的原文已不再保留。`;
+      case "zh-Hant":
+        return `問題的原文已不再保留。`;
+      case "en-XA":
+        return `[Ţĥé ǫûéšţîöñ’š öŵñ ŵöŕðš áŕé ñö ļöñĝéŕ ķéþţ. ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The question’s own words are no longer kept.‬`;
+    }
+    return `The question’s own words are no longer kept.`;
+  }
   function integrationsConfirmKeeps(input) {
     const asker = input.asker;
     switch (currentLanguage()) {
@@ -108793,6 +108828,41 @@ var PhoneCardCatalog = (function(exports) {
         return `‮While your setting for “‬${action}‮” is Asks you, Infinitary still asks you before each one you have not allowed another way. An Always choice here stops ‬${asker}‮’s question on every one, so those you already allowed then go with no question. ‬${asker}‮ keeps it, not Infinitary.‬`;
     }
     return `While your setting for “${action}” is Asks you, Infinitary still asks you before each one you have not allowed another way. An Always choice here stops ${asker}’s question on every one, so those you already allowed then go with no question. ${asker} keeps it, not Infinitary.`;
+  }
+  function integrationsConfirmShown() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا تظهر كلمات السؤال نفسها إلا على هذه البطاقة.`;
+      case "cs":
+        return `Samotné znění otázky se zobrazuje jen na této kartě.`;
+      case "de":
+        return `Der Wortlaut der Frage steht nur auf dieser Karte.`;
+      case "es":
+        return `El texto de la pregunta solo se muestra en esta tarjeta.`;
+      case "fr":
+        return `Le texte de la question ne s’affiche que sur cette carte.`;
+      case "ja":
+        return `質問の本文はこのカードにだけ表示されます。`;
+      case "ko":
+        return `질문 내용은 이 카드에만 표시돼요.`;
+      case "pl":
+        return `Treść pytania widać tylko na tej karcie.`;
+      case "pt-BR":
+        return `O texto da pergunta aparece somente neste cartão.`;
+      case "ru":
+        return `Текст вопроса показан только на этой карточке.`;
+      case "vi":
+        return `Nội dung câu hỏi chỉ hiện trên thẻ này.`;
+      case "zh-Hans":
+        return `问题的原文只显示在这张卡片上。`;
+      case "zh-Hant":
+        return `問題的原文只顯示在這張卡片上。`;
+      case "en-XA":
+        return `[Ţĥé ǫûéšţîöñ’š öŵñ ŵöŕðš šĥöŵ öñļý öñ ţĥîš çáŕð. ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The question’s own words show only on this card.‬`;
+    }
+    return `The question’s own words show only on this card.`;
   }
   function integrationsConfirmStepLine(input) {
     const action = input.action;
@@ -266657,6 +266727,41 @@ var PhoneCardCatalog = (function(exports) {
     }
     return `Google content`;
   }
+  function settingsOutsideDataOldCopies() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `النسخ القديمة، مثل ما تركه نقلٌ إلى حاسوب آخر، تبقى إلى أن تُزال.`;
+      case "cs":
+        return `Staré kopie, například to, co zůstalo po přesunu na jiný počítač, zůstávají, dokud nebudou odebrány.`;
+      case "de":
+        return `Alte Kopien, etwa was ein Umzug auf einen anderen Computer zurückließ, bleiben, bis sie entfernt werden.`;
+      case "es":
+        return `Las copias antiguas, como lo que dejó una mudanza a otra computadora, se quedan hasta que se quiten.`;
+      case "fr":
+        return `Les anciennes copies, comme ce qu’un déplacement vers un autre ordinateur a laissé, restent jusqu’à ce qu’elles soient retirées.`;
+      case "ja":
+        return `別のコンピューターへの移動で残ったものなどの古いコピーは、削除されるまで残ります。`;
+      case "ko":
+        return `다른 컴퓨터로 옮긴 뒤 남은 것 같은 오래된 사본은 제거될 때까지 남아요.`;
+      case "pl":
+        return `Stare kopie, na przykład to, co zostało po przeniesieniu na inny komputer, pozostają, dopóki nie zostaną usunięte.`;
+      case "pt-BR":
+        return `Cópias antigas, como o que uma mudança para outro computador deixou para trás, ficam até serem removidas.`;
+      case "ru":
+        return `Старые копии, например то, что осталось после переезда на другой компьютер, хранятся, пока их не удалят.`;
+      case "vi":
+        return `Các bản sao cũ, chẳng hạn những gì còn lại sau khi chuyển sang máy tính khác, vẫn ở lại cho đến khi được gỡ bỏ.`;
+      case "zh-Hans":
+        return `旧副本（例如搬到另一台电脑后留下的内容）会一直保留，直到被移除。`;
+      case "zh-Hant":
+        return `舊副本（例如搬到另一台電腦後留下的內容）會一直保留，直到被移除。`;
+      case "en-XA":
+        return `[Öļð çöþîéš, šûçĥ áš ŵĥáţ á ɱöṽé ţö áñöţĥéŕ çöɱþûţéŕ ļéƒţ ƀéĥîñð, šţáý ûñţîļ ţĥéý áŕé ŕéɱöṽéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Old copies, such as what a move to another computer left behind, stay until they are removed.‬`;
+    }
+    return `Old copies, such as what a move to another computer left behind, stay until they are removed.`;
+  }
   function settingsOutsideDataXContent() {
     switch (currentLanguage()) {
       case "ar":
@@ -367420,10 +367525,12 @@ var PhoneCardCatalog = (function(exports) {
     integrationsAskWhole,
     integrationsAsksAlwaysHereLine,
     integrationsClientFileNotTaken,
+    integrationsConfirmGone,
     integrationsConfirmKeeps,
     integrationsConfirmNotNow,
     integrationsConfirmNothingAsks,
     integrationsConfirmSendAsks,
+    integrationsConfirmShown,
     integrationsConfirmStepLine,
     integrationsConfirmStepTitle,
     integrationsConfirmTitle,
@@ -371544,6 +371651,7 @@ var PhoneCardCatalog = (function(exports) {
     settingsOutsideDataDeleteButton,
     settingsOutsideDataDescription,
     settingsOutsideDataGoogleContent,
+    settingsOutsideDataOldCopies,
     settingsOutsideDataXContent,
     settingsPanelsAppOnlyHides,
     settingsPanelsBottom,
@@ -376905,10 +377013,12 @@ var PhoneCardCatalog = (function(exports) {
     "integrationsAskWhole": [],
     "integrationsAsksAlwaysHereLine": [],
     "integrationsClientFileNotTaken": ["name"],
+    "integrationsConfirmGone": [],
     "integrationsConfirmKeeps": ["asker"],
     "integrationsConfirmNotNow": [],
     "integrationsConfirmNothingAsks": ["action", "asker"],
     "integrationsConfirmSendAsks": ["action", "asker"],
+    "integrationsConfirmShown": [],
     "integrationsConfirmStepLine": ["action", "asker", "step"],
     "integrationsConfirmStepTitle": ["action", "asker", "step"],
     "integrationsConfirmTitle": ["action", "asker"],
@@ -381029,6 +381139,7 @@ var PhoneCardCatalog = (function(exports) {
     "settingsOutsideDataDeleteButton": [],
     "settingsOutsideDataDescription": ["computer", "days", "what"],
     "settingsOutsideDataGoogleContent": [],
+    "settingsOutsideDataOldCopies": [],
     "settingsOutsideDataXContent": [],
     "settingsPanelsAppOnlyHides": [],
     "settingsPanelsBottom": [],
@@ -386395,10 +386506,12 @@ var PhoneCardCatalog = (function(exports) {
     integrationsAskWhole,
     integrationsAsksAlwaysHereLine,
     integrationsClientFileNotTaken,
+    integrationsConfirmGone,
     integrationsConfirmKeeps,
     integrationsConfirmNotNow,
     integrationsConfirmNothingAsks,
     integrationsConfirmSendAsks,
+    integrationsConfirmShown,
     integrationsConfirmStepLine,
     integrationsConfirmStepTitle,
     integrationsConfirmTitle,
@@ -390519,6 +390632,7 @@ var PhoneCardCatalog = (function(exports) {
     settingsOutsideDataDeleteButton,
     settingsOutsideDataDescription,
     settingsOutsideDataGoogleContent,
+    settingsOutsideDataOldCopies,
     settingsOutsideDataXContent,
     settingsPanelsAppOnlyHides,
     settingsPanelsBottom,

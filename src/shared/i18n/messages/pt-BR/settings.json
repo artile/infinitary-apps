@@ -1971,6 +1971,7 @@
   "settingsOutsideDataDeleteButton": "Excluir",
   "settingsOutsideDataDescription": "Substitui por uma nota o {what} que seu imediato e sua tripulação leram, em cada conversa salva que {computer} e os computadores que executam seu trabalho guardam. Ele também some sozinho {days} dias depois de ser lido.",
   "settingsOutsideDataGoogleContent": "conteúdo do Google",
+  "settingsOutsideDataOldCopies": "Cópias antigas, como o que uma mudança para outro computador deixou para trás, ficam até serem removidas.",
   "settingsOutsideDataXContent": "conteúdo do X",
   "settingsPanelsAppOnlyHides": "Os painéis do próprio app só podem ser ocultados",
   "settingsPanelsBottom": "Embaixo",

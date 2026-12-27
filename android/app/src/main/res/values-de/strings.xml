@@ -3342,10 +3342,12 @@
     <string name="integrationsAskWhole">Die ganze Anfrage</string>
     <string name="integrationsAsksAlwaysHereLine">Dasselbe, und spätere Aufrufe an genau diesen Orten laufen aus jeder Aufgabe ohne Nachfrage, bis du sie in den Einstellungen entfernst.</string>
     <string name="integrationsClientFileNotTaken">%1$s nimmt in dieser Version von Infinitary keine Client-Datei an.</string>
+    <string name="integrationsConfirmGone">Der Wortlaut der Frage ist nicht mehr gespeichert.</string>
     <string name="integrationsConfirmKeeps">Eine Immer-Auswahl speichert %1$s, nicht Infinitary.</string>
     <string name="integrationsConfirmNotNow">Nicht jetzt</string>
     <string name="integrationsConfirmNothingAsks">„%1$s“ ist so eingestellt, dass es ohne Frage von Infinitary läuft. Nach einer Immer-Auswahl hier fragt %2$s nicht mehr, soweit diese Auswahl reicht, also fragt dort nichts mehr vorher. %2$s speichert sie, nicht Infinitary.</string>
     <string name="integrationsConfirmSendAsks">Solange deine Einstellung für „%1$s“ „Fragt dich“ ist, fragt dich Infinitary weiterhin vor jedem, den du nicht schon anders erlaubt hast. Eine Immer-Auswahl hier beendet die Frage von %2$s bei jedem, sodass die schon erlaubten dann ohne Frage gehen. %2$s speichert sie, nicht Infinitary.</string>
+    <string name="integrationsConfirmShown">Der Wortlaut der Frage steht nur auf dieser Karte.</string>
     <string name="integrationsConfirmStepLine">Diese Frage betrifft %3$s, einen Lesezugriff, den „%1$s“ braucht. Dein Klick beantwortet sie, dann geht „%1$s“ weiter, und %2$s fragt vor dem nächsten Schritt vielleicht noch einmal.</string>
     <string name="integrationsConfirmStepTitle">%2$s fragt vor %3$s nach, einem Schritt von „%1$s“</string>
     <string name="integrationsConfirmTitle">%2$s fragt vor „%1$s“ nach</string>
@@ -9209,6 +9211,7 @@
     <string name="settingsOutsideDataDeleteButton">Löschen</string>
     <string name="settingsOutsideDataDescription">Ersetzt die %3$s, die dein erster Offizier und deine Crew gelesen haben, in jeder gespeicherten Unterhaltung durch eine Notiz, auf %1$s und auf den Computern, die deine Arbeit ausführen. Sie verschwinden außerdem von selbst %2$s Tage, nachdem sie gelesen wurden.</string>
     <string name="settingsOutsideDataGoogleContent">Google-Inhalte</string>
+    <string name="settingsOutsideDataOldCopies">Alte Kopien, etwa was ein Umzug auf einen anderen Computer zurückließ, bleiben, bis sie entfernt werden.</string>
     <string name="settingsOutsideDataXContent">X-Inhalte</string>
     <string name="settingsPanelsAppOnlyHides">Die eigenen Panels der App lassen sich nur ausblenden</string>
     <string name="settingsPanelsBottom">Unten</string>

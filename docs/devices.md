@@ -1456,6 +1456,9 @@ It runs inside the arrive, after the record is placed and before the first mate 
    name,
    switches,
    reach records and copy go from the record.
+   The ledger of words from outside that came with the first mate says what was read on this computer,
+   no longer on the one it left (`docs/task-retention.md`,
+   "Words from outside").
 7. The rest of the work folder goes aside in `moved-away/<move>/work/`,
    deleting nothing,
    keeping the app copy the first mate starts from,

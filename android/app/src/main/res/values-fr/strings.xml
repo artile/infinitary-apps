@@ -3456,10 +3456,12 @@
     <string name="integrationsAskWhole">La requête complète</string>
     <string name="integrationsAsksAlwaysHereLine">La même chose, et les appels suivants dans ces mêmes endroits s’exécutent depuis n’importe quelle tâche sans demander, jusqu’à leur retrait dans les Réglages.</string>
     <string name="integrationsClientFileNotTaken">%1$s n’accepte pas de fichier de client dans cette version d’Infinitary.</string>
+    <string name="integrationsConfirmGone">Le texte de la question n’est plus conservé.</string>
     <string name="integrationsConfirmKeeps">Un choix « toujours » est gardé par %1$s, pas par Infinitary.</string>
     <string name="integrationsConfirmNotNow">Pas maintenant</string>
     <string name="integrationsConfirmNothingAsks">« %1$s » est réglée pour s’exécuter sans question d’Infinitary. Après un choix « toujours » ici, %2$s ne demande plus là où ce choix s’applique : rien ne demande alors avant. %2$s le garde, pas Infinitary.</string>
     <string name="integrationsConfirmSendAsks">Tant que votre réglage pour « %1$s » est « Vous demande », Infinitary vous demande toujours avant chacun que vous n’avez pas déjà autorisé autrement. Un choix « toujours » ici arrête la question de %2$s pour chacun : ceux déjà autorisés partent alors sans question. %2$s le garde, pas Infinitary.</string>
+    <string name="integrationsConfirmShown">Le texte de la question ne s’affiche que sur cette carte.</string>
     <string name="integrationsConfirmStepLine">Cette question porte sur %3$s, une lecture dont « %1$s » a besoin. Votre clic y répond, puis « %1$s » continue, et %2$s peut redemander avant son étape suivante.</string>
     <string name="integrationsConfirmStepTitle">%2$s demande avant %3$s, une étape de « %1$s »</string>
     <string name="integrationsConfirmTitle">%2$s demande avant « %1$s »</string>
@@ -9500,6 +9502,7 @@
     <string name="settingsOutsideDataDeleteButton">Supprimer</string>
     <string name="settingsOutsideDataDescription">Remplace par une note le %3$s que votre second et votre équipage ont lu, dans chaque conversation enregistrée, sur %1$s et sur les ordinateurs qui exécutent votre travail. Il disparaît aussi de lui-même %2$s jours après avoir été lu.</string>
     <string name="settingsOutsideDataGoogleContent">contenu Google</string>
+    <string name="settingsOutsideDataOldCopies">Les anciennes copies, comme ce qu’un déplacement vers un autre ordinateur a laissé, restent jusqu’à ce qu’elles soient retirées.</string>
     <string name="settingsOutsideDataXContent">contenu X</string>
     <string name="settingsPanelsAppOnlyHides">Les panneaux de l’app ne peuvent qu’être masqués</string>
     <string name="settingsPanelsBottom">Bas</string>

@@ -3570,10 +3570,12 @@
     <string name="integrationsAskWhole">Весь запрос</string>
     <string name="integrationsAsksAlwaysHereLine">То же самое, и последующие вызовы в этих же местах выполняются из любой задачи без вопросов, пока вы не удалите их в Настройках.</string>
     <string name="integrationsClientFileNotTaken">%1$s не принимает файл клиента в этой версии Infinitary.</string>
+    <string name="integrationsConfirmGone">Текст вопроса больше не хранится.</string>
     <string name="integrationsConfirmKeeps">Выбор «Всегда» хранит %1$s, а не Infinitary.</string>
     <string name="integrationsConfirmNotNow">Не сейчас</string>
     <string name="integrationsConfirmNothingAsks">Для действия «%1$s» выбрано выполнение без вопроса от Infinitary. После выбора «Всегда» здесь %2$s перестаёт спрашивать там, куда распространяется этот выбор, поэтому перед этим действием там никто не спрашивает. Этот выбор хранит %2$s, а не Infinitary.</string>
     <string name="integrationsConfirmSendAsks">Пока для действия «%1$s» в ваших настройках выбрано «Спрашивает вас», Infinitary всё равно спрашивает вас перед каждым вызовом, который вы не разрешили иначе. Выбор «Всегда» здесь отключает вопрос %2$s для всех вызовов, поэтому уже разрешённые вами вызовы пройдут без вопроса. Этот выбор хранит %2$s, а не Infinitary.</string>
+    <string name="integrationsConfirmShown">Текст вопроса показан только на этой карточке.</string>
     <string name="integrationsConfirmStepLine">Этот вопрос касается шага %3$s — чтения, которое нужно действию «%1$s». Ваше нажатие ответит на него, затем действие «%1$s» продолжится, и %2$s может спросить снова перед следующим шагом.</string>
     <string name="integrationsConfirmStepTitle">%2$s спрашивает перед шагом %3$s действия «%1$s»</string>
     <string name="integrationsConfirmTitle">%2$s спрашивает перед действием «%1$s»</string>
@@ -9791,6 +9793,7 @@
     <string name="settingsOutsideDataDeleteButton">Удалить</string>
     <string name="settingsOutsideDataDescription">Заменяет %3$s, которое прочитали старпом и экипаж, примечанием во всех сохранённых разговорах, которые хранят %1$s и компьютеры, выполняющие вашу работу. Кроме того, оно удаляется само через %2$s дн. после прочтения.</string>
     <string name="settingsOutsideDataGoogleContent">содержимое Google</string>
+    <string name="settingsOutsideDataOldCopies">Старые копии, например то, что осталось после переезда на другой компьютер, хранятся, пока их не удалят.</string>
     <string name="settingsOutsideDataXContent">содержимое X</string>
     <string name="settingsPanelsAppOnlyHides">Собственные панели приложения можно только скрыть</string>
     <string name="settingsPanelsBottom">Внизу</string>

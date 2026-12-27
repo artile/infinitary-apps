@@ -2883,10 +2883,12 @@
 "integrationsAskWhole" = "La solicitud completa";
 "integrationsAsksAlwaysHereLine" = "Lo mismo, y las llamadas posteriores en estos mismos lugares se ejecutan desde cualquier tarea sin preguntar hasta que las quites en Ajustes.";
 "integrationsClientFileNotTaken" = "%1$@ no acepta archivos de cliente en esta versión de Infinitary.";
+"integrationsConfirmGone" = "El texto de la pregunta ya no se conserva.";
 "integrationsConfirmKeeps" = "Una opción de «siempre» la guarda %1$@, no Infinitary.";
 "integrationsConfirmNotNow" = "Ahora no";
 "integrationsConfirmNothingAsks" = "«%1$@» está configurada para ejecutarse sin ninguna pregunta de Infinitary. Tras una opción de «siempre» aquí, %2$@ deja de preguntar hasta donde llegue esa opción, así que ahí nada pregunta antes. La guarda %2$@, no Infinitary.";
 "integrationsConfirmSendAsks" = "Mientras tu ajuste para «%1$@» sea «Te pregunta», Infinitary te sigue preguntando antes de cada uno que no hayas permitido ya de otra forma. Una opción de «siempre» aquí quita la pregunta de %2$@ en todos, así que los ya permitidos se envían sin pregunta. La guarda %2$@, no Infinitary.";
+"integrationsConfirmShown" = "El texto de la pregunta solo se muestra en esta tarjeta.";
 "integrationsConfirmStepLine" = "Esta pregunta es sobre %3$@, una lectura que «%1$@» necesita. Tu clic la responde; después «%1$@» continúa, y %2$@ puede volver a preguntar antes de su siguiente paso.";
 "integrationsConfirmStepTitle" = "%2$@ pregunta antes de %3$@, un paso de «%1$@»";
 "integrationsConfirmTitle" = "%2$@ pregunta antes de «%1$@»";
@@ -8042,6 +8044,7 @@
 "settingsOutsideDataDeleteButton" = "Eliminar";
 "settingsOutsideDataDescription" = "Reemplaza por una nota el %3$@ que leyeron tu primer oficial y tu tripulación, en cada conversación guardada, en %1$@ y en las computadoras que ejecutan tu trabajo. También se borra solo %2$@ días después de leerse.";
 "settingsOutsideDataGoogleContent" = "contenido de Google";
+"settingsOutsideDataOldCopies" = "Las copias antiguas, como lo que dejó una mudanza a otra computadora, se quedan hasta que se quiten.";
 "settingsOutsideDataXContent" = "contenido de X";
 "settingsPanelsAppOnlyHides" = "Los paneles propios de la app solo se pueden ocultar";
 "settingsPanelsBottom" = "Abajo";

@@ -1933,6 +1933,7 @@
   "settingsOutsideDataDeleteButton": "Delete",
   "settingsOutsideDataDescription": "Replaces the {what} your first mate and crew read with a note, in every saved conversation, on {computer} and on the computers that run your work. It also goes on its own {days} days after it was read.",
   "settingsOutsideDataGoogleContent": "Google content",
+  "settingsOutsideDataOldCopies": "Old copies, such as what a move to another computer left behind, stay until they are removed.",
   "settingsOutsideDataXContent": "X content",
   "settingsPanelsAppOnlyHides": "The app's own panels can only be hidden",
   "settingsPanelsBottom": "Bottom",

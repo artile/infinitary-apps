@@ -3228,10 +3228,12 @@
     <string name="integrationsAskWhole">リクエスト全体</string>
     <string name="integrationsAsksAlwaysHereLine">同じ内容に加え、これらと同じ場所への以降の呼び出しは、設定で削除するまで、どのタスクからでも確認なしで実行されます。</string>
     <string name="integrationsClientFileNotTaken">このバージョンの Infinitary では、%1$s はクライアント ファイルを受け付けません。</string>
+    <string name="integrationsConfirmGone">質問の本文はもう保存されていません。</string>
     <string name="integrationsConfirmKeeps">「常に」の選択は Infinitary ではなく %1$s が保持します。</string>
     <string name="integrationsConfirmNotNow">今はしない</string>
     <string name="integrationsConfirmNothingAsks">「%1$s」は Infinitary が確認せずに実行する設定です。ここで「常に」を選ぶと、その選択が及ぶ範囲で %2$s も確認しなくなり、そこでは何も確認されません。その選択は Infinitary ではなく %2$s が保持します。</string>
     <string name="integrationsConfirmSendAsks">「%1$s」の設定が「確認する」のあいだ、ほかの方法でまだ許可していないものは Infinitary が毎回確認します。ここで「常に」を選ぶと %2$s の確認はすべて止まるため、すでに許可したものは確認なしで実行されます。その選択は Infinitary ではなく %2$s が保持します。</string>
+    <string name="integrationsConfirmShown">質問の本文はこのカードにだけ表示されます。</string>
     <string name="integrationsConfirmStepLine">この確認は「%1$s」に必要な読み取り %3$s についてです。クリックで回答すると「%1$s」が続行し、次の手順の前に %2$s がもう一度確認することがあります。</string>
     <string name="integrationsConfirmStepTitle">%2$s が %3$s（「%1$s」の一手順）の前に確認しています</string>
     <string name="integrationsConfirmTitle">%2$s が「%1$s」の前に確認しています</string>
@@ -8918,6 +8920,7 @@
     <string name="settingsOutsideDataDeleteButton">削除</string>
     <string name="settingsOutsideDataDescription">%1$sと作業を実行するコンピューター上の保存されたすべての会話で、一等航海士と乗組員が読んだ%3$sをメモに置き換えます。読まれてから %2$s 日たつと自動的にも消えます。</string>
     <string name="settingsOutsideDataGoogleContent">Google のコンテンツ</string>
+    <string name="settingsOutsideDataOldCopies">別のコンピューターへの移動で残ったものなどの古いコピーは、削除されるまで残ります。</string>
     <string name="settingsOutsideDataXContent">X のコンテンツ</string>
     <string name="settingsPanelsAppOnlyHides">アプリ自身のパネルは非表示にしかできません</string>
     <string name="settingsPanelsBottom">下</string>

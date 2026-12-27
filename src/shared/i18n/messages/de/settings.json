@@ -1933,6 +1933,7 @@
   "settingsOutsideDataDeleteButton": "Löschen",
   "settingsOutsideDataDescription": "Ersetzt die {what}, die dein erster Offizier und deine Crew gelesen haben, in jeder gespeicherten Unterhaltung durch eine Notiz, auf {computer} und auf den Computern, die deine Arbeit ausführen. Sie verschwinden außerdem von selbst {days} Tage, nachdem sie gelesen wurden.",
   "settingsOutsideDataGoogleContent": "Google-Inhalte",
+  "settingsOutsideDataOldCopies": "Alte Kopien, etwa was ein Umzug auf einen anderen Computer zurückließ, bleiben, bis sie entfernt werden.",
   "settingsOutsideDataXContent": "X-Inhalte",
   "settingsPanelsAppOnlyHides": "Die eigenen Panels der App lassen sich nur ausblenden",
   "settingsPanelsBottom": "Unten",

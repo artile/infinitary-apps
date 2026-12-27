@@ -2996,10 +2996,12 @@ integrationsAskTaskWhole
 integrationsAskWhole		
 integrationsAsksAlwaysHereLine		
 integrationsClientFileNotTaken	name	
+integrationsConfirmGone		
 integrationsConfirmKeeps	asker	
 integrationsConfirmNotNow		
 integrationsConfirmNothingAsks	action,asker	
 integrationsConfirmSendAsks	action,asker	
+integrationsConfirmShown		
 integrationsConfirmStepLine	action,asker,step	
 integrationsConfirmStepTitle	action,asker,step	
 integrationsConfirmTitle	action,asker	
@@ -8332,6 +8334,7 @@ settingsOutsideDataDelete	what
 settingsOutsideDataDeleteButton		
 settingsOutsideDataDescription	computer,days,what	
 settingsOutsideDataGoogleContent		
+settingsOutsideDataOldCopies		
 settingsOutsideDataXContent		
 settingsPanelsAppOnlyHides		
 settingsPanelsBottom		

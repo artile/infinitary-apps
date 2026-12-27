@@ -2883,10 +2883,12 @@
 "integrationsAskWhole" = "Die ganze Anfrage";
 "integrationsAsksAlwaysHereLine" = "Dasselbe, und spätere Aufrufe an genau diesen Orten laufen aus jeder Aufgabe ohne Nachfrage, bis du sie in den Einstellungen entfernst.";
 "integrationsClientFileNotTaken" = "%1$@ nimmt in dieser Version von Infinitary keine Client-Datei an.";
+"integrationsConfirmGone" = "Der Wortlaut der Frage ist nicht mehr gespeichert.";
 "integrationsConfirmKeeps" = "Eine Immer-Auswahl speichert %1$@, nicht Infinitary.";
 "integrationsConfirmNotNow" = "Nicht jetzt";
 "integrationsConfirmNothingAsks" = "„%1$@“ ist so eingestellt, dass es ohne Frage von Infinitary läuft. Nach einer Immer-Auswahl hier fragt %2$@ nicht mehr, soweit diese Auswahl reicht, also fragt dort nichts mehr vorher. %2$@ speichert sie, nicht Infinitary.";
 "integrationsConfirmSendAsks" = "Solange deine Einstellung für „%1$@“ „Fragt dich“ ist, fragt dich Infinitary weiterhin vor jedem, den du nicht schon anders erlaubt hast. Eine Immer-Auswahl hier beendet die Frage von %2$@ bei jedem, sodass die schon erlaubten dann ohne Frage gehen. %2$@ speichert sie, nicht Infinitary.";
+"integrationsConfirmShown" = "Der Wortlaut der Frage steht nur auf dieser Karte.";
 "integrationsConfirmStepLine" = "Diese Frage betrifft %3$@, einen Lesezugriff, den „%1$@“ braucht. Dein Klick beantwortet sie, dann geht „%1$@“ weiter, und %2$@ fragt vor dem nächsten Schritt vielleicht noch einmal.";
 "integrationsConfirmStepTitle" = "%2$@ fragt vor %3$@ nach, einem Schritt von „%1$@“";
 "integrationsConfirmTitle" = "%2$@ fragt vor „%1$@“ nach";
@@ -8042,6 +8044,7 @@
 "settingsOutsideDataDeleteButton" = "Löschen";
 "settingsOutsideDataDescription" = "Ersetzt die %3$@, die dein erster Offizier und deine Crew gelesen haben, in jeder gespeicherten Unterhaltung durch eine Notiz, auf %1$@ und auf den Computern, die deine Arbeit ausführen. Sie verschwinden außerdem von selbst %2$@ Tage, nachdem sie gelesen wurden.";
 "settingsOutsideDataGoogleContent" = "Google-Inhalte";
+"settingsOutsideDataOldCopies" = "Alte Kopien, etwa was ein Umzug auf einen anderen Computer zurückließ, bleiben, bis sie entfernt werden.";
 "settingsOutsideDataXContent" = "X-Inhalte";
 "settingsPanelsAppOnlyHides" = "Die eigenen Panels der App lassen sich nur ausblenden";
 "settingsPanelsBottom" = "Unten";

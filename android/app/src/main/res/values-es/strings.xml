@@ -3456,10 +3456,12 @@
     <string name="integrationsAskWhole">La solicitud completa</string>
     <string name="integrationsAsksAlwaysHereLine">Lo mismo, y las llamadas posteriores en estos mismos lugares se ejecutan desde cualquier tarea sin preguntar hasta que las quites en Ajustes.</string>
     <string name="integrationsClientFileNotTaken">%1$s no acepta archivos de cliente en esta versión de Infinitary.</string>
+    <string name="integrationsConfirmGone">El texto de la pregunta ya no se conserva.</string>
     <string name="integrationsConfirmKeeps">Una opción de «siempre» la guarda %1$s, no Infinitary.</string>
     <string name="integrationsConfirmNotNow">Ahora no</string>
     <string name="integrationsConfirmNothingAsks">«%1$s» está configurada para ejecutarse sin ninguna pregunta de Infinitary. Tras una opción de «siempre» aquí, %2$s deja de preguntar hasta donde llegue esa opción, así que ahí nada pregunta antes. La guarda %2$s, no Infinitary.</string>
     <string name="integrationsConfirmSendAsks">Mientras tu ajuste para «%1$s» sea «Te pregunta», Infinitary te sigue preguntando antes de cada uno que no hayas permitido ya de otra forma. Una opción de «siempre» aquí quita la pregunta de %2$s en todos, así que los ya permitidos se envían sin pregunta. La guarda %2$s, no Infinitary.</string>
+    <string name="integrationsConfirmShown">El texto de la pregunta solo se muestra en esta tarjeta.</string>
     <string name="integrationsConfirmStepLine">Esta pregunta es sobre %3$s, una lectura que «%1$s» necesita. Tu clic la responde; después «%1$s» continúa, y %2$s puede volver a preguntar antes de su siguiente paso.</string>
     <string name="integrationsConfirmStepTitle">%2$s pregunta antes de %3$s, un paso de «%1$s»</string>
     <string name="integrationsConfirmTitle">%2$s pregunta antes de «%1$s»</string>
@@ -9500,6 +9502,7 @@
     <string name="settingsOutsideDataDeleteButton">Eliminar</string>
     <string name="settingsOutsideDataDescription">Reemplaza por una nota el %3$s que leyeron tu primer oficial y tu tripulación, en cada conversación guardada, en %1$s y en las computadoras que ejecutan tu trabajo. También se borra solo %2$s días después de leerse.</string>
     <string name="settingsOutsideDataGoogleContent">contenido de Google</string>
+    <string name="settingsOutsideDataOldCopies">Las copias antiguas, como lo que dejó una mudanza a otra computadora, se quedan hasta que se quiten.</string>
     <string name="settingsOutsideDataXContent">contenido de X</string>
     <string name="settingsPanelsAppOnlyHides">Los paneles propios de la app solo se pueden ocultar</string>
     <string name="settingsPanelsBottom">Abajo</string>

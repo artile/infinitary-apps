@@ -2883,10 +2883,12 @@
 "integrationsAskWhole" = "The whole request";
 "integrationsAsksAlwaysHereLine" = "The same, and later calls in these same places run from any task without asking until you remove them in Settings.";
 "integrationsClientFileNotTaken" = "%1$@ takes no client file in this version of Infinitary.";
+"integrationsConfirmGone" = "The question’s own words are no longer kept.";
 "integrationsConfirmKeeps" = "An Always choice is kept by %1$@, not by Infinitary.";
 "integrationsConfirmNotNow" = "Not now";
 "integrationsConfirmNothingAsks" = "“%1$@” is set to run with no question from Infinitary. After an Always choice here, %2$@ stops asking where that choice reaches, so nothing asks before it there. %2$@ keeps it, not Infinitary.";
 "integrationsConfirmSendAsks" = "While your setting for “%1$@” is Asks you, Infinitary still asks you before each one you have not allowed another way. An Always choice here stops %2$@’s question on every one, so those you already allowed then go with no question. %2$@ keeps it, not Infinitary.";
+"integrationsConfirmShown" = "The question’s own words show only on this card.";
 "integrationsConfirmStepLine" = "This question is about %3$@, a read that “%1$@” needs. Your click answers it, then “%1$@” goes on, and %2$@ may ask again before its next step.";
 "integrationsConfirmStepTitle" = "%2$@ asks before %3$@, a step of “%1$@”";
 "integrationsConfirmTitle" = "%2$@ asks before “%1$@”";
@@ -8042,6 +8044,7 @@
 "settingsOutsideDataDeleteButton" = "Delete";
 "settingsOutsideDataDescription" = "Replaces the %3$@ your first mate and crew read with a note, in every saved conversation, on %1$@ and on the computers that run your work. It also goes on its own %2$@ days after it was read.";
 "settingsOutsideDataGoogleContent" = "Google content";
+"settingsOutsideDataOldCopies" = "Old copies, such as what a move to another computer left behind, stay until they are removed.";
 "settingsOutsideDataXContent" = "X content";
 "settingsPanelsAppOnlyHides" = "The app's own panels can only be hidden";
 "settingsPanelsBottom" = "Bottom";

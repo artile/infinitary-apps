@@ -2009,6 +2009,7 @@
   "settingsOutsideDataDeleteButton": "Smazat",
   "settingsOutsideDataDescription": "Ve všech uložených konverzacích nahradí poznámkou data, která četli váš první důstojník a posádka: {what}. Platí to pro {computer} i pro počítače, na kterých běží vaše práce. Data se navíc smažou sama po uplynutí lhůty od přečtení (počet dní: {days}).",
   "settingsOutsideDataGoogleContent": "obsah z Googlu",
+  "settingsOutsideDataOldCopies": "Staré kopie, například to, co zůstalo po přesunu na jiný počítač, zůstávají, dokud nebudou odebrány.",
   "settingsOutsideDataXContent": "obsah z X",
   "settingsPanelsAppOnlyHides": "Vlastní panely aplikace lze jen skrýt",
   "settingsPanelsBottom": "Dole",

@@ -28,6 +28,7 @@ import type { BriefPart, SpawnIntent } from "../orchestrator/intentBrief";
 import { isHostRaisedShape } from "../storage/changeStore";
 import type { AppDatabase } from "../storage/db";
 import type { KeptKeyOf, KeptNoteKey } from "../storage/keptLines";
+import type { RowScrub } from "../storage/outsideDataScrub";
 import { withPresentationReads } from "../storage/presentationReads";
 import type { HeldRecords } from "../storage/projectedRecords";
 import type { ProjectRecord, ProjectStore } from "../storage/projectStore";
@@ -892,6 +893,20 @@ export class TaskService {
   /** Marks a close report resolved: later pressure notices stop naming it (docs/leftover-programs.md). */
   resolveLeftoverNote(eventId: number): void {
     this.writer.events.resolveLeftovers(eventId);
+  }
+
+  /**
+   * The timelines' words from outside written again through `scrub`
+   * (`TaskEventStore.rewriteOutside`), answering the tasks whose lines
+   * changed, whose updated time stays, or undefined while they cannot be
+   * read yet.
+   */
+  rewriteOutsideEvents(scrub: RowScrub): Set<string> | undefined {
+    return this.writer.write(() => {
+      const changed = this.writer.events.rewriteOutside(scrub);
+      for (const id of changed ?? []) this.writer.touch(id);
+      return changed;
+    })();
   }
 
   /** Latest host-observed recovery fact; no session is opened by this read. */

@@ -3798,10 +3798,12 @@
     <string name="integrationsAskWhole">الطلب كاملًا</string>
     <string name="integrationsAsksAlwaysHereLine">الشيء نفسه، وتعمل الطلبات اللاحقة في هذه الأماكن نفسها من أي مهمة دون سؤال حتى تزيلها من الإعدادات.</string>
     <string name="integrationsClientFileNotTaken">لا يقبل %1$s ملف عميل في هذا الإصدار من Infinitary.</string>
+    <string name="integrationsConfirmGone">لم تعد كلمات السؤال نفسها محفوظة.</string>
     <string name="integrationsConfirmKeeps">يحتفظ %1$s بأي خيار «دائمًا»، لا Infinitary.</string>
     <string name="integrationsConfirmNotNow">ليس الآن</string>
     <string name="integrationsConfirmNothingAsks">«%1$s» مضبوط ليعمل دون أي سؤال من Infinitary. بعد خيار «دائمًا» هنا، يتوقف %2$s عن السؤال حيث يصل هذا الخيار، فلا يسأل شيء قبله هناك. يحتفظ %2$s بهذا الخيار، لا Infinitary.</string>
     <string name="integrationsConfirmSendAsks">ما دام إعدادك لـ«%1$s» هو «يسألك»، يظل Infinitary يسألك قبل كل واحدة لم تسمح بها بطريقة أخرى. خيار «دائمًا» هنا يوقف سؤال %2$s عن كل واحدة، فتمضي التي سمحت بها من قبل بلا أي سؤال. يحتفظ %2$s بهذا الخيار، لا Infinitary.</string>
+    <string name="integrationsConfirmShown">لا تظهر كلمات السؤال نفسها إلا على هذه البطاقة.</string>
     <string name="integrationsConfirmStepLine">هذا السؤال عن %3$s، وهي قراءة يحتاجها «%1$s». نقرتك تجيب عنه، ثم يكمل «%1$s»، وقد يسأل %2$s مرة أخرى قبل خطوته التالية.</string>
     <string name="integrationsConfirmStepTitle">يسأل %2$s قبل %3$s، وهي خطوة من «%1$s»</string>
     <string name="integrationsConfirmTitle">يسأل %2$s قبل «%1$s»</string>
@@ -10373,6 +10375,7 @@
     <string name="settingsOutsideDataDeleteButton">حذف</string>
     <string name="settingsOutsideDataDescription">يستبدل بملاحظة %3$s الذي قرأه نائب القبطان وطاقمك، في كل محادثة محفوظة، على %1$s وعلى الحواسيب التي تشغّل عملك. ويُزال أيضًا من تلقاء نفسه بعد %2$s يومًا من قراءته.</string>
     <string name="settingsOutsideDataGoogleContent">محتوى Google</string>
+    <string name="settingsOutsideDataOldCopies">النسخ القديمة، مثل ما تركه نقلٌ إلى حاسوب آخر، تبقى إلى أن تُزال.</string>
     <string name="settingsOutsideDataXContent">محتوى X</string>
     <string name="settingsPanelsAppOnlyHides">لوحات التطبيق نفسه يمكن إخفاؤها فقط</string>
     <string name="settingsPanelsBottom">أسفل</string>

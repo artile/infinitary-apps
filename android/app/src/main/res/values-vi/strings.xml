@@ -3228,10 +3228,12 @@
     <string name="integrationsAskWhole">Toàn bộ yêu cầu</string>
     <string name="integrationsAsksAlwaysHereLine">Tương tự, và các lệnh gọi sau đó tại cùng những nơi này sẽ chạy từ bất kỳ tác vụ nào mà không hỏi cho đến khi bạn gỡ bỏ trong Cài đặt.</string>
     <string name="integrationsClientFileNotTaken">%1$s không nhận tệp ứng dụng khách trong phiên bản Infinitary này.</string>
+    <string name="integrationsConfirmGone">Nội dung câu hỏi không còn được lưu giữ.</string>
     <string name="integrationsConfirmKeeps">Lựa chọn Luôn cho phép do %1$s lưu giữ, không phải Infinitary.</string>
     <string name="integrationsConfirmNotNow">Để sau</string>
     <string name="integrationsConfirmNothingAsks">“%1$s” được đặt để chạy mà Infinitary không hỏi. Sau khi chọn Luôn cho phép tại đây, %2$s ngừng hỏi trong phạm vi lựa chọn đó, nên ở đó không còn gì hỏi trước nữa. %2$s lưu giữ lựa chọn này, không phải Infinitary.</string>
     <string name="integrationsConfirmSendAsks">Khi cài đặt cho “%1$s” là Hỏi bạn, Infinitary vẫn hỏi bạn trước mỗi lần chưa được cho phép theo cách khác. Chọn Luôn cho phép tại đây sẽ tắt câu hỏi của %2$s cho mọi lần, nên những lần bạn đã cho phép sẽ đi qua không cần hỏi. %2$s lưu giữ lựa chọn này, không phải Infinitary.</string>
+    <string name="integrationsConfirmShown">Nội dung câu hỏi chỉ hiện trên thẻ này.</string>
     <string name="integrationsConfirmStepLine">Câu hỏi này dành cho %3$s, một thao tác đọc mà “%1$s” cần. Nhấp của bạn sẽ trả lời câu hỏi này, rồi “%1$s” tiếp tục, và %2$s có thể hỏi lại trước bước tiếp theo.</string>
     <string name="integrationsConfirmStepTitle">%2$s hỏi trước bước %3$s của “%1$s”</string>
     <string name="integrationsConfirmTitle">%2$s hỏi trước “%1$s”</string>
@@ -8918,6 +8920,7 @@
     <string name="settingsOutsideDataDeleteButton">Xóa</string>
     <string name="settingsOutsideDataDescription">Thay thế %3$s mà thuyền phó và thủy thủ đoàn đã đọc bằng một ghi chú, trong mọi cuộc trò chuyện đã lưu trên %1$s và trên các máy tính chạy công việc của bạn. Dữ liệu này cũng tự động bị xóa sau %2$s ngày kể từ khi đọc.</string>
     <string name="settingsOutsideDataGoogleContent">nội dung Google</string>
+    <string name="settingsOutsideDataOldCopies">Các bản sao cũ, chẳng hạn những gì còn lại sau khi chuyển sang máy tính khác, vẫn ở lại cho đến khi được gỡ bỏ.</string>
     <string name="settingsOutsideDataXContent">nội dung X</string>
     <string name="settingsPanelsAppOnlyHides">Các bảng sẵn có của ứng dụng chỉ có thể ẩn đi</string>
     <string name="settingsPanelsBottom">Dưới</string>

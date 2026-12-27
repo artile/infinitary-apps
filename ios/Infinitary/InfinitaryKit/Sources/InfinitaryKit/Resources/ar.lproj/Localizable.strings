@@ -2883,10 +2883,12 @@
 "integrationsAskWhole" = "الطلب كاملًا";
 "integrationsAsksAlwaysHereLine" = "الشيء نفسه، وتعمل الطلبات اللاحقة في هذه الأماكن نفسها من أي مهمة دون سؤال حتى تزيلها من الإعدادات.";
 "integrationsClientFileNotTaken" = "لا يقبل %1$@ ملف عميل في هذا الإصدار من Infinitary.";
+"integrationsConfirmGone" = "لم تعد كلمات السؤال نفسها محفوظة.";
 "integrationsConfirmKeeps" = "يحتفظ %1$@ بأي خيار «دائمًا»، لا Infinitary.";
 "integrationsConfirmNotNow" = "ليس الآن";
 "integrationsConfirmNothingAsks" = "«%1$@» مضبوط ليعمل دون أي سؤال من Infinitary. بعد خيار «دائمًا» هنا، يتوقف %2$@ عن السؤال حيث يصل هذا الخيار، فلا يسأل شيء قبله هناك. يحتفظ %2$@ بهذا الخيار، لا Infinitary.";
 "integrationsConfirmSendAsks" = "ما دام إعدادك لـ«%1$@» هو «يسألك»، يظل Infinitary يسألك قبل كل واحدة لم تسمح بها بطريقة أخرى. خيار «دائمًا» هنا يوقف سؤال %2$@ عن كل واحدة، فتمضي التي سمحت بها من قبل بلا أي سؤال. يحتفظ %2$@ بهذا الخيار، لا Infinitary.";
+"integrationsConfirmShown" = "لا تظهر كلمات السؤال نفسها إلا على هذه البطاقة.";
 "integrationsConfirmStepLine" = "هذا السؤال عن %3$@، وهي قراءة يحتاجها «%1$@». نقرتك تجيب عنه، ثم يكمل «%1$@»، وقد يسأل %2$@ مرة أخرى قبل خطوته التالية.";
 "integrationsConfirmStepTitle" = "يسأل %2$@ قبل %3$@، وهي خطوة من «%1$@»";
 "integrationsConfirmTitle" = "يسأل %2$@ قبل «%1$@»";
@@ -8042,6 +8044,7 @@
 "settingsOutsideDataDeleteButton" = "حذف";
 "settingsOutsideDataDescription" = "يستبدل بملاحظة %3$@ الذي قرأه نائب القبطان وطاقمك، في كل محادثة محفوظة، على %1$@ وعلى الحواسيب التي تشغّل عملك. ويُزال أيضًا من تلقاء نفسه بعد %2$@ يومًا من قراءته.";
 "settingsOutsideDataGoogleContent" = "محتوى Google";
+"settingsOutsideDataOldCopies" = "النسخ القديمة، مثل ما تركه نقلٌ إلى حاسوب آخر، تبقى إلى أن تُزال.";
 "settingsOutsideDataXContent" = "محتوى X";
 "settingsPanelsAppOnlyHides" = "لوحات التطبيق نفسه يمكن إخفاؤها فقط";
 "settingsPanelsBottom" = "أسفل";
