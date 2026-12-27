@@ -202,7 +202,8 @@ const GIT_RULES: readonly WordedRule[] = [
     line: saidPart("settleProblemLocalConflict"),
   },
   {
-    test: (error) => /^Git could not merge \S+ into \S+, and nothing of the merge is left in .+: /m.test(error),
+    test: (error) =>
+      /^Git could not merge \S+ into \S+, and nothing of the merge is left in .+: /m.test(error),
     line: saidPart("settleProblemLocalMergeFailed"),
   },
   {

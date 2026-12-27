@@ -30735,6 +30735,10 @@ ${startersHtml()}`;
       line: /* @__PURE__ */ saidPart("settleProblemLocalConflict")
     },
     {
+      test: (error2) => /^Git could not merge \S+ into \S+, and nothing of the merge is left in .+: /m.test(error2),
+      line: /* @__PURE__ */ saidPart("settleProblemLocalMergeFailed")
+    },
+    {
       test: (error2) => /^\S+ is checked out at .+; switch that folder to another branch first\./m.test(error2),
       line: /* @__PURE__ */ saidPart("settleBranchOpenElsewhere")
     }

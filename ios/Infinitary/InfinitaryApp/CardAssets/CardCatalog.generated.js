@@ -319623,6 +319623,41 @@ var PhoneCardCatalog = (function(exports) {
     }
     return `could not bring it up to date - the work and your project changed the same place`;
   }
+  function settleProblemLocalMergeFailed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر على git دمجها في مشروعك، وبقي المشروع كما كان - لدى نائب القبطان سبب git`;
+      case "cs":
+        return `git ji nemohl sloučit do vašeho projektu, který zůstal beze změny – váš první důstojník zná důvod od gitu`;
+      case "de":
+        return `git konnte sie nicht in dein Projekt zusammenführen, das unverändert blieb – dein erster Offizier kennt den Grund von git`;
+      case "es":
+        return `git no pudo fusionarla en tu proyecto, que quedó como estaba: tu primer oficial tiene el motivo de git`;
+      case "fr":
+        return `git n’a pas pu la fusionner dans votre projet, resté tel quel – votre second a la raison donnée par git`;
+      case "ja":
+        return `git がプロジェクトにマージできませんでした。プロジェクトは元のままです - git の理由は一等航海士が把握しています`;
+      case "ko":
+        return `git이 프로젝트에 병합하지 못했어요. 프로젝트는 그대로예요. git이 알려 준 이유는 일등항해사가 알고 있어요`;
+      case "pl":
+        return `git nie mógł jej scalić z twoim projektem, który pozostał bez zmian – twój pierwszy oficer zna powód podany przez git`;
+      case "pt-BR":
+        return `o git não conseguiu mesclá-la no seu projeto, que ficou como estava - seu imediato tem o motivo do git`;
+      case "ru":
+        return `git не смог слить её с вашим проектом, он остался прежним — причина от git есть у вашего старпома`;
+      case "vi":
+        return `git không gộp được vào dự án của bạn, dự án vẫn giữ nguyên - thuyền phó của bạn có lý do từ git`;
+      case "zh-Hans":
+        return `git 无法把它合并到你的项目，项目保持原样——你的大副知道 git 给出的原因`;
+      case "zh-Hant":
+        return `git 無法把它合併到你的專案，專案維持原樣，你的大副知道 git 給出的原因`;
+      case "en-XA":
+        return `[ĝîţ çöûļð ñöţ ɱéŕĝé îţ îñţö ýöûŕ þŕöĵéçţ, ŵĥîçĥ ŵáš ļéƒţ áš îţ ŵáš - ýöûŕ ƒîŕšţ ɱáţé ĥáš ĝîţ'š ŕéášöñ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮git could not merge it into your project, which was left as it was - your first mate has git's reason‬`;
+    }
+    return `git could not merge it into your project, which was left as it was - your first mate has git's reason`;
+  }
   function settleProblemMissingHere() {
     switch (currentLanguage()) {
       case "ar":
@@ -371038,6 +371073,7 @@ var PhoneCardCatalog = (function(exports) {
     settleProblemHostRefused,
     settleProblemHostUnreached,
     settleProblemLocalConflict,
+    settleProblemLocalMergeFailed,
     settleProblemMissingHere,
     settleProblemNotSigned,
     settleProblemNotSignedIn,
@@ -380488,6 +380524,7 @@ var PhoneCardCatalog = (function(exports) {
     "settleProblemHostRefused": [],
     "settleProblemHostUnreached": [],
     "settleProblemLocalConflict": [],
+    "settleProblemLocalMergeFailed": [],
     "settleProblemMissingHere": [],
     "settleProblemNotSigned": [],
     "settleProblemNotSignedIn": [],
@@ -389943,6 +389980,7 @@ var PhoneCardCatalog = (function(exports) {
     settleProblemHostRefused,
     settleProblemHostUnreached,
     settleProblemLocalConflict,
+    settleProblemLocalMergeFailed,
     settleProblemMissingHere,
     settleProblemNotSigned,
     settleProblemNotSignedIn,
