@@ -70,7 +70,7 @@ import {
 } from "./cardThreads";
 import { costCardId } from "./costLimits";
 import { ENDED_STAYS, EndedCards } from "./endedCards";
-import { questionsEndedWith, standsForClose } from "./endedWithTask";
+import { closeEnded, questionsEndedWith, standsForClose } from "./endedWithTask";
 import { HostCardStack } from "./hostCardStack";
 import { withHostAnswerer } from "./hostCards";
 import {
@@ -1663,9 +1663,7 @@ export class CardService {
    * in front of them, marked ended, with what ended it (`questionsEndedWith`).
    */
   retireTaskCards(taskId: string, reason: string, options: { keepNotes?: boolean } = {}): void {
-    const ended = questionsEndedWith(this.host.tasks, taskId);
-    // Read whole before any card leaves: each question is kept as the stage last showed it.
-    const stage = ended ? new Map(this.snapshot().map((card) => [card.id, card])) : undefined;
+    const ended = questionsEndedWith(this.host.tasks, taskId, () => this.snapshot());
     for (const [cardId, card] of [...this.cards]) {
       // A reviewer's question outlives its review's close: it is the
       // builder's to answer, and leaves when the builder does (INF-4338).
@@ -1684,7 +1682,7 @@ export class CardService {
         this.host.cardStore.resolve(cardId, reason, undefined, { how: "task-retired", by: "host" });
         this.evidence.noteExit(card, "host", "host", { reason: "task-retired", note: reason });
         if (ended?.asks(card))
-          kept = this.ended.endWithTask(stage?.get(cardId), this.host.now(), ended.line);
+          kept = this.ended.endWithTask(ended.shown(cardId), this.host.now(), ended.line);
       });
       this.drop(cardId);
       if (kept) this.ended.hold(cardId, kept);
@@ -1698,14 +1696,9 @@ export class CardService {
     return standsForClose(this.ended, this.host.tasks, taskId, answering);
   }
 
-  /** The captain closes an ended card; one in a closing note's place answers its message, as Got it does. */
+  /** The captain closes an ended card (`closeEnded`). */
   closeEnded(cardId: string): boolean {
-    const answer = this.ended.answers().find((card) => card.id === cardId);
-    return this.host.tasks.together(() => {
-      if (!this.ended.close(cardId)) return false;
-      if (answer) this.host.captainResponded?.(answer, "close");
-      return true;
-    });
+    return closeEnded(this.ended, this.host, cardId);
   }
 
   /** Every card whose thread moved since `since`, newest first (`CardThreads`). */

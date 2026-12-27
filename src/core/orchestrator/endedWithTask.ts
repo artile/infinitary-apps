@@ -51,7 +51,14 @@ function endingOf(record: TaskRecord, data: Record<string, unknown>): TaskEnding
 export function questionsEndedWith(
   tasks: Tasks,
   taskId: string,
-): { asks(card: Card): boolean; line: ReturnType<typeof taskEndedLineOf> } | undefined {
+  stage: () => readonly Card[],
+):
+  | {
+      asks(card: Card): boolean;
+      shown(cardId: string): Card | undefined;
+      line: ReturnType<typeof taskEndedLineOf>;
+    }
+  | undefined {
   const record = tasks.get(taskId);
   if (!record?.closedReason) return undefined;
   const lost = new Set(questionsLostBy(tasks, taskId).map((question) => question.cardId));
@@ -67,8 +74,11 @@ export function questionsEndedWith(
   )
     return undefined;
   const sentence = typeof data.closingSentence === "string" ? data.closingSentence : undefined;
+  // Read whole before any card leaves: each question is kept as the stage last showed it.
+  const last = new Map(stage().map((card) => [card.id, card]));
   return {
     asks: (card) => card.author !== "host" && lost.has(card.id),
+    shown: (cardId) => last.get(cardId),
     line: taskEndedLineOf(record.key || record.id, endingOf(record, data), sentence),
   };
 }
@@ -97,4 +107,21 @@ export function standsForClose(
     .toSorted((a, b) => b.createdAt - a.createdAt)[0];
   if (newest && answering) ended.answer(newest.id);
   return newest !== undefined;
+}
+
+/** The captain closes an ended card; one in a closing note's place answers its message, as Got it does. */
+export function closeEnded(
+  ended: EndedCards,
+  host: {
+    tasks: Pick<TaskService, "together">;
+    captainResponded?: (card: Card, how: "close") => unknown;
+  },
+  cardId: string,
+): boolean {
+  const answer = ended.answers().find((card) => card.id === cardId);
+  return host.tasks.together(() => {
+    if (!ended.close(cardId)) return false;
+    if (answer) host.captainResponded?.(answer, "close");
+    return true;
+  });
 }
