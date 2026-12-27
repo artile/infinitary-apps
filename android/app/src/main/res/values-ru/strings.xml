@@ -1083,7 +1083,7 @@
     <string name="cardBrowserReturnWordsTooLong">Текст в поле слишком длинный, чтобы отправить его вместе с «Вернуть управление». Сначала сократите его.</string>
     <string name="cardBrowserRuleAsk">Спрашивать каждый раз</string>
     <string name="cardBrowserRuleAutomatic">Использовать, не спрашивая</string>
-    <string name="cardBrowserRuleLegend">Ваш вход на %2$s остаётся на %1$s. Следующие задачи:</string>
+    <string name="cardBrowserRuleLegend">Ваш вход на %2$s хранит %1$s. Следующие задачи:</string>
     <string name="cardBrowserShowChrome">Показать окно Chrome</string>
     <string name="cardBrowserSignInChanged">Вход, предложенный на этой карточке, больше не подходит к странице. Возьмите управление на себя и войдите сами или попросите члена экипажа спросить снова.</string>
     <string name="cardBrowserStaleReplaced">Браузер этой карточки остановлен, поэтому это более новый браузер задачи, который ничего из него не сохранил.</string>

@@ -1040,7 +1040,7 @@
     <string name="cardBrowserReturnWordsTooLong">As palavras do campo são longas demais para ir quando você devolver o controle. Encurte-as primeiro.</string>
     <string name="cardBrowserRuleAsk">Perguntar toda vez</string>
     <string name="cardBrowserRuleAutomatic">Usar sem perguntar</string>
-    <string name="cardBrowserRuleLegend">Seu login em %2$s fica em %1$s. Próximas tarefas:</string>
+    <string name="cardBrowserRuleLegend">Seu login em %2$s é mantido por %1$s. Próximas tarefas:</string>
     <string name="cardBrowserShowChrome">Mostrar a janela do Chrome</string>
     <string name="cardBrowserSignInChanged">O login que este cartão ofereceu não corresponde mais à página. Assuma o controle para fazer login você mesmo ou peça ao tripulante para perguntar de novo.</string>
     <string name="cardBrowserStaleReplaced">O navegador deste cartão parou, então este é o mais novo da tarefa, que não manteve nada dele.</string>

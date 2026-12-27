@@ -25957,9 +25957,9 @@ var PhoneCardCatalog = (function(exports) {
       case "pl":
         return `Twoje logowanie w ${site} zostaje w tym miejscu: ${place}. Kolejne zadania:`;
       case "pt-BR":
-        return `Seu login em ${site} fica em ${place}. Próximas tarefas:`;
+        return `Seu login em ${site} é mantido por ${place}. Próximas tarefas:`;
       case "ru":
-        return `Ваш вход на ${site} остаётся на ${place}. Следующие задачи:`;
+        return `Ваш вход на ${site} хранит ${place}. Следующие задачи:`;
       case "vi":
         return `Đăng nhập ${site} của bạn được giữ trên ${place}. Các tác vụ sau:`;
       case "zh-Hans":
