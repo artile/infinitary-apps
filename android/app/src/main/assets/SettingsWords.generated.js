@@ -24658,6 +24658,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     /** Where it came from: a repository's address with its folder, a package or a folder. */
     source: string(),
     version: string(),
+    /** The commit its listing named for that version. */
+    commit: string().optional(),
     /** The newer version listed, which Update asks for. */
     update: string().optional(),
     /** A newer version's card waits for its answer. */
@@ -28498,8 +28500,8 @@ ${events}` : prompt;
        */
       browserNeedsUpdateThere: literal(true).optional(),
       /**
-       * The first mate there is too old to answer Settings, Community's lists
-       * (the `community-lists` contract change), so they say to update
+       * The first mate there is too old to answer Settings, Community's Find
+       * (the `community-find` contract change), so it says to update
        * Infinitary there (docs/personal-panels.md, "In Community").
        */
       communityNeedsUpdateThere: literal(true).optional(),

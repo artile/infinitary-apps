@@ -1796,6 +1796,7 @@ communityAddNamed	name
 communityAdded		
 communityAddedNoPanels		
 communityAddedNoRunbooks		
+communityAllKinds		
 communityBy	author,version	
 communityDoorPanels		
 communityDoorPanelsLine		
@@ -1816,7 +1817,11 @@ communityMineSharing
 communityMineSignedOut		
 communityMineTakenBack		
 communityMineTakingBack		
+communityNewestPanels		
+communityNewestRunbooks		
 communityNoMatch	words	
+communityNoMatchPanels	words	
+communityNoMatchRunbooks	words	
 communityNoPanels		
 communityNoRunbooks		
 communityNotRead		
@@ -1824,6 +1829,8 @@ communityOtherFiles	files
 communityOutOfReach	ago	
 communityOutOfReachNever		
 communityPanels		
+communityPanelsBest	count	count
+communityPanelsNewest	count	count
 communityPanelsPlace		
 communityPlaceWords		
 communityReading		
@@ -1832,10 +1839,14 @@ communityReport
 communityReportNamed	name	
 communityRepository		
 communityRunbooks		
+communityRunbooksBest	count	count
+communityRunbooksNewest	count	count
 communityRunbooksPlace		
 communityShareNewVersion		
 communityShareNewVersionNamed	name	
-communityShowMore		
+communityShowAllPanels	count	count
+communityShowAllRunbooks	count	count
+communityShowMoreCount	count	count
 communityTabFind		
 communityTabMine		
 communityTabsUpdateThere	computer	
@@ -1845,6 +1856,7 @@ communityTakeBackNamed	name
 communityTryAgain		
 communityUnreadable		
 communityUpdateThere	computer	
+communityWhichKind		
 communityWhyGone		
 communityWhyMoved		
 communityWhyTaken		
