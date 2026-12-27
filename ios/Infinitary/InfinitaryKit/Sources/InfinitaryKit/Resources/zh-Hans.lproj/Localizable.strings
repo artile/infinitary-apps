@@ -952,6 +952,7 @@
 "cardFirstmateRefusedMove" = "改用 %1$@ 会让你的大副换到同一账户的另一个模型，并在那里回答你的消息。";
 "cardFirstmateRefusedNoOther" = "这个账户目前没有其他模型可以用作你的大副。请在“设置”中选择其他模型或账户，或等这个模型可用后点按“重试”。";
 "cardFirstmateRefusedStopped" = "%2$@ 每次都以同样的理由拒绝你的大副使用 %1$@，所以大副已停止重试。你的消息已保存。";
+"cardFirstmateReplyRefusedNoOther" = "这个账户目前没有其他模型可以用作你的大副。请在“设置”中选择其他模型或账户，或点按“重试”再问这个模型一次。";
 "cardFirstmateReplyRefusedStopped" = "Infinitary 拒绝了 %1$@ 发送的内容：%2$@。大副已停止重试，你的消息已保存。";
 "cardGateStripHeading" = "“%1$@”让这个被拦下的调用运行一次";
 "cardGateStripNote" = "点击之前不会运行任何内容。同一调用再次运行需要再次同意。";
@@ -5098,7 +5099,7 @@
 "recordAttentionPausedGuidance" = "还没有汇报原因。";
 "recordAttentionProblem" = "%1$@。";
 "recordAttentionStartTime" = "记录的开始时间并不代表工作已经恢复。";
-"recordAttentionStuckGuidance" = "服务商一直以同样的方式拒绝它的请求，所以应用停止了重试，并保留了服务商的消息。你的大副正在决定是在新对话中重新开始它，还是把它移到另一个模型。";
+"recordAttentionStuckGuidance" = "再试一次很可能还会被拒绝，所以应用停止了重试，并保留了等待中的消息。你的大副正在决定是在新对话中重新开始这个任务，还是把它移到另一个模型。";
 "recordAttentionTurnStopped" = "它的这一轮在完成前被停止了。";
 "recordCancelRequested" = "已请求取消";
 "recordCardClosed" = "已关闭";
@@ -5437,7 +5438,7 @@
 "recordNoteCrewQuietMayBeStuckOn" = "已 %1$@ 分钟没有动静；可能卡住了；%2$@";
 "recordNoteCrewRequestLimited" = "已代船员答复 %2$@：%3$@ 内没有进展；它的最后一步：%1$@";
 "recordNoteCrewRestartedAfterCrashes" = "大副在新对话中重新开始了它，因为在它的这一轮运行时应用连续两次意外停止；之前的对话已保留";
-"recordNoteCrewRestartedAfterRefusals" = "大副在新对话中重新开始了它，因为服务商一直以同样的方式拒绝它的请求；之前的对话已保留";
+"recordNoteCrewRestartedAfterRefusals" = "大副在新对话中重新开始了它，因为在之前的对话中再试一次很可能还会被拒绝；之前的对话已保留";
 "recordNoteCrewRuleNotesDropped" = "此任务所服务的自动化已被删除，因此它汇报的笔记没有保留";
 "recordNoteCrewRuleNotesSaved" = "已保存自动化“%1$@”的笔记（版本 %2$@）";
 "recordNoteCrewRunWatchStarted" = "已开始关注 %1$@（运行 %2$@）。";

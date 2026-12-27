@@ -1291,6 +1291,7 @@
     <string name="cardFirstmateRefusedMove">«Перейти на %1$s» переводит вашего старпома на другую модель того же аккаунта, и он ответит на ваши сообщения уже там.</string>
     <string name="cardFirstmateRefusedNoOther">Сейчас ни одна другая модель этого аккаунта не может работать старпомом. Выберите другую модель или аккаунт в Настройках либо нажмите «Повторить», когда эта модель станет доступна.</string>
     <string name="cardFirstmateRefusedStopped">%2$s каждый раз одинаково отклоняет запросы вашего старпома на модели %1$s, поэтому он прекратил попытки. Ваши сообщения сохранены.</string>
+    <string name="cardFirstmateReplyRefusedNoOther">Сейчас ни одна другая модель этого аккаунта не может работать старпомом. Выберите другую модель или аккаунт в Настройках либо нажмите «Повторить», чтобы спросить эту модель ещё раз.</string>
     <string name="cardFirstmateReplyRefusedStopped">Infinitary отклонил то, что прислала модель %1$s: %2$s. Ваш старпом прекратил попытки, а ваши сообщения сохранены.</string>
     <string name="cardGateStripHeading">«%1$s» разрешает один раз выполнить этот остановленный вызов</string>
     <string name="cardGateStripNote">До вашего нажатия ничего не выполняется. Для повторного такого же вызова нужно новое согласие.</string>
@@ -6289,7 +6290,7 @@
     <string name="recordAttentionPausedGuidance">Причина пока не сообщена.</string>
     <string name="recordAttentionProblem">%1$s.</string>
     <string name="recordAttentionStartTime">Записанное время запуска не означает, что работа возобновилась.</string>
-    <string name="recordAttentionStuckGuidance">Провайдер раз за разом одинаково отклонял запрос, поэтому приложение перестало повторять попытки и сохраняет его сообщение. Ваш старпом решает, перезапустить задачу в новом разговоре или перенести её на другую модель.</string>
+    <string name="recordAttentionStuckGuidance">Новая попытка, скорее всего, снова была бы отклонена, поэтому приложение перестало повторять попытки и сохраняет ожидающие сообщения. Ваш старпом решает, перезапустить задачу в новом разговоре или перенести её на другую модель.</string>
     <string name="recordAttentionTurnStopped">Её ход остановили до того, как он закончился.</string>
     <string name="recordCancelRequested">запрошена отмена</string>
     <string name="recordCardClosed">Закрыта</string>
@@ -6706,7 +6707,7 @@
     </plurals>
     <string name="recordNoteCrewRequestLimited">приложение ответило на вызов %2$s члена экипажа через %3$s без продвижения; последний шаг: %1$s</string>
     <string name="recordNoteCrewRestartedAfterCrashes">старпом перезапустил его в новом разговоре, потому что приложение дважды подряд неожиданно остановилось во время его хода; прежний разговор сохранён</string>
-    <string name="recordNoteCrewRestartedAfterRefusals">старпом перезапустил его в новом разговоре, потому что провайдер раз за разом одинаково отклонял его запросы; прежний разговор сохранён</string>
+    <string name="recordNoteCrewRestartedAfterRefusals">старпом перезапустил его в новом разговоре, потому что новая попытка в прежнем, скорее всего, снова была бы отклонена; прежний разговор сохранён</string>
     <string name="recordNoteCrewRuleNotesDropped">Автоматизация, для которой работала эта задача, удалена, поэтому заметки из её отчёта не сохранены</string>
     <string name="recordNoteCrewRuleNotesSaved">Сохранены заметки автоматизации «%1$s» (версия %2$s)</string>
     <string name="recordNoteCrewRunWatchStarted">Начато наблюдение за рабочим процессом %1$s (выполнение %2$s).</string>

@@ -415,6 +415,7 @@
   "cardFirstmateRefusedMove": "„Přepnout na model {model}“ převede vašeho prvního důstojníka na jiný model stejného účtu a on tam vaše zprávy zodpoví.",
   "cardFirstmateRefusedNoOther": "Žádný jiný model tohoto účtu teď vašeho prvního důstojníka nemůže obsloužit. Vyberte v Nastavení jiný model nebo účet, nebo stiskněte „Zkusit znovu“, až bude tento model dostupný.",
   "cardFirstmateRefusedStopped": "{provider} pokaždé stejně odmítá požadavky vašeho prvního důstojníka na modelu {model}, takže to přestal zkoušet. Vaše zprávy zůstávají uložené.",
+  "cardFirstmateReplyRefusedNoOther": "Žádný jiný model tohoto účtu teď vašeho prvního důstojníka nemůže obsloužit. Vyberte v Nastavení jiný model nebo účet, nebo stiskněte „Zkusit znovu“ a zeptejte se tohoto modelu ještě jednou.",
   "cardFirstmateReplyRefusedStopped": "Infinitary odmítl, co poslal model {model}: {problem}. Váš první důstojník to přestal zkoušet a vaše zprávy zůstávají uložené.",
   "cardGateStripHeading": "„{label}“ nechá toto zastavené volání jednou proběhnout",
   "cardGateStripNote": "Před vaším kliknutím se nic nespustí. Stejné volání bude příště potřebovat další souhlas.",

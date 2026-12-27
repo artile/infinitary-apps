@@ -32278,6 +32278,41 @@ var PhoneCardCatalog = (function(exports) {
     }
     return `${provider} refused your first mate on ${model} the same way each time, so your first mate stopped trying. Your messages are kept.`;
   }
+  function cardFirstmateReplyRefusedNoOther() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يستطيع أي نموذج آخر من هذا الحساب تشغيل نائب القبطان الآن. اختر نموذجًا أو حسابًا آخر في الإعدادات، أو اضغط «إعادة المحاولة» لسؤال هذا النموذج مرة أخرى.`;
+      case "cs":
+        return `Žádný jiný model tohoto účtu teď vašeho prvního důstojníka nemůže obsloužit. Vyberte v Nastavení jiný model nebo účet, nebo stiskněte „Zkusit znovu“ a zeptejte se tohoto modelu ještě jednou.`;
+      case "de":
+        return `Kein anderes Modell dieses Kontos kann deinen ersten Offizier gerade ausführen. Wähl in den Einstellungen ein anderes Modell oder Konto, oder drück „Erneut versuchen“, um dieses noch einmal zu fragen.`;
+      case "es":
+        return `Ningún otro modelo de esta cuenta puede hacer funcionar a tu primer oficial ahora. Elige otro modelo o cuenta en Configuración, o presiona Reintentar para preguntarle a este una vez más.`;
+      case "fr":
+        return `Aucun autre modèle de ce compte ne peut faire fonctionner votre second pour l’instant. Choisissez un autre modèle ou compte dans les Réglages, ou appuyez sur Réessayer pour interroger celui-ci encore une fois.`;
+      case "ja":
+        return `このアカウントには、いま一等航海士として使えるほかのモデルがありません。設定で別のモデルかアカウントを選ぶか、「再試行」を押してこのモデルにもう一度尋ねてください。`;
+      case "ko":
+        return `지금 이 계정에는 일등항해사로 쓸 수 있는 다른 모델이 없어요. 설정에서 다른 모델이나 계정을 고르거나, 다시 시도를 눌러 이 모델에 한 번 더 물어보세요.`;
+      case "pl":
+        return `Żaden inny model tego konta nie może teraz obsługiwać twojego pierwszego oficera. Wybierz inny model lub konto w Ustawieniach albo naciśnij „Ponów”, aby zapytać ten jeszcze raz.`;
+      case "pt-BR":
+        return `Nenhum outro modelo desta conta pode rodar seu imediato agora. Escolha outro modelo ou conta em Ajustes, ou toque em Tentar de novo para perguntar a este mais uma vez.`;
+      case "ru":
+        return `Сейчас ни одна другая модель этого аккаунта не может работать старпомом. Выберите другую модель или аккаунт в Настройках либо нажмите «Повторить», чтобы спросить эту модель ещё раз.`;
+      case "vi":
+        return `Hiện không có mô hình nào khác của tài khoản này dùng được cho thuyền phó của bạn. Hãy chọn mô hình hoặc tài khoản khác trong Cài đặt, hoặc nhấn Thử lại để hỏi mô hình này thêm một lần nữa.`;
+      case "zh-Hans":
+        return `这个账户目前没有其他模型可以用作你的大副。请在“设置”中选择其他模型或账户，或点按“重试”再问这个模型一次。`;
+      case "zh-Hant":
+        return `這個帳號目前沒有其他模型可以用作你的大副。請在「設定」中選擇其他模型或帳號，或按「重試」再問這個模型一次。`;
+      case "en-XA":
+        return `[Ñö öţĥéŕ ɱöðéļ öƒ ţĥîš áççöûñţ çáñ ŕûñ ýöûŕ ƒîŕšţ ɱáţé ñöŵ. Çĥööšé áñöţĥéŕ ɱöðéļ öŕ áççöûñţ îñ Šéţţîñĝš, öŕ þŕéšš Ŕéţŕý ţö ášķ ţĥîš öñé öñçé ɱöŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮No other model of this account can run your first mate now. Choose another model or account in Settings, or press Retry to ask this one once more.‬`;
+    }
+    return `No other model of this account can run your first mate now. Choose another model or account in Settings, or press Retry to ask this one once more.`;
+  }
   function cardFirstmateReplyRefusedStopped(input) {
     const model = input.model;
     const problem = input.problem;
@@ -149734,37 +149769,37 @@ var PhoneCardCatalog = (function(exports) {
   function recordAttentionStuckGuidance() {
     switch (currentLanguage()) {
       case "ar":
-        return `ظل المزوّد يرفض طلبها بالطريقة نفسها، فتوقف التطبيق عن إعادة المحاولة واحتفظ برسالته. يختار نائب القبطان الآن بين إعادة تشغيلها في محادثة جديدة أو نقلها إلى نموذج آخر.`;
+        return `أي محاولة أخرى ستُرفض على الأرجح من جديد، فتوقف التطبيق عن إعادة المحاولة واحتفظ بالرسائل المنتظرة. يختار نائب القبطان الآن بين إعادة تشغيل المهمة في محادثة جديدة أو نقلها إلى نموذج آخر.`;
       case "cs":
-        return `Poskytovatel opakovaně stejným způsobem odmítal požadavek, takže aplikace přestala zkoušet znovu a uchovává jeho zprávu. Váš první důstojník rozhoduje, zda ho restartovat v nové konverzaci, nebo přesunout na jiný model.`;
+        return `Další pokus by byl nejspíš znovu odmítnut, takže aplikace přestala zkoušet znovu a uchovává čekající zprávy. Váš první důstojník rozhoduje, zda úkol restartovat v nové konverzaci, nebo přesunout na jiný model.`;
       case "de":
-        return `Der Anbieter hat die Anfrage immer wieder auf dieselbe Weise abgelehnt, deshalb hat die App aufgehört, es erneut zu versuchen, und behält seine Meldung. Dein erster Offizier entscheidet, ob er sie in einer neuen Unterhaltung neu startet oder zu einem anderen Modell verschiebt.`;
+        return `Ein weiterer Versuch würde wahrscheinlich wieder abgelehnt, deshalb hat die App aufgehört, es erneut zu versuchen, und behält die wartenden Nachrichten. Dein erster Offizier entscheidet, ob er die Aufgabe in einer neuen Unterhaltung neu startet oder zu einem anderen Modell verschiebt.`;
       case "es":
-        return `El proveedor siguió rechazando su solicitud de la misma manera, así que la app dejó de reintentar y conserva su mensaje. Tu primer oficial está decidiendo si reiniciarla en una conversación nueva o moverla a otro modelo.`;
+        return `Otro intento probablemente volvería a ser rechazado, así que la app dejó de reintentar y conserva los mensajes en espera. Tu primer oficial está decidiendo si reiniciar la tarea en una conversación nueva o moverla a otro modelo.`;
       case "fr":
-        return `Le fournisseur refusait sans cesse sa requête de la même façon, donc l’app a cessé de réessayer et garde son message. Votre second choisit entre la relancer dans une nouvelle conversation et la déplacer vers un autre modèle.`;
+        return `Un nouvel essai serait sans doute encore refusé, donc l’app a cessé de réessayer et garde les messages en attente. Votre second choisit entre relancer la tâche dans une nouvelle conversation et la déplacer vers un autre modèle.`;
       case "ja":
-        return `プロバイダーが同じようにリクエストを拒否し続けたため、アプリは再試行をやめ、そのメッセージを残しています。一等航海士が、新しい会話で再開するか別のモデルに移すかを選んでいます。`;
+        return `もう一度試してもおそらくまた拒否されるため、アプリは再試行をやめ、待機中のメッセージを残しています。一等航海士が、このタスクを新しい会話で再開するか別のモデルに移すかを選んでいます。`;
       case "ko":
-        return `제공자가 같은 방식으로 요청을 계속 거부해서 앱이 재시도를 멈추고 그 메시지를 보관하고 있어요. 일등항해사가 새 대화에서 다시 시작할지 다른 모델로 옮길지 고르고 있어요.`;
+        return `다시 시도해도 또 거부될 가능성이 커서 앱이 재시도를 멈추고, 기다리는 메시지를 보관하고 있어요. 일등항해사가 이 작업을 새 대화에서 다시 시작할지 다른 모델로 옮길지 고르고 있어요.`;
       case "pl":
-        return `Dostawca wciąż w ten sam sposób odrzucał żądanie, więc aplikacja przestała ponawiać próby i zachowuje jego komunikat. Twój pierwszy oficer wybiera, czy uruchomić je ponownie w nowej rozmowie, czy przenieść na inny model.`;
+        return `Kolejna próba prawdopodobnie znów zostałaby odrzucona, więc aplikacja przestała ponawiać próby i zachowuje oczekujące wiadomości. Twój pierwszy oficer wybiera, czy uruchomić zadanie ponownie w nowej rozmowie, czy przenieść je na inny model.`;
       case "pt-BR":
-        return `O provedor continuou recusando o pedido da mesma forma, então o app parou de tentar de novo e guarda a mensagem dele. Seu imediato está escolhendo entre reiniciá-la em uma nova conversa ou movê-la para outro modelo.`;
+        return `Outra tentativa provavelmente seria recusada de novo, então o app parou de tentar de novo e guarda as mensagens em espera. Seu imediato está escolhendo entre reiniciar a tarefa em uma nova conversa ou movê-la para outro modelo.`;
       case "ru":
-        return `Провайдер раз за разом одинаково отклонял запрос, поэтому приложение перестало повторять попытки и сохраняет его сообщение. Ваш старпом решает, перезапустить задачу в новом разговоре или перенести её на другую модель.`;
+        return `Новая попытка, скорее всего, снова была бы отклонена, поэтому приложение перестало повторять попытки и сохраняет ожидающие сообщения. Ваш старпом решает, перезапустить задачу в новом разговоре или перенести её на другую модель.`;
       case "vi":
-        return `Nhà cung cấp liên tục từ chối yêu cầu theo cùng một cách, nên ứng dụng đã ngừng thử lại và giữ thông báo của họ. Thuyền phó của bạn đang chọn khởi động lại nó trong một cuộc trò chuyện mới hay chuyển nó sang mô hình khác.`;
+        return `Thử thêm lần nữa có lẽ cũng sẽ bị từ chối, nên ứng dụng đã ngừng thử lại và giữ các tin nhắn đang chờ. Thuyền phó của bạn đang chọn khởi động lại tác vụ trong một cuộc trò chuyện mới hay chuyển nó sang mô hình khác.`;
       case "zh-Hans":
-        return `服务商一直以同样的方式拒绝它的请求，所以应用停止了重试，并保留了服务商的消息。你的大副正在决定是在新对话中重新开始它，还是把它移到另一个模型。`;
+        return `再试一次很可能还会被拒绝，所以应用停止了重试，并保留了等待中的消息。你的大副正在决定是在新对话中重新开始这个任务，还是把它移到另一个模型。`;
       case "zh-Hant":
-        return `供應商一直以同樣的方式拒絕它的請求，所以應用程式停止了重試，並保留了供應商的訊息。你的大副正在決定要在新的對話中重新開始它，還是把它移到另一個模型。`;
+        return `再試一次很可能還會被拒絕，所以應用程式停止了重試，並保留了等待中的訊息。你的大副正在決定要在新的對話中重新開始這個任務，還是把它移到另一個模型。`;
       case "en-XA":
-        return `[Ţĥé þŕöṽîðéŕ ķéþţ ŕéƒûšîñĝ îţš ŕéǫûéšţ ţĥé šáɱé ŵáý, šö ţĥé áþþ šţöþþéð ŕéţŕýîñĝ áñð ķééþš îţš ɱéššáĝé. Ýöûŕ ƒîŕšţ ɱáţé îš çĥööšîñĝ ŵĥéţĥéŕ ţö ŕéšţáŕţ îţ îñ á ñéŵ çöñṽéŕšáţîöñ öŕ ɱöṽé îţ ţö áñöţĥéŕ ɱöðéļ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Åñöţĥéŕ ţŕý ŵöûļð ļîķéļý ƀé ŕéƒûšéð áĝáîñ, šö ţĥé áþþ šţöþþéð ŕéţŕýîñĝ áñð ķééþš ţĥé ɱéššáĝéš šţîļļ ŵáîţîñĝ. Ýöûŕ ƒîŕšţ ɱáţé îš çĥööšîñĝ ŵĥéţĥéŕ ţö ŕéšţáŕţ ţĥé ţášķ îñ á ñéŵ çöñṽéŕšáţîöñ öŕ ɱöṽé îţ ţö áñöţĥéŕ ɱöðéļ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮The provider kept refusing its request the same way, so the app stopped retrying and keeps its message. Your first mate is choosing whether to restart it in a new conversation or move it to another model.‬`;
+        return `‮Another try would likely be refused again, so the app stopped retrying and keeps the messages still waiting. Your first mate is choosing whether to restart the task in a new conversation or move it to another model.‬`;
     }
-    return `The provider kept refusing its request the same way, so the app stopped retrying and keeps its message. Your first mate is choosing whether to restart it in a new conversation or move it to another model.`;
+    return `Another try would likely be refused again, so the app stopped retrying and keeps the messages still waiting. Your first mate is choosing whether to restart the task in a new conversation or move it to another model.`;
   }
   function recordAttentionTurnStopped() {
     switch (currentLanguage()) {
@@ -163569,37 +163604,37 @@ var PhoneCardCatalog = (function(exports) {
   function recordNoteCrewRestartedAfterRefusals() {
     switch (currentLanguage()) {
       case "ar":
-        return `أعاد نائب القبطان تشغيلها في محادثة جديدة، لأن المزوّد ظل يرفض طلباتها بالطريقة نفسها؛ المحادثة السابقة محفوظة`;
+        return `أعاد نائب القبطان تشغيلها في محادثة جديدة، لأن أي محاولة أخرى في السابقة كانت ستُرفض على الأرجح من جديد؛ المحادثة السابقة محفوظة`;
       case "cs":
-        return `první důstojník ho restartoval v nové konverzaci, protože poskytovatel opakovaně stejným způsobem odmítal jeho požadavky; ta dřívější zůstává uložena`;
+        return `první důstojník ho restartoval v nové konverzaci, protože další pokus v té dřívější by byl nejspíš znovu odmítnut; ta dřívější zůstává uložena`;
       case "de":
-        return `der erste Offizier hat sie in einer neuen Unterhaltung neu gestartet, weil der Anbieter ihre Anfragen immer wieder auf dieselbe Weise abgelehnt hat; die frühere bleibt erhalten`;
+        return `der erste Offizier hat sie in einer neuen Unterhaltung neu gestartet, weil ein weiterer Versuch in der früheren wahrscheinlich wieder abgelehnt würde; die frühere bleibt erhalten`;
       case "es":
-        return `el primer oficial la reinició en una conversación nueva, porque el proveedor seguía rechazando sus solicitudes de la misma manera; la anterior se conserva`;
+        return `el primer oficial la reinició en una conversación nueva, porque otro intento en la anterior probablemente volvería a ser rechazado; la anterior se conserva`;
       case "fr":
-        return `le second a relancé l’équipier dans une nouvelle conversation, car le fournisseur refusait sans cesse ses requêtes de la même façon ; la précédente est conservée`;
+        return `le second a relancé l’équipier dans une nouvelle conversation, car un nouvel essai dans la précédente serait sans doute encore refusé ; la précédente est conservée`;
       case "ja":
-        return `プロバイダーが同じようにリクエストを拒否し続けたため、一等航海士が新しい会話で再開しました。以前の会話は残っています`;
+        return `以前の会話でもう一度試してもおそらくまた拒否されるため、一等航海士が新しい会話で再開しました。以前の会話は残っています`;
       case "ko":
-        return `제공자가 같은 방식으로 요청을 계속 거부해서 일등항해사가 새 대화에서 다시 시작했어요. 이전 대화는 보관돼요`;
+        return `이전 대화에서 다시 시도해도 또 거부될 가능성이 커서 일등항해사가 새 대화에서 다시 시작했어요. 이전 대화는 보관돼요`;
       case "pl":
-        return `pierwszy oficer uruchomił je ponownie w nowej rozmowie, bo dostawca wciąż w ten sam sposób odrzucał jego żądania; wcześniejsza rozmowa zostaje zachowana`;
+        return `pierwszy oficer uruchomił je ponownie w nowej rozmowie, bo kolejna próba we wcześniejszej prawdopodobnie znów zostałaby odrzucona; wcześniejsza rozmowa zostaje zachowana`;
       case "pt-BR":
-        return `o imediato reiniciou o tripulante em uma nova conversa, porque o provedor continuou recusando os pedidos dele da mesma forma; a anterior fica guardada`;
+        return `o imediato reiniciou o tripulante em uma nova conversa, porque outra tentativa na anterior provavelmente seria recusada de novo; a anterior fica guardada`;
       case "ru":
-        return `старпом перезапустил его в новом разговоре, потому что провайдер раз за разом одинаково отклонял его запросы; прежний разговор сохранён`;
+        return `старпом перезапустил его в новом разговоре, потому что новая попытка в прежнем, скорее всего, снова была бы отклонена; прежний разговор сохранён`;
       case "vi":
-        return `thuyền phó đã khởi động lại nó trong một cuộc trò chuyện mới, vì nhà cung cấp liên tục từ chối các yêu cầu của nó theo cùng một cách; cuộc trò chuyện trước được giữ lại`;
+        return `thuyền phó đã khởi động lại nó trong một cuộc trò chuyện mới, vì thử thêm lần nữa trong cuộc trò chuyện trước có lẽ cũng sẽ bị từ chối; cuộc trò chuyện trước được giữ lại`;
       case "zh-Hans":
-        return `大副在新对话中重新开始了它，因为服务商一直以同样的方式拒绝它的请求；之前的对话已保留`;
+        return `大副在新对话中重新开始了它，因为在之前的对话中再试一次很可能还会被拒绝；之前的对话已保留`;
       case "zh-Hant":
-        return `大副已在新的對話中重新開始它，因為供應商一直以同樣的方式拒絕它的請求；先前的對話會保留`;
+        return `大副已在新的對話中重新開始它，因為在先前的對話中再試一次很可能還會被拒絕；先前的對話會保留`;
       case "en-XA":
-        return `[ţĥé ƒîŕšţ ɱáţé ŕéšţáŕţéð îţ îñ á ñéŵ çöñṽéŕšáţîöñ, ƀéçáûšé ţĥé þŕöṽîðéŕ ķéþţ ŕéƒûšîñĝ îţš ŕéǫûéšţš ţĥé šáɱé ŵáý; ţĥé éáŕļîéŕ öñé îš ķéþţ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[ţĥé ƒîŕšţ ɱáţé ŕéšţáŕţéð îţ îñ á ñéŵ çöñṽéŕšáţîöñ, ƀéçáûšé áñöţĥéŕ ţŕý îñ ţĥé éáŕļîéŕ öñé ŵöûļð ļîķéļý ƀé ŕéƒûšéð áĝáîñ; ţĥé éáŕļîéŕ öñé îš ķéþţ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮the first mate restarted it in a new conversation, because the provider kept refusing its requests the same way; the earlier one is kept‬`;
+        return `‮the first mate restarted it in a new conversation, because another try in the earlier one would likely be refused again; the earlier one is kept‬`;
     }
-    return `the first mate restarted it in a new conversation, because the provider kept refusing its requests the same way; the earlier one is kept`;
+    return `the first mate restarted it in a new conversation, because another try in the earlier one would likely be refused again; the earlier one is kept`;
   }
   function recordNoteCrewRuleNotesDropped() {
     switch (currentLanguage()) {
@@ -364182,6 +364217,7 @@ var PhoneCardCatalog = (function(exports) {
     cardFirstmateRefusedMove,
     cardFirstmateRefusedNoOther,
     cardFirstmateRefusedStopped,
+    cardFirstmateReplyRefusedNoOther,
     cardFirstmateReplyRefusedStopped,
     cardGateStripHeading,
     cardGateStripNote,
@@ -373651,6 +373687,7 @@ var PhoneCardCatalog = (function(exports) {
     "cardFirstmateRefusedMove": ["model"],
     "cardFirstmateRefusedNoOther": [],
     "cardFirstmateRefusedStopped": ["model", "provider"],
+    "cardFirstmateReplyRefusedNoOther": [],
     "cardFirstmateReplyRefusedStopped": ["model", "problem"],
     "cardGateStripHeading": ["label"],
     "cardGateStripNote": [],
@@ -383125,6 +383162,7 @@ var PhoneCardCatalog = (function(exports) {
     cardFirstmateRefusedMove,
     cardFirstmateRefusedNoOther,
     cardFirstmateRefusedStopped,
+    cardFirstmateReplyRefusedNoOther,
     cardFirstmateReplyRefusedStopped,
     cardGateStripHeading,
     cardGateStripNote,

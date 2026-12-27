@@ -952,6 +952,7 @@
 "cardFirstmateRefusedMove" = "%1$@ に移動すると、一等航海士は同じアカウントの別のモデルに切り替わり、そこでメッセージに答えます。";
 "cardFirstmateRefusedNoOther" = "このアカウントには、いま一等航海士として使えるほかのモデルがありません。設定で別のモデルかアカウントを選ぶか、このモデルが使えるようになってから「再試行」を押してください。";
 "cardFirstmateRefusedStopped" = "%2$@ が %1$@ での一等航海士のリクエストを毎回同じ理由で拒否したため、一等航海士は再試行を止めました。メッセージは保存されています。";
+"cardFirstmateReplyRefusedNoOther" = "このアカウントには、いま一等航海士として使えるほかのモデルがありません。設定で別のモデルかアカウントを選ぶか、「再試行」を押してこのモデルにもう一度尋ねてください。";
 "cardFirstmateReplyRefusedStopped" = "Infinitary は %1$@ が送った内容を拒否しました: %2$@。一等航海士は再試行を止めました。メッセージは保存されています。";
 "cardGateStripHeading" = "%1$@ で、止められたこの呼び出しを一度だけ実行します";
 "cardGateStripNote" = "クリックするまで何も実行されません。同じ呼び出しをもう一度行うには、改めて許可が必要です。";
@@ -5098,7 +5099,7 @@
 "recordAttentionPausedGuidance" = "まだ理由は報告されていません。";
 "recordAttentionProblem" = "%1$@。";
 "recordAttentionStartTime" = "記録された開始時刻は、作業が再開したことを保証するものではありません。";
-"recordAttentionStuckGuidance" = "プロバイダーが同じようにリクエストを拒否し続けたため、アプリは再試行をやめ、そのメッセージを残しています。一等航海士が、新しい会話で再開するか別のモデルに移すかを選んでいます。";
+"recordAttentionStuckGuidance" = "もう一度試してもおそらくまた拒否されるため、アプリは再試行をやめ、待機中のメッセージを残しています。一等航海士が、このタスクを新しい会話で再開するか別のモデルに移すかを選んでいます。";
 "recordAttentionTurnStopped" = "ターンが終わる前に止められました。";
 "recordCancelRequested" = "キャンセルを要求";
 "recordCardClosed" = "終了";
@@ -5437,7 +5438,7 @@
 "recordNoteCrewQuietMayBeStuckOn" = "%1$@分間動きがありません。止まっている可能性があります。%2$@";
 "recordNoteCrewRequestLimited" = "%3$@ の間進展がなかったため、乗組員に代わって %2$@ に応答しました。最後のステップ：%1$@";
 "recordNoteCrewRestartedAfterCrashes" = "ターンの実行中にアプリが2回続けて予期せず停止したため、一等航海士が新しい会話で再開しました。以前の会話は残っています";
-"recordNoteCrewRestartedAfterRefusals" = "プロバイダーが同じようにリクエストを拒否し続けたため、一等航海士が新しい会話で再開しました。以前の会話は残っています";
+"recordNoteCrewRestartedAfterRefusals" = "以前の会話でもう一度試してもおそらくまた拒否されるため、一等航海士が新しい会話で再開しました。以前の会話は残っています";
 "recordNoteCrewRuleNotesDropped" = "このタスクが担っていた自動化が削除されたため、報告されたメモは保存されませんでした";
 "recordNoteCrewRuleNotesSaved" = "自動化「%1$@」のメモを保存しました（バージョン %2$@）";
 "recordNoteCrewRunWatchStarted" = "%1$@（実行 %2$@）の監視を開始しました。";

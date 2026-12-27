@@ -952,6 +952,7 @@
 "cardFirstmateRefusedMove" = "Pasar a %1$@ pone a tu primer oficial en otro modelo de la misma cuenta, y ahí responde a tus mensajes.";
 "cardFirstmateRefusedNoOther" = "Ningún otro modelo de esta cuenta puede hacer funcionar a tu primer oficial ahora. Elige otro modelo o cuenta en Configuración, o presiona Reintentar cuando este esté disponible.";
 "cardFirstmateRefusedStopped" = "%2$@ rechaza a tu primer oficial en %1$@ siempre de la misma forma, así que dejó de intentarlo. Tus mensajes se guardan.";
+"cardFirstmateReplyRefusedNoOther" = "Ningún otro modelo de esta cuenta puede hacer funcionar a tu primer oficial ahora. Elige otro modelo o cuenta en Configuración, o presiona Reintentar para preguntarle a este una vez más.";
 "cardFirstmateReplyRefusedStopped" = "Infinitary rechazó lo que envió %1$@: %2$@. Tu primer oficial dejó de intentarlo y tus mensajes se guardan.";
 "cardGateStripHeading" = "%1$@ deja que esta llamada detenida se ejecute una vez";
 "cardGateStripNote" = "Nada se ejecuta antes de tu clic. La misma llamada otra vez necesita otro sí.";
@@ -5098,7 +5099,7 @@
 "recordAttentionPausedGuidance" = "Aún no se ha informado ningún motivo.";
 "recordAttentionProblem" = "%1$@.";
 "recordAttentionStartTime" = "La hora de inicio registrada no garantiza que el trabajo se haya reanudado.";
-"recordAttentionStuckGuidance" = "El proveedor siguió rechazando su solicitud de la misma manera, así que la app dejó de reintentar y conserva su mensaje. Tu primer oficial está decidiendo si reiniciarla en una conversación nueva o moverla a otro modelo.";
+"recordAttentionStuckGuidance" = "Otro intento probablemente volvería a ser rechazado, así que la app dejó de reintentar y conserva los mensajes en espera. Tu primer oficial está decidiendo si reiniciar la tarea en una conversación nueva o moverla a otro modelo.";
 "recordAttentionTurnStopped" = "Su turno se detuvo antes de terminar.";
 "recordCancelRequested" = "cancelación solicitada";
 "recordCardClosed" = "Cerrada";
@@ -5437,7 +5438,7 @@
 "recordNoteCrewQuietMayBeStuckOn" = "sin actividad durante %1$@ min; puede haberse atascado; %2$@";
 "recordNoteCrewRequestLimited" = "respondió a %2$@ en nombre del tripulante tras %3$@ sin avances; su último paso: %1$@";
 "recordNoteCrewRestartedAfterCrashes" = "el primer oficial la reinició en una conversación nueva, porque la app se cerró de forma inesperada dos veces seguidas mientras se ejecutaba su turno; la anterior se conserva";
-"recordNoteCrewRestartedAfterRefusals" = "el primer oficial la reinició en una conversación nueva, porque el proveedor seguía rechazando sus solicitudes de la misma manera; la anterior se conserva";
+"recordNoteCrewRestartedAfterRefusals" = "el primer oficial la reinició en una conversación nueva, porque otro intento en la anterior probablemente volvería a ser rechazado; la anterior se conserva";
 "recordNoteCrewRuleNotesDropped" = "Se eliminó la automatización a la que servía esta tarea, así que no se conservaron las notas que informó";
 "recordNoteCrewRuleNotesSaved" = "Se guardaron las notas de la automatización «%1$@» (versión %2$@)";
 "recordNoteCrewRunWatchStarted" = "Empezó a vigilar %1$@ (ejecución %2$@).";

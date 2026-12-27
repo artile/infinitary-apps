@@ -188,7 +188,8 @@ A plan can leave out a model its account lists, so the first mate's own model, t
 - Its failure card says so (`firstmateRefusedCard`) and offers "Move to <model>" beside Retry:
   the app's pick among the other models of the same account that the account has neither refused nor holds (`FirstmateRefusals.raiseCard`).
   With none left it offers Open settings beside Retry.
-  Where the app itself refused what the model sent, the card names the rule in place of the provider's words.
+  Where the app itself refused what the model sent, the card names the rule in place of the provider's words,
+  and with no other model it says that Retry asks the same one once more, since the model is there to answer.
 - A conversation that itself breaks a custom connection's rule goes on once in a fresh one first,
   as a full conversation does ([runaway hardening](firstmate-runaway-hardening.md)),
   since nobody else can restart the first mate's.

@@ -1013,6 +1013,7 @@ object PhoneMessages {
     fun `cardFirstmateRefusedMove`(`model`: String): String = PhoneWords.format("cardFirstmateRefusedMove", listOf(`model`))
     fun `cardFirstmateRefusedNoOther`(): String = PhoneWords.format("cardFirstmateRefusedNoOther", listOf())
     fun `cardFirstmateRefusedStopped`(`model`: String, `provider`: String): String = PhoneWords.format("cardFirstmateRefusedStopped", listOf(`model`, `provider`))
+    fun `cardFirstmateReplyRefusedNoOther`(): String = PhoneWords.format("cardFirstmateReplyRefusedNoOther", listOf())
     fun `cardFirstmateReplyRefusedStopped`(`model`: String, `problem`: String): String = PhoneWords.format("cardFirstmateReplyRefusedStopped", listOf(`model`, `problem`))
     fun `cardGateStripHeading`(`label`: String): String = PhoneWords.format("cardGateStripHeading", listOf(`label`))
     fun `cardGateStripNote`(): String = PhoneWords.format("cardGateStripNote", listOf())

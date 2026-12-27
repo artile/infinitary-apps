@@ -1123,6 +1123,7 @@
     <string name="cardFirstmateRefusedMove">改用 %1$s 會讓你的大副換到同一帳號的另一個模型，並在那裡回覆你的訊息。</string>
     <string name="cardFirstmateRefusedNoOther">這個帳號目前沒有其他模型可以用作你的大副。請在「設定」中選擇其他模型或帳號，或等這個模型可用後按「重試」。</string>
     <string name="cardFirstmateRefusedStopped">%2$s 每次都以同樣的理由拒絕你的大副使用 %1$s，所以大副已停止重試。你的訊息已儲存。</string>
+    <string name="cardFirstmateReplyRefusedNoOther">這個帳號目前沒有其他模型可以用作你的大副。請在「設定」中選擇其他模型或帳號，或按「重試」再問這個模型一次。</string>
     <string name="cardFirstmateReplyRefusedStopped">Infinitary 拒絕了 %1$s 傳送的內容：%2$s。大副已停止重試，你的訊息已儲存。</string>
     <string name="cardGateStripHeading">「%1$s」讓這個被攔下的呼叫執行一次</string>
     <string name="cardGateStripNote">點擊之前不會執行任何內容。同一呼叫再次執行需要再次同意。</string>
@@ -5695,7 +5696,7 @@
     <string name="recordAttentionPausedGuidance">還沒有回報原因。</string>
     <string name="recordAttentionProblem">%1$s。</string>
     <string name="recordAttentionStartTime">記錄的開始時間不代表工作已經恢復。</string>
-    <string name="recordAttentionStuckGuidance">供應商一直以同樣的方式拒絕它的請求，所以應用程式停止了重試，並保留了供應商的訊息。你的大副正在決定要在新的對話中重新開始它，還是把它移到另一個模型。</string>
+    <string name="recordAttentionStuckGuidance">再試一次很可能還會被拒絕，所以應用程式停止了重試，並保留了等待中的訊息。你的大副正在決定要在新的對話中重新開始這個任務，還是把它移到另一個模型。</string>
     <string name="recordAttentionTurnStopped">它的這一輪在完成前被停止了。</string>
     <string name="recordCancelRequested">已要求取消</string>
     <string name="recordCardClosed">已關閉</string>
@@ -6073,7 +6074,7 @@
     </plurals>
     <string name="recordNoteCrewRequestLimited">%2$s 過了 %3$s 仍沒有進展，已替船員回應；它的最後一步：%1$s</string>
     <string name="recordNoteCrewRestartedAfterCrashes">大副已在新的對話中重新開始它，因為它這一輪執行時應用程式連續兩次意外停止；先前的對話會保留</string>
-    <string name="recordNoteCrewRestartedAfterRefusals">大副已在新的對話中重新開始它，因為供應商一直以同樣的方式拒絕它的請求；先前的對話會保留</string>
+    <string name="recordNoteCrewRestartedAfterRefusals">大副已在新的對話中重新開始它，因為在先前的對話中再試一次很可能還會被拒絕；先前的對話會保留</string>
     <string name="recordNoteCrewRuleNotesDropped">這項任務所服務的自動化已被刪除，所以沒有保留它回報的筆記</string>
     <string name="recordNoteCrewRuleNotesSaved">已儲存自動化「%1$s」的筆記（版本 %2$s）</string>
     <string name="recordNoteCrewRunWatchStarted">已開始關注 %1$s（執行 %2$s）。</string>

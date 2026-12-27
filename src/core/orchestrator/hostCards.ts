@@ -802,7 +802,9 @@ export function firstmateRefusedCard(input: {
   const retry = said("cardBodyRetry");
   const way = other
     ? said("cardFirstmateRefusedMove", { model: other.name })
-    : said("cardFirstmateRefusedNoOther");
+    : problem
+      ? said("cardFirstmateReplyRefusedNoOther")
+      : said("cardFirstmateRefusedNoOther");
   return hostCard({
     id: FIRSTMATE_FAILURE_CARD_ID,
     title: FIRSTMATE_FAILURE_TITLE,

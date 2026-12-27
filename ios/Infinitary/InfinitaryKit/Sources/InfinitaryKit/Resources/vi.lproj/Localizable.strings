@@ -952,6 +952,7 @@
 "cardFirstmateRefusedMove" = "Chọn Chuyển sang %1$@ sẽ chuyển thuyền phó của bạn sang một mô hình khác của cùng tài khoản, và trả lời tin nhắn của bạn tại đó.";
 "cardFirstmateRefusedNoOther" = "Hiện không có mô hình nào khác của tài khoản này dùng được cho thuyền phó của bạn. Hãy chọn mô hình hoặc tài khoản khác trong Cài đặt, hoặc nhấn Thử lại khi mô hình này dùng được.";
 "cardFirstmateRefusedStopped" = "%2$@ lần nào cũng từ chối thuyền phó của bạn trên %1$@ với cùng một lý do, nên thuyền phó đã ngừng thử. Tin nhắn của bạn được giữ lại.";
+"cardFirstmateReplyRefusedNoOther" = "Hiện không có mô hình nào khác của tài khoản này dùng được cho thuyền phó của bạn. Hãy chọn mô hình hoặc tài khoản khác trong Cài đặt, hoặc nhấn Thử lại để hỏi mô hình này thêm một lần nữa.";
 "cardFirstmateReplyRefusedStopped" = "Infinitary đã từ chối nội dung %1$@ gửi: %2$@. Thuyền phó của bạn đã ngừng thử, và tin nhắn của bạn được giữ lại.";
 "cardGateStripHeading" = "%1$@ cho lệnh gọi bị dừng này chạy một lần";
 "cardGateStripNote" = "Không có gì chạy trước khi bạn nhấp. Cùng lệnh gọi đó lần sau cần một lần đồng ý khác.";
@@ -5098,7 +5099,7 @@
 "recordAttentionPausedGuidance" = "Chưa có lý do nào được báo cáo.";
 "recordAttentionProblem" = "%1$@.";
 "recordAttentionStartTime" = "Thời gian bắt đầu được ghi nhận không đảm bảo rằng công việc đã tiếp tục.";
-"recordAttentionStuckGuidance" = "Nhà cung cấp liên tục từ chối yêu cầu theo cùng một cách, nên ứng dụng đã ngừng thử lại và giữ thông báo của họ. Thuyền phó của bạn đang chọn khởi động lại nó trong một cuộc trò chuyện mới hay chuyển nó sang mô hình khác.";
+"recordAttentionStuckGuidance" = "Thử thêm lần nữa có lẽ cũng sẽ bị từ chối, nên ứng dụng đã ngừng thử lại và giữ các tin nhắn đang chờ. Thuyền phó của bạn đang chọn khởi động lại tác vụ trong một cuộc trò chuyện mới hay chuyển nó sang mô hình khác.";
 "recordAttentionTurnStopped" = "Lượt của nó đã bị dừng trước khi xong.";
 "recordCancelRequested" = "đã yêu cầu hủy";
 "recordCardClosed" = "Đã đóng";
@@ -5437,7 +5438,7 @@
 "recordNoteCrewQuietMayBeStuckOn" = "im lặng %1$@ phút; có thể đang bị kẹt; %2$@";
 "recordNoteCrewRequestLimited" = "đã trả lời %2$@ thay cho thủy thủ sau %3$@ không có tiến triển; bước cuối cùng của nó: %1$@";
 "recordNoteCrewRestartedAfterCrashes" = "thuyền phó đã khởi động lại nó trong một cuộc trò chuyện mới, vì ứng dụng đã dừng bất ngờ hai lần liên tiếp khi lượt của nó đang chạy; cuộc trò chuyện trước được giữ lại";
-"recordNoteCrewRestartedAfterRefusals" = "thuyền phó đã khởi động lại nó trong một cuộc trò chuyện mới, vì nhà cung cấp liên tục từ chối các yêu cầu của nó theo cùng một cách; cuộc trò chuyện trước được giữ lại";
+"recordNoteCrewRestartedAfterRefusals" = "thuyền phó đã khởi động lại nó trong một cuộc trò chuyện mới, vì thử thêm lần nữa trong cuộc trò chuyện trước có lẽ cũng sẽ bị từ chối; cuộc trò chuyện trước được giữ lại";
 "recordNoteCrewRuleNotesDropped" = "Tự động hóa mà tác vụ này phục vụ đã bị xóa, nên các ghi chú nó báo cáo không được giữ lại";
 "recordNoteCrewRuleNotesSaved" = "Đã lưu các ghi chú của tự động hóa “%1$@” (phiên bản %2$@)";
 "recordNoteCrewRunWatchStarted" = "Đã bắt đầu theo dõi %1$@ (lần chạy %2$@).";

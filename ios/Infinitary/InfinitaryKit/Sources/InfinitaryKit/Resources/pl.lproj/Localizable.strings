@@ -952,6 +952,7 @@
 "cardFirstmateRefusedMove" = "„Przenieś na model %1$@” przenosi twojego pierwszego oficera na inny model tego samego konta i tam odpowie on na twoje wiadomości.";
 "cardFirstmateRefusedNoOther" = "Żaden inny model tego konta nie może teraz obsługiwać twojego pierwszego oficera. Wybierz inny model lub konto w Ustawieniach albo naciśnij „Ponów”, gdy ten będzie dostępny.";
 "cardFirstmateRefusedStopped" = "%2$@ za każdym razem tak samo odrzuca zapytania twojego pierwszego oficera na modelu %1$@, więc przestał on próbować. Twoje wiadomości są zachowane.";
+"cardFirstmateReplyRefusedNoOther" = "Żaden inny model tego konta nie może teraz obsługiwać twojego pierwszego oficera. Wybierz inny model lub konto w Ustawieniach albo naciśnij „Ponów”, aby zapytać ten jeszcze raz.";
 "cardFirstmateReplyRefusedStopped" = "Infinitary odrzucił to, co wysłał model %1$@: %2$@. Twój pierwszy oficer przestał próbować, a twoje wiadomości są zachowane.";
 "cardGateStripHeading" = "„%1$@” pozwala raz uruchomić to zatrzymane wywołanie";
 "cardGateStripNote" = "Nic nie zostanie uruchomione przed twoim kliknięciem. Ponowne takie samo wywołanie wymaga kolejnej zgody.";
@@ -5098,7 +5099,7 @@
 "recordAttentionPausedGuidance" = "Nie zgłoszono jeszcze powodu.";
 "recordAttentionProblem" = "%1$@.";
 "recordAttentionStartTime" = "Zapisany czas uruchomienia nie gwarantuje, że praca została wznowiona.";
-"recordAttentionStuckGuidance" = "Dostawca wciąż w ten sam sposób odrzucał żądanie, więc aplikacja przestała ponawiać próby i zachowuje jego komunikat. Twój pierwszy oficer wybiera, czy uruchomić je ponownie w nowej rozmowie, czy przenieść na inny model.";
+"recordAttentionStuckGuidance" = "Kolejna próba prawdopodobnie znów zostałaby odrzucona, więc aplikacja przestała ponawiać próby i zachowuje oczekujące wiadomości. Twój pierwszy oficer wybiera, czy uruchomić zadanie ponownie w nowej rozmowie, czy przenieść je na inny model.";
 "recordAttentionTurnStopped" = "Jej tura została zatrzymana, zanim się skończyła.";
 "recordCancelRequested" = "poproszono o anulowanie";
 "recordCardClosed" = "Zamknięta";
@@ -5437,7 +5438,7 @@
 "recordNoteCrewQuietMayBeStuckOn" = "bez aktywności od %1$@ min; możliwe, że praca utknęła; %2$@";
 "recordNoteCrewRequestLimited" = "na wywołanie %2$@ odpowiedziano członkowi załogi po %3$@ bez postępu; ostatni krok: %1$@";
 "recordNoteCrewRestartedAfterCrashes" = "pierwszy oficer uruchomił je ponownie w nowej rozmowie, bo aplikacja dwukrotnie z rzędu nieoczekiwanie zatrzymała się w trakcie jego tury; wcześniejsza rozmowa zostaje zachowana";
-"recordNoteCrewRestartedAfterRefusals" = "pierwszy oficer uruchomił je ponownie w nowej rozmowie, bo dostawca wciąż w ten sam sposób odrzucał jego żądania; wcześniejsza rozmowa zostaje zachowana";
+"recordNoteCrewRestartedAfterRefusals" = "pierwszy oficer uruchomił je ponownie w nowej rozmowie, bo kolejna próba we wcześniejszej prawdopodobnie znów zostałaby odrzucona; wcześniejsza rozmowa zostaje zachowana";
 "recordNoteCrewRuleNotesDropped" = "Automatyzację, której służyło to zadanie, usunięto, więc zgłoszonych przez nie notatek nie zachowano";
 "recordNoteCrewRuleNotesSaved" = "Zapisano notatki automatyzacji „%1$@” (wersja %2$@)";
 "recordNoteCrewRunWatchStarted" = "Rozpoczęto obserwowanie workflow %1$@ (przebieg %2$@).";

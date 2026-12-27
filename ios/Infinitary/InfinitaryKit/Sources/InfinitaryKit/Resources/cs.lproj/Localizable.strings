@@ -952,6 +952,7 @@
 "cardFirstmateRefusedMove" = "„Přepnout na model %1$@“ převede vašeho prvního důstojníka na jiný model stejného účtu a on tam vaše zprávy zodpoví.";
 "cardFirstmateRefusedNoOther" = "Žádný jiný model tohoto účtu teď vašeho prvního důstojníka nemůže obsloužit. Vyberte v Nastavení jiný model nebo účet, nebo stiskněte „Zkusit znovu“, až bude tento model dostupný.";
 "cardFirstmateRefusedStopped" = "%2$@ pokaždé stejně odmítá požadavky vašeho prvního důstojníka na modelu %1$@, takže to přestal zkoušet. Vaše zprávy zůstávají uložené.";
+"cardFirstmateReplyRefusedNoOther" = "Žádný jiný model tohoto účtu teď vašeho prvního důstojníka nemůže obsloužit. Vyberte v Nastavení jiný model nebo účet, nebo stiskněte „Zkusit znovu“ a zeptejte se tohoto modelu ještě jednou.";
 "cardFirstmateReplyRefusedStopped" = "Infinitary odmítl, co poslal model %1$@: %2$@. Váš první důstojník to přestal zkoušet a vaše zprávy zůstávají uložené.";
 "cardGateStripHeading" = "„%1$@“ nechá toto zastavené volání jednou proběhnout";
 "cardGateStripNote" = "Před vaším kliknutím se nic nespustí. Stejné volání bude příště potřebovat další souhlas.";
@@ -5098,7 +5099,7 @@
 "recordAttentionPausedGuidance" = "Zatím nebyl nahlášen žádný důvod.";
 "recordAttentionProblem" = "%1$@.";
 "recordAttentionStartTime" = "Zaznamenaný čas spuštění nezaručuje, že práce znovu běží.";
-"recordAttentionStuckGuidance" = "Poskytovatel opakovaně stejným způsobem odmítal požadavek, takže aplikace přestala zkoušet znovu a uchovává jeho zprávu. Váš první důstojník rozhoduje, zda ho restartovat v nové konverzaci, nebo přesunout na jiný model.";
+"recordAttentionStuckGuidance" = "Další pokus by byl nejspíš znovu odmítnut, takže aplikace přestala zkoušet znovu a uchovává čekající zprávy. Váš první důstojník rozhoduje, zda úkol restartovat v nové konverzaci, nebo přesunout na jiný model.";
 "recordAttentionTurnStopped" = "Jeho kolo bylo zastaveno dřív, než skončilo.";
 "recordCancelRequested" = "požádáno o zrušení";
 "recordCardClosed" = "Zavřeno";
@@ -5437,7 +5438,7 @@
 "recordNoteCrewQuietMayBeStuckOn" = "bez aktivity %1$@ min; možná se zasekl; %2$@";
 "recordNoteCrewRequestLimited" = "za člena posádky odpověděl na %2$@ po %3$@ bez postupu; jeho poslední krok: %1$@";
 "recordNoteCrewRestartedAfterCrashes" = "první důstojník ho restartoval v nové konverzaci, protože se aplikace během jeho kola dvakrát po sobě neočekávaně ukončila; ta dřívější zůstává uložena";
-"recordNoteCrewRestartedAfterRefusals" = "první důstojník ho restartoval v nové konverzaci, protože poskytovatel opakovaně stejným způsobem odmítal jeho požadavky; ta dřívější zůstává uložena";
+"recordNoteCrewRestartedAfterRefusals" = "první důstojník ho restartoval v nové konverzaci, protože další pokus v té dřívější by byl nejspíš znovu odmítnut; ta dřívější zůstává uložena";
 "recordNoteCrewRuleNotesDropped" = "Automatizace, které tento úkol sloužil, byla smazána, takže poznámky, které úkol ohlásil, nebyly zachovány";
 "recordNoteCrewRuleNotesSaved" = "Uloženy poznámky automatizace „%1$@“ (verze %2$@)";
 "recordNoteCrewRunWatchStarted" = "Zahájeno sledování: %1$@ (běh %2$@).";

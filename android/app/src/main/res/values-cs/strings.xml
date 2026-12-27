@@ -1291,6 +1291,7 @@
     <string name="cardFirstmateRefusedMove">„Přepnout na model %1$s“ převede vašeho prvního důstojníka na jiný model stejného účtu a on tam vaše zprávy zodpoví.</string>
     <string name="cardFirstmateRefusedNoOther">Žádný jiný model tohoto účtu teď vašeho prvního důstojníka nemůže obsloužit. Vyberte v Nastavení jiný model nebo účet, nebo stiskněte „Zkusit znovu“, až bude tento model dostupný.</string>
     <string name="cardFirstmateRefusedStopped">%2$s pokaždé stejně odmítá požadavky vašeho prvního důstojníka na modelu %1$s, takže to přestal zkoušet. Vaše zprávy zůstávají uložené.</string>
+    <string name="cardFirstmateReplyRefusedNoOther">Žádný jiný model tohoto účtu teď vašeho prvního důstojníka nemůže obsloužit. Vyberte v Nastavení jiný model nebo účet, nebo stiskněte „Zkusit znovu“ a zeptejte se tohoto modelu ještě jednou.</string>
     <string name="cardFirstmateReplyRefusedStopped">Infinitary odmítl, co poslal model %1$s: %2$s. Váš první důstojník to přestal zkoušet a vaše zprávy zůstávají uložené.</string>
     <string name="cardGateStripHeading">„%1$s“ nechá toto zastavené volání jednou proběhnout</string>
     <string name="cardGateStripNote">Před vaším kliknutím se nic nespustí. Stejné volání bude příště potřebovat další souhlas.</string>
@@ -6289,7 +6290,7 @@
     <string name="recordAttentionPausedGuidance">Zatím nebyl nahlášen žádný důvod.</string>
     <string name="recordAttentionProblem">%1$s.</string>
     <string name="recordAttentionStartTime">Zaznamenaný čas spuštění nezaručuje, že práce znovu běží.</string>
-    <string name="recordAttentionStuckGuidance">Poskytovatel opakovaně stejným způsobem odmítal požadavek, takže aplikace přestala zkoušet znovu a uchovává jeho zprávu. Váš první důstojník rozhoduje, zda ho restartovat v nové konverzaci, nebo přesunout na jiný model.</string>
+    <string name="recordAttentionStuckGuidance">Další pokus by byl nejspíš znovu odmítnut, takže aplikace přestala zkoušet znovu a uchovává čekající zprávy. Váš první důstojník rozhoduje, zda úkol restartovat v nové konverzaci, nebo přesunout na jiný model.</string>
     <string name="recordAttentionTurnStopped">Jeho kolo bylo zastaveno dřív, než skončilo.</string>
     <string name="recordCancelRequested">požádáno o zrušení</string>
     <string name="recordCardClosed">Zavřeno</string>
@@ -6706,7 +6707,7 @@
     </plurals>
     <string name="recordNoteCrewRequestLimited">za člena posádky odpověděl na %2$s po %3$s bez postupu; jeho poslední krok: %1$s</string>
     <string name="recordNoteCrewRestartedAfterCrashes">první důstojník ho restartoval v nové konverzaci, protože se aplikace během jeho kola dvakrát po sobě neočekávaně ukončila; ta dřívější zůstává uložena</string>
-    <string name="recordNoteCrewRestartedAfterRefusals">první důstojník ho restartoval v nové konverzaci, protože poskytovatel opakovaně stejným způsobem odmítal jeho požadavky; ta dřívější zůstává uložena</string>
+    <string name="recordNoteCrewRestartedAfterRefusals">první důstojník ho restartoval v nové konverzaci, protože další pokus v té dřívější by byl nejspíš znovu odmítnut; ta dřívější zůstává uložena</string>
     <string name="recordNoteCrewRuleNotesDropped">Automatizace, které tento úkol sloužil, byla smazána, takže poznámky, které úkol ohlásil, nebyly zachovány</string>
     <string name="recordNoteCrewRuleNotesSaved">Uloženy poznámky automatizace „%1$s“ (verze %2$s)</string>
     <string name="recordNoteCrewRunWatchStarted">Zahájeno sledování: %1$s (běh %2$s).</string>

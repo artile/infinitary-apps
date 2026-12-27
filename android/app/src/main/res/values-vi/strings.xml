@@ -1123,6 +1123,7 @@
     <string name="cardFirstmateRefusedMove">Chọn Chuyển sang %1$s sẽ chuyển thuyền phó của bạn sang một mô hình khác của cùng tài khoản, và trả lời tin nhắn của bạn tại đó.</string>
     <string name="cardFirstmateRefusedNoOther">Hiện không có mô hình nào khác của tài khoản này dùng được cho thuyền phó của bạn. Hãy chọn mô hình hoặc tài khoản khác trong Cài đặt, hoặc nhấn Thử lại khi mô hình này dùng được.</string>
     <string name="cardFirstmateRefusedStopped">%2$s lần nào cũng từ chối thuyền phó của bạn trên %1$s với cùng một lý do, nên thuyền phó đã ngừng thử. Tin nhắn của bạn được giữ lại.</string>
+    <string name="cardFirstmateReplyRefusedNoOther">Hiện không có mô hình nào khác của tài khoản này dùng được cho thuyền phó của bạn. Hãy chọn mô hình hoặc tài khoản khác trong Cài đặt, hoặc nhấn Thử lại để hỏi mô hình này thêm một lần nữa.</string>
     <string name="cardFirstmateReplyRefusedStopped">Infinitary đã từ chối nội dung %1$s gửi: %2$s. Thuyền phó của bạn đã ngừng thử, và tin nhắn của bạn được giữ lại.</string>
     <string name="cardGateStripHeading">%1$s cho lệnh gọi bị dừng này chạy một lần</string>
     <string name="cardGateStripNote">Không có gì chạy trước khi bạn nhấp. Cùng lệnh gọi đó lần sau cần một lần đồng ý khác.</string>
@@ -5695,7 +5696,7 @@
     <string name="recordAttentionPausedGuidance">Chưa có lý do nào được báo cáo.</string>
     <string name="recordAttentionProblem">%1$s.</string>
     <string name="recordAttentionStartTime">Thời gian bắt đầu được ghi nhận không đảm bảo rằng công việc đã tiếp tục.</string>
-    <string name="recordAttentionStuckGuidance">Nhà cung cấp liên tục từ chối yêu cầu theo cùng một cách, nên ứng dụng đã ngừng thử lại và giữ thông báo của họ. Thuyền phó của bạn đang chọn khởi động lại nó trong một cuộc trò chuyện mới hay chuyển nó sang mô hình khác.</string>
+    <string name="recordAttentionStuckGuidance">Thử thêm lần nữa có lẽ cũng sẽ bị từ chối, nên ứng dụng đã ngừng thử lại và giữ các tin nhắn đang chờ. Thuyền phó của bạn đang chọn khởi động lại tác vụ trong một cuộc trò chuyện mới hay chuyển nó sang mô hình khác.</string>
     <string name="recordAttentionTurnStopped">Lượt của nó đã bị dừng trước khi xong.</string>
     <string name="recordCancelRequested">đã yêu cầu hủy</string>
     <string name="recordCardClosed">Đã đóng</string>
@@ -6073,7 +6074,7 @@
     </plurals>
     <string name="recordNoteCrewRequestLimited">đã trả lời %2$s thay cho thủy thủ sau %3$s không có tiến triển; bước cuối cùng của nó: %1$s</string>
     <string name="recordNoteCrewRestartedAfterCrashes">thuyền phó đã khởi động lại nó trong một cuộc trò chuyện mới, vì ứng dụng đã dừng bất ngờ hai lần liên tiếp khi lượt của nó đang chạy; cuộc trò chuyện trước được giữ lại</string>
-    <string name="recordNoteCrewRestartedAfterRefusals">thuyền phó đã khởi động lại nó trong một cuộc trò chuyện mới, vì nhà cung cấp liên tục từ chối các yêu cầu của nó theo cùng một cách; cuộc trò chuyện trước được giữ lại</string>
+    <string name="recordNoteCrewRestartedAfterRefusals">thuyền phó đã khởi động lại nó trong một cuộc trò chuyện mới, vì thử thêm lần nữa trong cuộc trò chuyện trước có lẽ cũng sẽ bị từ chối; cuộc trò chuyện trước được giữ lại</string>
     <string name="recordNoteCrewRuleNotesDropped">Tự động hóa mà tác vụ này phục vụ đã bị xóa, nên các ghi chú nó báo cáo không được giữ lại</string>
     <string name="recordNoteCrewRuleNotesSaved">Đã lưu các ghi chú của tự động hóa “%1$s” (phiên bản %2$s)</string>
     <string name="recordNoteCrewRunWatchStarted">Đã bắt đầu theo dõi %1$s (lần chạy %2$s).</string>

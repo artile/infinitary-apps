@@ -1123,6 +1123,7 @@
     <string name="cardFirstmateRefusedMove">改用 %1$s 会让你的大副换到同一账户的另一个模型，并在那里回答你的消息。</string>
     <string name="cardFirstmateRefusedNoOther">这个账户目前没有其他模型可以用作你的大副。请在“设置”中选择其他模型或账户，或等这个模型可用后点按“重试”。</string>
     <string name="cardFirstmateRefusedStopped">%2$s 每次都以同样的理由拒绝你的大副使用 %1$s，所以大副已停止重试。你的消息已保存。</string>
+    <string name="cardFirstmateReplyRefusedNoOther">这个账户目前没有其他模型可以用作你的大副。请在“设置”中选择其他模型或账户，或点按“重试”再问这个模型一次。</string>
     <string name="cardFirstmateReplyRefusedStopped">Infinitary 拒绝了 %1$s 发送的内容：%2$s。大副已停止重试，你的消息已保存。</string>
     <string name="cardGateStripHeading">“%1$s”让这个被拦下的调用运行一次</string>
     <string name="cardGateStripNote">点击之前不会运行任何内容。同一调用再次运行需要再次同意。</string>
@@ -5695,7 +5696,7 @@
     <string name="recordAttentionPausedGuidance">还没有汇报原因。</string>
     <string name="recordAttentionProblem">%1$s。</string>
     <string name="recordAttentionStartTime">记录的开始时间并不代表工作已经恢复。</string>
-    <string name="recordAttentionStuckGuidance">服务商一直以同样的方式拒绝它的请求，所以应用停止了重试，并保留了服务商的消息。你的大副正在决定是在新对话中重新开始它，还是把它移到另一个模型。</string>
+    <string name="recordAttentionStuckGuidance">再试一次很可能还会被拒绝，所以应用停止了重试，并保留了等待中的消息。你的大副正在决定是在新对话中重新开始这个任务，还是把它移到另一个模型。</string>
     <string name="recordAttentionTurnStopped">它的这一轮在完成前被停止了。</string>
     <string name="recordCancelRequested">已请求取消</string>
     <string name="recordCardClosed">已关闭</string>
@@ -6073,7 +6074,7 @@
     </plurals>
     <string name="recordNoteCrewRequestLimited">已代船员答复 %2$s：%3$s 内没有进展；它的最后一步：%1$s</string>
     <string name="recordNoteCrewRestartedAfterCrashes">大副在新对话中重新开始了它，因为在它的这一轮运行时应用连续两次意外停止；之前的对话已保留</string>
-    <string name="recordNoteCrewRestartedAfterRefusals">大副在新对话中重新开始了它，因为服务商一直以同样的方式拒绝它的请求；之前的对话已保留</string>
+    <string name="recordNoteCrewRestartedAfterRefusals">大副在新对话中重新开始了它，因为在之前的对话中再试一次很可能还会被拒绝；之前的对话已保留</string>
     <string name="recordNoteCrewRuleNotesDropped">此任务所服务的自动化已被删除，因此它汇报的笔记没有保留</string>
     <string name="recordNoteCrewRuleNotesSaved">已保存自动化“%1$s”的笔记（版本 %2$s）</string>
     <string name="recordNoteCrewRunWatchStarted">已开始关注 %1$s（运行 %2$s）。</string>

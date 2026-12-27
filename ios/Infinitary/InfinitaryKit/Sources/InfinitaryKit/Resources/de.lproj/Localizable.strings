@@ -952,6 +952,7 @@
 "cardFirstmateRefusedMove" = "Zu %1$@ wechseln setzt deinen ersten Offizier auf ein anderes Modell desselben Kontos, und er beantwortet deine Nachrichten dort.";
 "cardFirstmateRefusedNoOther" = "Kein anderes Modell dieses Kontos kann deinen ersten Offizier gerade ausführen. Wähl in den Einstellungen ein anderes Modell oder Konto, oder drück „Erneut versuchen“, sobald dieses verfügbar ist.";
 "cardFirstmateRefusedStopped" = "%2$@ lehnt deinen ersten Offizier auf %1$@ jedes Mal auf dieselbe Weise ab, deshalb versucht er es nicht weiter. Deine Nachrichten bleiben gespeichert.";
+"cardFirstmateReplyRefusedNoOther" = "Kein anderes Modell dieses Kontos kann deinen ersten Offizier gerade ausführen. Wähl in den Einstellungen ein anderes Modell oder Konto, oder drück „Erneut versuchen“, um dieses noch einmal zu fragen.";
 "cardFirstmateReplyRefusedStopped" = "Infinitary hat abgelehnt, was %1$@ gesendet hat: %2$@. Dein erster Offizier versucht es nicht weiter, und deine Nachrichten bleiben gespeichert.";
 "cardGateStripHeading" = "%1$@ lässt diesen gestoppten Aufruf einmal laufen";
 "cardGateStripNote" = "Vor deinem Klick läuft nichts. Derselbe Aufruf braucht beim nächsten Mal erneut ein Ja.";
@@ -5098,7 +5099,7 @@
 "recordAttentionPausedGuidance" = "Es wurde noch kein Grund gemeldet.";
 "recordAttentionProblem" = "%1$@.";
 "recordAttentionStartTime" = "Die festgehaltene Startzeit verspricht nicht, dass die Arbeit wieder aufgenommen wurde.";
-"recordAttentionStuckGuidance" = "Der Anbieter hat die Anfrage immer wieder auf dieselbe Weise abgelehnt, deshalb hat die App aufgehört, es erneut zu versuchen, und behält seine Meldung. Dein erster Offizier entscheidet, ob er sie in einer neuen Unterhaltung neu startet oder zu einem anderen Modell verschiebt.";
+"recordAttentionStuckGuidance" = "Ein weiterer Versuch würde wahrscheinlich wieder abgelehnt, deshalb hat die App aufgehört, es erneut zu versuchen, und behält die wartenden Nachrichten. Dein erster Offizier entscheidet, ob er die Aufgabe in einer neuen Unterhaltung neu startet oder zu einem anderen Modell verschiebt.";
 "recordAttentionTurnStopped" = "Ihr Durchgang wurde beendet, bevor er fertig war.";
 "recordCancelRequested" = "Abbruch angefordert";
 "recordCardClosed" = "Geschlossen";
@@ -5437,7 +5438,7 @@
 "recordNoteCrewQuietMayBeStuckOn" = "seit %1$@ Minuten still; steckt vielleicht fest; %2$@";
 "recordNoteCrewRequestLimited" = "%2$@ für das Crewmitglied nach %3$@ ohne Fortschritt beantwortet; letzter Schritt: %1$@";
 "recordNoteCrewRestartedAfterCrashes" = "der erste Offizier hat sie in einer neuen Unterhaltung neu gestartet, weil die App zweimal hintereinander unerwartet beendet wurde, während ihr Durchgang lief; die frühere bleibt erhalten";
-"recordNoteCrewRestartedAfterRefusals" = "der erste Offizier hat sie in einer neuen Unterhaltung neu gestartet, weil der Anbieter ihre Anfragen immer wieder auf dieselbe Weise abgelehnt hat; die frühere bleibt erhalten";
+"recordNoteCrewRestartedAfterRefusals" = "der erste Offizier hat sie in einer neuen Unterhaltung neu gestartet, weil ein weiterer Versuch in der früheren wahrscheinlich wieder abgelehnt würde; die frühere bleibt erhalten";
 "recordNoteCrewRuleNotesDropped" = "Die Automatisierung, für die diese Aufgabe lief, wurde gelöscht, deshalb wurden die berichteten Notizen nicht aufbewahrt";
 "recordNoteCrewRuleNotesSaved" = "Notizen der Automatisierung „%1$@“ gespeichert (Version %2$@)";
 "recordNoteCrewRunWatchStarted" = "Beobachtung von %1$@ gestartet (Lauf %2$@).";

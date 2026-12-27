@@ -1007,6 +1007,7 @@ cardFirstmateCrewOnlyTitle	model
 cardFirstmateRefusedMove	model	
 cardFirstmateRefusedNoOther		
 cardFirstmateRefusedStopped	model,provider	
+cardFirstmateReplyRefusedNoOther		
 cardFirstmateReplyRefusedStopped	model,problem	
 cardGateStripHeading	label	
 cardGateStripNote		

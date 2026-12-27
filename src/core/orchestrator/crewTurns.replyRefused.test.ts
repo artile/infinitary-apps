@@ -6,6 +6,7 @@
  * (docs/inbox.md, "Stuck at its provider"). A real CrewSupervisor and its
  * inbox; the stand-in session fails with the reader's own error.
  */
+import { recordAttentionOf } from "@shared/recordAttention";
 import { atProviderWords, workPostureLabel } from "@shared/workPosture";
 import { describe, expect, it } from "vitest";
 import { fakeCrewTimersEachTest } from "../../../tests/helpers/crewHarness";
@@ -19,6 +20,8 @@ import { CustomReplyRefusedError } from "../pi/customApiReplyRefused";
 import { ActivityStore } from "../storage/activityStore";
 import type { TaskRecord } from "../storage/taskRecords";
 import { recentFeed } from "../tasks/taskFeed";
+import { TaskProtocol } from "../tasks/taskProtocol";
+import { TaskTimeline } from "../tasks/taskTimeline";
 
 fakeCrewTimersEachTest();
 
@@ -49,6 +52,26 @@ describe("a crewmate whose custom connection's reply the app refuses", () => {
   const fail = (harness: Awaited<ReturnType<typeof stopped>>, { error, replyRefused }: End) =>
     failTurn(harness.crewmate, harness.taskId, error, replyRefused ? { replyRefused } : {});
 
+  /** The task's record as a window reads it: what stands at its top, and its Activity lines. */
+  function record({ tasks, supervisor, taskId }: Awaited<ReturnType<typeof stopped>>) {
+    const protocol = new TaskProtocol({
+      tasks,
+      workPosture: (task) => supervisor.postures.workPosture(task),
+      repos: { get: () => undefined },
+      cards: { listOpen: () => [], snapshot: () => [] },
+      broadcastEvent: () => {},
+      emit: () => {},
+      now: () => clock.now,
+      timeline: new TaskTimeline({ tasks }),
+    });
+    const detail = protocol.detail(taskId);
+    protocol.dispose();
+    return {
+      attention: recordAttentionOf(detail, clock.now),
+      lines: (detail.timeline ?? []).map(({ entry }) => entry.summary),
+    };
+  }
+
   it("stops after the third reply refused by one rule and says the rule, never the provider", async () => {
     const harness = await steered();
     const { crewmate, taskId, tasks, inbox, ops } = harness;
@@ -76,6 +99,11 @@ describe("a crewmate whose custom connection's reply the app refuses", () => {
     expect(wake).toContain("a tool by a name over 64 characters, the most Infinitary accepts");
     expect(wake).toContain("steer_crewmate with new words");
     expect(wake).not.toContain("the provider refused");
+    expect(record(harness).attention).toMatchObject({
+      title: "Stuck at its provider",
+      guidance:
+        "Another try would likely be refused again, so the app stopped retrying and keeps the messages still waiting. Your first mate is choosing whether to restart the task in a new conversation or move it to another model.",
+    });
     // The guidance is kept, and the task is still open to move or restart.
     expect(inbox.allFor(taskId)).toHaveLength(1);
     expect(tasks.get(taskId)?.status).toBe("active");
@@ -94,7 +122,18 @@ describe("a crewmate whose custom connection's reply the app refuses", () => {
     expect(wake).not.toContain("steer_crewmate");
     expect(await supervisor.turns.unstick(taskId, "restart")).toMatchObject({ ok: true });
     await settle();
-    expect(crewmate.promptCalls.at(-1)).toContain("carry on with the handoff");
+    const reopened = crewmate.promptCalls.at(-1);
+    expect(reopened).toContain("carry on with the handoff");
+    // One refusal, and the app's own: neither the crewmate nor its record hears of a provider's.
+    expect(reopened).toContain(
+      "another try in your earlier conversation would likely have been refused again",
+    );
+    expect(reopened).not.toMatch(/provider (kept refusing|refused)/);
+    const { lines } = record(harness);
+    expect(lines).toContain(
+      "the first mate restarted it in a new conversation, because another try in the earlier one would likely be refused again; the earlier one is kept",
+    );
+    expect(lines.join("\n")).not.toMatch(/provider (kept refusing|refused)/);
   });
 
   /** The rule over every order of four endings: a lane stops after three refusals in a row by one rule, or one no later try can pass, and waits for someone; anything else is tried again. */

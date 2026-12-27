@@ -477,6 +477,7 @@ and one holding a control character or a character outside ASCII are refused,
 and so is a second use of one id later in the same conversation or in one reply.
 A second use is refused when the reply is read, before its tool runs and before the reply joins the conversation, so the conversation can still be sent.
 On Responses, Pi joins the call's id and its item's id with `|`, so an id holding a `|` of its own is refused there: only the part before it would return.
+The app compares that joined id there, so an earlier call id that comes with a new item id is a new id: its tool runs, and both calls go back as the server sent them.
 Pi writes a call id the server left out there as a word, `null` or `undefined`, so that reply passes the check.
 A request carries an id twice, so two ids of the largest size fill the 1 MiB every request may use.
 A conversation moved to another model has its earlier ids rewritten by Pi where the new protocol's own rule is narrower.

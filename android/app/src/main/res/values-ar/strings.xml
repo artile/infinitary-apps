@@ -1403,6 +1403,7 @@
     <string name="cardFirstmateRefusedMove">الانتقال إلى %1$s يضع نائب القبطان على نموذج آخر من الحساب نفسه، فيجيب عن رسائلك هناك.</string>
     <string name="cardFirstmateRefusedNoOther">لا يستطيع أي نموذج آخر من هذا الحساب تشغيل نائب القبطان الآن. اختر نموذجًا أو حسابًا آخر في الإعدادات، أو اضغط «إعادة المحاولة» حين يصبح هذا النموذج متاحًا.</string>
     <string name="cardFirstmateRefusedStopped">يرفض %2$s طلبات نائب القبطان على %1$s بالطريقة نفسها كل مرة، فتوقف عن المحاولة. رسائلك محفوظة.</string>
+    <string name="cardFirstmateReplyRefusedNoOther">لا يستطيع أي نموذج آخر من هذا الحساب تشغيل نائب القبطان الآن. اختر نموذجًا أو حسابًا آخر في الإعدادات، أو اضغط «إعادة المحاولة» لسؤال هذا النموذج مرة أخرى.</string>
     <string name="cardFirstmateReplyRefusedStopped">رفض Infinitary ما أرسله %1$s: %2$s. توقف نائب القبطان عن المحاولة، ورسائلك محفوظة.</string>
     <string name="cardGateStripHeading">%1$s يسمح بتشغيل هذا الاستدعاء الموقوف مرة واحدة</string>
     <string name="cardGateStripNote">لا يعمل شيء قبل نقرتك. ويحتاج الاستدعاء نفسه مرة أخرى إلى موافقة أخرى.</string>
@@ -6685,7 +6686,7 @@
     <string name="recordAttentionPausedGuidance">لم يُبلَّغ عن أي سبب بعد.</string>
     <string name="recordAttentionProblem">%1$s.</string>
     <string name="recordAttentionStartTime">وقت البدء المسجّل لا يضمن أن العمل قد استؤنف.</string>
-    <string name="recordAttentionStuckGuidance">ظل المزوّد يرفض طلبها بالطريقة نفسها، فتوقف التطبيق عن إعادة المحاولة واحتفظ برسالته. يختار نائب القبطان الآن بين إعادة تشغيلها في محادثة جديدة أو نقلها إلى نموذج آخر.</string>
+    <string name="recordAttentionStuckGuidance">أي محاولة أخرى ستُرفض على الأرجح من جديد، فتوقف التطبيق عن إعادة المحاولة واحتفظ بالرسائل المنتظرة. يختار نائب القبطان الآن بين إعادة تشغيل المهمة في محادثة جديدة أو نقلها إلى نموذج آخر.</string>
     <string name="recordAttentionTurnStopped">أُوقفت جولتها قبل أن تنتهي.</string>
     <string name="recordCancelRequested">طُلب الإلغاء</string>
     <string name="recordCardClosed">مغلقة</string>
@@ -7128,7 +7129,7 @@
     </plurals>
     <string name="recordNoteCrewRequestLimited">ردّ التطبيق على %2$s نيابةً عن فرد الطاقم بعد %3$s دون تقدم؛ آخر خطواته: %1$s</string>
     <string name="recordNoteCrewRestartedAfterCrashes">أعاد نائب القبطان تشغيلها في محادثة جديدة، لأن التطبيق توقّف فجأة مرتين متتاليتين أثناء دورها؛ المحادثة السابقة محفوظة</string>
-    <string name="recordNoteCrewRestartedAfterRefusals">أعاد نائب القبطان تشغيلها في محادثة جديدة، لأن المزوّد ظل يرفض طلباتها بالطريقة نفسها؛ المحادثة السابقة محفوظة</string>
+    <string name="recordNoteCrewRestartedAfterRefusals">أعاد نائب القبطان تشغيلها في محادثة جديدة، لأن أي محاولة أخرى في السابقة كانت ستُرفض على الأرجح من جديد؛ المحادثة السابقة محفوظة</string>
     <string name="recordNoteCrewRuleNotesDropped">حُذفت الأتمتة التي خدمتها هذه المهمة، لذا لم تُحفظ الملاحظات التي قدّمتها</string>
     <string name="recordNoteCrewRuleNotesSaved">حُفظت ملاحظات الأتمتة «%1$s» (النسخة %2$s)</string>
     <string name="recordNoteCrewRunWatchStarted">بدأت مراقبة %1$s (التشغيل %2$s).</string>

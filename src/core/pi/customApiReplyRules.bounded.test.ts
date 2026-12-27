@@ -73,7 +73,7 @@ const answered = (reply: AssistantMessage): Message[] =>
 type Shape = readonly [value: unknown, breaks?: CustomReplyRule];
 const filled = (length: number) => MARK.repeat(length / MARK.length + 1).slice(0, length);
 
-/** Ids alone; one used before, and Pi's own `|`, are worked out in `cases`. */
+/** Ids alone; one used before, with its item or a new one, and Pi's own `|`, are worked out in `cases`. */
 const IDS: readonly Shape[] = [
   [`${MARK}_new`],
   [`${MARK}_used`],
@@ -103,18 +103,23 @@ const ARGS = [`{"text":"${MARK}"}`, `["${MARK}"]`];
 type Case = { call: SentCall; breaks: CustomReplyRule | undefined };
 function cases(protocol: CustomApiProtocol): Case[] {
   const responses = protocol === "openai-responses";
+  const items = (id: unknown) => (id === `${MARK}_used` ? ["fc_1", "fc_2"] : ["fc_1"]);
   return IDS.flatMap(([id, idBreaks]) =>
     NAMES.flatMap(([name, nameBreaks]) =>
-      ARGS.map((args) => {
-        // On Responses Pi writes a null or missing id as a word, which goes back as it came.
-        const idRule = responses && (id === null || id === undefined) ? undefined : idBreaks;
-        const cut = responses && id === `${MARK}|1` ? ("call-id-characters" as const) : undefined;
-        const again = id === `${MARK}_used` ? ("call-id-reused" as const) : undefined;
-        return {
-          call: { id, name, args, item: "fc_1" },
-          breaks: idRule ?? nameBreaks ?? cut ?? again,
-        };
-      }),
+      ARGS.flatMap((args) =>
+        items(id).map((item) => {
+          // On Responses Pi writes a null or missing id as a word, which goes back as it came.
+          const idRule = responses && (id === null || id === undefined) ? undefined : idBreaks;
+          const cut = responses && id === `${MARK}|1` ? ("call-id-characters" as const) : undefined;
+          // Responses joins a call's id to its item's, so a new item makes an earlier call id a new one.
+          const same = !responses || item === "fc_1";
+          const again = id === `${MARK}_used` && same ? ("call-id-reused" as const) : undefined;
+          return {
+            call: { id, name, args, item },
+            breaks: idRule ?? nameBreaks ?? cut ?? again,
+          };
+        }),
+      ),
     ),
   );
 }
@@ -152,7 +157,23 @@ describe.each(PROTOCOLS)("a finished reply on %s", (protocol) => {
         checked++;
       }
     expect(wrong).toEqual([]);
-    expect(checked).toBe(IDS.length * NAMES.length * ARGS.length * 2);
+    // The one id used before comes with its own item and with a new one.
+    expect(checked).toBe((IDS.length + 1) * NAMES.length * ARGS.length * 2);
+  });
+
+  // Earlier versions let a second use of one id join the conversation, so saved ones hold it.
+  it("refuses a saved conversation that holds one id twice before anything is sent, and says no later try can pass", async () => {
+    const reply = customCallsReply(protocol, [
+      { id: "call_0", name: "read", args: "{}", item: "fc_0" },
+    ]);
+    const { message } = await send(protocol, reply, OPENING);
+    const turn = [message, ...answered(message)];
+    const next = await send(protocol, reply, [...OPENING, ...turn, ...turn, user("Go on.")]);
+    expect(next.sent).toBe(0);
+    expect(customReplyRefusal(next.message)).toEqual({
+      rule: "call-id-reused",
+      conversation: true,
+    });
   });
 
   it("never blocks the conversation's next request, in every order of four replies", async () => {
@@ -171,6 +192,15 @@ describe.each(PROTOCOLS)("a finished reply on %s", (protocol) => {
     const replies = [
       { ids: ["a"], stream: customCallsReply(protocol, [call("a")]) },
       { ids: ["b"], stream: customCallsReply(protocol, [call("b")]) },
+      // The first call's id with a new item: another id on Responses alone, where the item joins it.
+      ...(protocol === "openai-responses"
+        ? [
+            {
+              ids: ["a, new item"],
+              stream: customCallsReply(protocol, [{ ...call("a"), item: "fc_a2" }]),
+            },
+          ]
+        : []),
       { ids: ["a", "b"], stream: customCallsReply(protocol, [call("a"), call("b")]) },
       // Chat streams a call in pieces, so Pi reads two calls of one id there as one.
       {

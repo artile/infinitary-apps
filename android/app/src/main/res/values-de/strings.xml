@@ -1179,6 +1179,7 @@
     <string name="cardFirstmateRefusedMove">Zu %1$s wechseln setzt deinen ersten Offizier auf ein anderes Modell desselben Kontos, und er beantwortet deine Nachrichten dort.</string>
     <string name="cardFirstmateRefusedNoOther">Kein anderes Modell dieses Kontos kann deinen ersten Offizier gerade ausführen. Wähl in den Einstellungen ein anderes Modell oder Konto, oder drück „Erneut versuchen“, sobald dieses verfügbar ist.</string>
     <string name="cardFirstmateRefusedStopped">%2$s lehnt deinen ersten Offizier auf %1$s jedes Mal auf dieselbe Weise ab, deshalb versucht er es nicht weiter. Deine Nachrichten bleiben gespeichert.</string>
+    <string name="cardFirstmateReplyRefusedNoOther">Kein anderes Modell dieses Kontos kann deinen ersten Offizier gerade ausführen. Wähl in den Einstellungen ein anderes Modell oder Konto, oder drück „Erneut versuchen“, um dieses noch einmal zu fragen.</string>
     <string name="cardFirstmateReplyRefusedStopped">Infinitary hat abgelehnt, was %1$s gesendet hat: %2$s. Dein erster Offizier versucht es nicht weiter, und deine Nachrichten bleiben gespeichert.</string>
     <string name="cardGateStripHeading">%1$s lässt diesen gestoppten Aufruf einmal laufen</string>
     <string name="cardGateStripNote">Vor deinem Klick läuft nichts. Derselbe Aufruf braucht beim nächsten Mal erneut ein Ja.</string>
@@ -5893,7 +5894,7 @@
     <string name="recordAttentionPausedGuidance">Es wurde noch kein Grund gemeldet.</string>
     <string name="recordAttentionProblem">%1$s.</string>
     <string name="recordAttentionStartTime">Die festgehaltene Startzeit verspricht nicht, dass die Arbeit wieder aufgenommen wurde.</string>
-    <string name="recordAttentionStuckGuidance">Der Anbieter hat die Anfrage immer wieder auf dieselbe Weise abgelehnt, deshalb hat die App aufgehört, es erneut zu versuchen, und behält seine Meldung. Dein erster Offizier entscheidet, ob er sie in einer neuen Unterhaltung neu startet oder zu einem anderen Modell verschiebt.</string>
+    <string name="recordAttentionStuckGuidance">Ein weiterer Versuch würde wahrscheinlich wieder abgelehnt, deshalb hat die App aufgehört, es erneut zu versuchen, und behält die wartenden Nachrichten. Dein erster Offizier entscheidet, ob er die Aufgabe in einer neuen Unterhaltung neu startet oder zu einem anderen Modell verschiebt.</string>
     <string name="recordAttentionTurnStopped">Ihr Durchgang wurde beendet, bevor er fertig war.</string>
     <string name="recordCancelRequested">Abbruch angefordert</string>
     <string name="recordCardClosed">Geschlossen</string>
@@ -6284,7 +6285,7 @@
     </plurals>
     <string name="recordNoteCrewRequestLimited">%2$s für das Crewmitglied nach %3$s ohne Fortschritt beantwortet; letzter Schritt: %1$s</string>
     <string name="recordNoteCrewRestartedAfterCrashes">der erste Offizier hat sie in einer neuen Unterhaltung neu gestartet, weil die App zweimal hintereinander unerwartet beendet wurde, während ihr Durchgang lief; die frühere bleibt erhalten</string>
-    <string name="recordNoteCrewRestartedAfterRefusals">der erste Offizier hat sie in einer neuen Unterhaltung neu gestartet, weil der Anbieter ihre Anfragen immer wieder auf dieselbe Weise abgelehnt hat; die frühere bleibt erhalten</string>
+    <string name="recordNoteCrewRestartedAfterRefusals">der erste Offizier hat sie in einer neuen Unterhaltung neu gestartet, weil ein weiterer Versuch in der früheren wahrscheinlich wieder abgelehnt würde; die frühere bleibt erhalten</string>
     <string name="recordNoteCrewRuleNotesDropped">Die Automatisierung, für die diese Aufgabe lief, wurde gelöscht, deshalb wurden die berichteten Notizen nicht aufbewahrt</string>
     <string name="recordNoteCrewRuleNotesSaved">Notizen der Automatisierung „%1$s“ gespeichert (Version %2$s)</string>
     <string name="recordNoteCrewRunWatchStarted">Beobachtung von %1$s gestartet (Lauf %2$s).</string>

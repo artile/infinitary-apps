@@ -1235,6 +1235,7 @@
     <string name="cardFirstmateRefusedMove">Mudar para %1$s coloca seu imediato em outro modelo da mesma conta, e ele responde às suas mensagens lá.</string>
     <string name="cardFirstmateRefusedNoOther">Nenhum outro modelo desta conta pode rodar seu imediato agora. Escolha outro modelo ou conta em Ajustes, ou toque em Tentar de novo quando este estiver disponível.</string>
     <string name="cardFirstmateRefusedStopped">%2$s recusou seu imediato em %1$s sempre do mesmo jeito, então ele parou de tentar. Suas mensagens ficam guardadas.</string>
+    <string name="cardFirstmateReplyRefusedNoOther">Nenhum outro modelo desta conta pode rodar seu imediato agora. Escolha outro modelo ou conta em Ajustes, ou toque em Tentar de novo para perguntar a este mais uma vez.</string>
     <string name="cardFirstmateReplyRefusedStopped">O Infinitary recusou o que %1$s enviou: %2$s. Seu imediato parou de tentar, e suas mensagens ficam guardadas.</string>
     <string name="cardGateStripHeading">%1$s deixa esta chamada interrompida rodar uma vez</string>
     <string name="cardGateStripNote">Nada roda antes do seu clique. A mesma chamada de novo precisa de outro sim.</string>
@@ -6091,7 +6092,7 @@
     <string name="recordAttentionPausedGuidance">Nenhum motivo foi relatado ainda.</string>
     <string name="recordAttentionProblem">%1$s.</string>
     <string name="recordAttentionStartTime">O horário de início registrado não garante que o trabalho foi retomado.</string>
-    <string name="recordAttentionStuckGuidance">O provedor continuou recusando o pedido da mesma forma, então o app parou de tentar de novo e guarda a mensagem dele. Seu imediato está escolhendo entre reiniciá-la em uma nova conversa ou movê-la para outro modelo.</string>
+    <string name="recordAttentionStuckGuidance">Outra tentativa provavelmente seria recusada de novo, então o app parou de tentar de novo e guarda as mensagens em espera. Seu imediato está escolhendo entre reiniciar a tarefa em uma nova conversa ou movê-la para outro modelo.</string>
     <string name="recordAttentionTurnStopped">O turno dela foi interrompido antes de terminar.</string>
     <string name="recordCancelRequested">cancelamento solicitado</string>
     <string name="recordCardClosed">Fechado</string>
@@ -6495,7 +6496,7 @@
     </plurals>
     <string name="recordNoteCrewRequestLimited">respondeu a %2$s pelo tripulante depois de %3$s sem progresso; a última etapa: %1$s</string>
     <string name="recordNoteCrewRestartedAfterCrashes">o imediato reiniciou o tripulante em uma nova conversa, porque o app parou inesperadamente duas vezes seguidas durante o turno dele; a anterior fica guardada</string>
-    <string name="recordNoteCrewRestartedAfterRefusals">o imediato reiniciou o tripulante em uma nova conversa, porque o provedor continuou recusando os pedidos dele da mesma forma; a anterior fica guardada</string>
+    <string name="recordNoteCrewRestartedAfterRefusals">o imediato reiniciou o tripulante em uma nova conversa, porque outra tentativa na anterior provavelmente seria recusada de novo; a anterior fica guardada</string>
     <string name="recordNoteCrewRuleNotesDropped">A automação que esta tarefa atendia foi excluída, então as notas relatadas não foram guardadas</string>
     <string name="recordNoteCrewRuleNotesSaved">Salvou as notas da automação “%1$s” (versão %2$s)</string>
     <string name="recordNoteCrewRunWatchStarted">Começou a acompanhar %1$s (execução %2$s).</string>

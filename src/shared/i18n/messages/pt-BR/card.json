@@ -395,6 +395,7 @@
   "cardFirstmateRefusedMove": "Mudar para {model} coloca seu imediato em outro modelo da mesma conta, e ele responde às suas mensagens lá.",
   "cardFirstmateRefusedNoOther": "Nenhum outro modelo desta conta pode rodar seu imediato agora. Escolha outro modelo ou conta em Ajustes, ou toque em Tentar de novo quando este estiver disponível.",
   "cardFirstmateRefusedStopped": "{provider} recusou seu imediato em {model} sempre do mesmo jeito, então ele parou de tentar. Suas mensagens ficam guardadas.",
+  "cardFirstmateReplyRefusedNoOther": "Nenhum outro modelo desta conta pode rodar seu imediato agora. Escolha outro modelo ou conta em Ajustes, ou toque em Tentar de novo para perguntar a este mais uma vez.",
   "cardFirstmateReplyRefusedStopped": "O Infinitary recusou o que {model} enviou: {problem}. Seu imediato parou de tentar, e suas mensagens ficam guardadas.",
   "cardGateStripHeading": "{label} deixa esta chamada interrompida rodar uma vez",
   "cardGateStripNote": "Nada roda antes do seu clique. A mesma chamada de novo precisa de outro sim.",

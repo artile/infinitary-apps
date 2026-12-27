@@ -8,7 +8,7 @@
  */
 import { describe, expect, it, vi } from "vitest";
 import { fakeClockEachTest, tick } from "../../../tests/helpers/firstmateHarness";
-import { refusedInstall } from "../../../tests/helpers/firstmateRefusal";
+import { refusedInstall, SOL } from "../../../tests/helpers/firstmateRefusal";
 import { CustomReplyRefusedError } from "../pi/customApiReplyRefused";
 
 vi.mock("../utilityQos", async (importOriginal) =>
@@ -46,6 +46,20 @@ describe("the first mate on a custom connection whose replies the app refuses", 
       "move-flagship",
       "retry-firstmate",
     ]);
+  });
+
+  it("offers one more try, never a wait for the model, when the account has no other", async () => {
+    const t = refusedInstall({ available: [SOL] });
+    await t.agent.converse("which tasks are open?");
+    await tick();
+    await refuseBy("tool-not-offered")(t);
+    expect(t.card()?.actions.map((action) => action.id)).toEqual([
+      "open-settings",
+      "retry-firstmate",
+    ]);
+    expect(t.card()?.body).toContain(
+      "No other model of this account can run your first mate now. Choose another model or account in Settings, or press Retry to ask this one once more.",
+    );
   });
 
   it("answers the kept message in a fresh conversation when the old one cannot be sent", async () => {

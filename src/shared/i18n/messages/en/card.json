@@ -375,6 +375,7 @@
   "cardFirstmateRefusedMove": "Move to {model} puts your first mate on another model of the same account, and it answers your messages there.",
   "cardFirstmateRefusedNoOther": "No other model of this account can run your first mate now. Choose another model or account in Settings, or press Retry once this one is available.",
   "cardFirstmateRefusedStopped": "{provider} refused your first mate on {model} the same way each time, so your first mate stopped trying. Your messages are kept.",
+  "cardFirstmateReplyRefusedNoOther": "No other model of this account can run your first mate now. Choose another model or account in Settings, or press Retry to ask this one once more.",
   "cardFirstmateReplyRefusedStopped": "Infinitary refused what {model} sent: {problem}. Your first mate stopped trying, and your messages are kept.",
   "cardGateStripHeading": "{label} lets this stopped call run once",
   "cardGateStripNote": "Nothing runs before your click. The same call again needs another yes.",

@@ -952,6 +952,7 @@
 "cardFirstmateRefusedMove" = "Passer à %1$@ place votre second sur un autre modèle du même compte, et il y répond à vos messages.";
 "cardFirstmateRefusedNoOther" = "Aucun autre modèle de ce compte ne peut faire fonctionner votre second pour l’instant. Choisissez un autre modèle ou compte dans les Réglages, ou appuyez sur Réessayer quand celui-ci sera disponible.";
 "cardFirstmateRefusedStopped" = "%2$@ refuse à chaque fois votre second sur %1$@ de la même façon, il a donc cessé d’essayer. Vos messages sont conservés.";
+"cardFirstmateReplyRefusedNoOther" = "Aucun autre modèle de ce compte ne peut faire fonctionner votre second pour l’instant. Choisissez un autre modèle ou compte dans les Réglages, ou appuyez sur Réessayer pour interroger celui-ci encore une fois.";
 "cardFirstmateReplyRefusedStopped" = "Infinitary a refusé ce que %1$@ a envoyé : %2$@. Votre second a cessé d’essayer, et vos messages sont conservés.";
 "cardGateStripHeading" = "%1$@ laisse cet appel arrêté s’exécuter une fois";
 "cardGateStripNote" = "Rien ne s’exécute avant votre clic. Le même appel une autre fois demande un autre oui.";
@@ -5098,7 +5099,7 @@
 "recordAttentionPausedGuidance" = "Aucune raison n’a encore été signalée.";
 "recordAttentionProblem" = "%1$@.";
 "recordAttentionStartTime" = "L’heure de démarrage enregistrée ne garantit pas que le travail a repris.";
-"recordAttentionStuckGuidance" = "Le fournisseur refusait sans cesse sa requête de la même façon, donc l’app a cessé de réessayer et garde son message. Votre second choisit entre la relancer dans une nouvelle conversation et la déplacer vers un autre modèle.";
+"recordAttentionStuckGuidance" = "Un nouvel essai serait sans doute encore refusé, donc l’app a cessé de réessayer et garde les messages en attente. Votre second choisit entre relancer la tâche dans une nouvelle conversation et la déplacer vers un autre modèle.";
 "recordAttentionTurnStopped" = "Son tour a été arrêté avant la fin.";
 "recordCancelRequested" = "annulation demandée";
 "recordCardClosed" = "Fermée";
@@ -5437,7 +5438,7 @@
 "recordNoteCrewQuietMayBeStuckOn" = "aucune activité depuis %1$@ minutes ; blocage possible ; %2$@";
 "recordNoteCrewRequestLimited" = "a répondu à %2$@ pour l’équipier après %3$@ sans avancée ; sa dernière étape : %1$@";
 "recordNoteCrewRestartedAfterCrashes" = "le second a relancé l’équipier dans une nouvelle conversation, car l’app s’est arrêtée de façon inattendue deux fois de suite pendant son tour ; la précédente est conservée";
-"recordNoteCrewRestartedAfterRefusals" = "le second a relancé l’équipier dans une nouvelle conversation, car le fournisseur refusait sans cesse ses requêtes de la même façon ; la précédente est conservée";
+"recordNoteCrewRestartedAfterRefusals" = "le second a relancé l’équipier dans une nouvelle conversation, car un nouvel essai dans la précédente serait sans doute encore refusé ; la précédente est conservée";
 "recordNoteCrewRuleNotesDropped" = "L’automatisation que servait cette tâche a été supprimée : les notes qu’elle a rapportées n’ont donc pas été conservées";
 "recordNoteCrewRuleNotesSaved" = "Notes de l’automatisation « %1$@ » enregistrées (version %2$@)";
 "recordNoteCrewRunWatchStarted" = "Surveillance de %1$@ démarrée (exécution %2$@).";
