@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { taskEndedLineOf } from "../../src/shared/endedCard";
 import type { TaskDetail } from "../../src/shared/tasks";
 import { scratchDir } from "../helpers/scratchDirs";
 import { launchApp } from "./launch";
@@ -63,7 +64,7 @@ test("a question whose task closes unanswered stays on the stage, says what ende
 
     await expectEndedCard(page, ENDED_TASK_CARD_TITLE);
     await expect(endedLine(page)).toContainText(
-      `${key} was dropped before you answered, so nothing here was done. Your first mate: “${ENDED_TASK_SENTENCE}”`,
+      taskEndedLineOf(key, { kind: "dropped" }, ENDED_TASK_SENTENCE).line,
     );
     await expect(shownEntry(page).getByRole("button", { name: ENDED_TASK_CHOICE })).toHaveCount(0);
     // One ending, one card: no closing note went up beside it.

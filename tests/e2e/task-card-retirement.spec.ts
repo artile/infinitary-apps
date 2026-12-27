@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { DECLINE_ACTION_ID } from "../../src/shared/cardLeave";
 import type { Card } from "../../src/shared/cards";
+import { taskEndedLineOf } from "../../src/shared/endedCard";
 import { scratchDir } from "../helpers/scratchDirs";
 import { launchClaudeCrew } from "./claudeCrew";
 import {
@@ -96,10 +97,10 @@ async function closedWithoutChoices(
       actions: card.actions.map((action) => action.id),
       line: card.ended?.line,
     }));
-  const line =
+  const { line } =
     reason === "cancelled"
-      ? `${detail.key} was dropped before you answered, so nothing here was done. Your first mate: “${MOCK_CLOSING_SENTENCES.cancel}”`
-      : `${detail.key} failed before you answered, so nothing here was done.`;
+      ? taskEndedLineOf(detail.key, { kind: "dropped" }, MOCK_CLOSING_SENTENCES.cancel)
+      : taskEndedLineOf(detail.key, { kind: "failed" });
   await expect
     .poll(async () => left(await page.evaluate(() => window.infinitary.cards.list())), {
       timeout: 30_000,
