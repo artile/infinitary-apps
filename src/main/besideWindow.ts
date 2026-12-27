@@ -1313,7 +1313,9 @@ export class BesideWindow {
   }
 
   /** Reads the records until `done`, for as long as a command waits for a stopped run. */
-  private async readUntil(done: (status: RunStatus) => boolean): Promise<void> {
+  private async readUntil(
+    done: (status: Pick<RunStatus, "running" | "run">) => boolean,
+  ): Promise<void> {
     const waitMs = this.options.beside.stopWaitMs ?? STOPPED_RUN_WAIT_MS;
     const readings = Math.ceil(waitMs / BESIDE_RUN_READ_MS);
     for (let read = 0; read < readings && !this.closed; read++) {
