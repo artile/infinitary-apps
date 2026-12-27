@@ -16,6 +16,8 @@ stopEachTest();
 const run = (pid: number) => ({ pid, startedAt: new Date(Date.now() + pid).toISOString() });
 const holds = (of: ReturnType<typeof run>) => ({ running: true, run: of, lastStop: null }) as const;
 const gone = { running: false, run: null, lastStop: null } as const;
+/** As a run reads that took its note away and still holds the folder's lock. */
+const unknown = { running: null, run: null, lastStop: null } as const;
 
 /** A window that asked for a start on a Mac, whose command never opens its door. */
 function started(options: Parameters<typeof besideShell>[1] = {}) {
@@ -119,6 +121,26 @@ describe("the window whose background start did not last", () => {
     expect(at.relaunch).not.toHaveBeenCalled();
   });
 
+  it("offers Start it here again once records that could not be read say the folder is free", async () => {
+    const { at } = started({ stopWaitMs: 1_000 });
+    await at.start();
+    await expect.poll(() => notice(at), { timeout: 5_000 }).toMatchObject({ background: "mac" });
+    at.starter.stop.mockImplementationOnce(async () => {
+      at.command.records = unknown;
+      return undefined;
+    });
+    expect(at.shell.startHere()).toBe(true);
+    // Past the one wait for the records, 1 s.
+    await new Promise((resolve) => setTimeout(resolve, 2_500));
+    expect(at.relaunch).not.toHaveBeenCalled();
+    at.command.records = gone;
+    await expect.poll(() => notice(at), { timeout: 5_000 }).toMatchObject({ state: "stopped" });
+    expect(at.shell.startHere()).toBe(true);
+    await expect
+      .poll(() => at.relaunch.mock.calls, { timeout: 3_000 })
+      .toEqual([[{ startHere: true }]]);
+  }, 20_000);
+
   it("has the window starting here let go a job launchd would not", async () => {
     const { at } = started();
     await at.start();
@@ -180,10 +202,17 @@ describe("the window whose background start did not last", () => {
   });
 
   // Two first mates never hold one data folder. Every case there is: launchd's two answers to
-  // letting the job go, by what its run does next; the folder's lock decides against any other holder.
+  // letting the job go, by what the records then say of its run and for how long; the folder's lock
+  // decides against any other holder.
   it("opens here only once the run it stopped let the folder go, whatever launchd answers", async () => {
     const answers = ["let go", "refused"] as const;
-    const next = { "holds nothing": 0, "ends after a while": 1_500, "never ends": null } as const;
+    const next = {
+      "holds nothing": { reads: gone, forMs: 0 },
+      "ends after a while": { reads: holds(run(57)), forMs: 1_500 },
+      "never ends": { reads: holds(run(57)), forMs: null },
+      "cannot be read for a while": { reads: unknown, forMs: 500 },
+      "can never be read": { reads: unknown, forMs: null },
+    } as const;
     const cases = answers.flatMap((answer) =>
       (Object.keys(next) as (keyof typeof next)[]).map((then) => ({ answer, then })),
     );
@@ -196,15 +225,15 @@ describe("the window whose background start did not last", () => {
           .toMatchObject({ background: "mac" });
         const heldAtOpen: boolean[] = [];
         at.relaunch.mockImplementation(() => {
-          heldAtOpen.push(at.command.records.running === true);
+          heldAtOpen.push(at.command.records.running !== false);
         });
         at.starter.stop.mockImplementation(async () => {
-          const holdsFor = next[then];
-          if (holdsFor !== 0) at.command.records = holds(run(57));
-          if (holdsFor)
+          const { reads, forMs } = next[then];
+          at.command.records = reads;
+          if (forMs)
             setTimeout(() => {
               at.command.records = gone;
-            }, holdsFor);
+            }, forMs);
           if (answer === "refused") throw new Error("launchd did not stop the agent");
           return undefined;
         });
@@ -215,7 +244,10 @@ describe("the window whose background start did not last", () => {
       }),
     );
     expect(opened).toEqual(
-      cases.map((of) => ({ ...of, heldAtOpen: of.then === "never ends" ? [] : [false] })),
+      cases.map((of) => ({
+        ...of,
+        heldAtOpen: next[of.then].forMs === null ? [] : [false],
+      })),
     );
   }, 20_000);
 

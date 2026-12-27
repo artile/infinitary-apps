@@ -461,7 +461,9 @@ While the first mate is out of reach the window reads the command's own records 
   It lets the service manager's job go first,
   waits until the run that job left lets the data folder go,
   and only then starts the app again with `--start-here`;
-  a run that keeps the folder keeps the window waiting instead,
+  a run that keeps the folder,
+  or records that cannot be read,
+  keep the window waiting instead,
   so two first mates never hold one folder (`leaveBackground`,
   `src/main/besideWindow.ts`).
   Where the job would not go, the app starting again lets it go once it holds the folder (`--let-go-job`).
@@ -531,7 +533,17 @@ While the first mate is out of reach the window reads the command's own records 
   The starter reads the note again as it acts, and asks no force stop of a run whose note no longer says one can end it.
   Start it here stops that command first, its notice saying the first mate is being stopped and that the window starts it here once it has, with only Quit to press meanwhile: where the notice is the window's own the run ends itself by force through the starter, and the service manager is asked nothing, so a run its job started again meanwhile keeps going and is joined; otherwise, for a run started by hand, the run is asked to stop by `run-stop-for.json` as above; either way the window waits, as long as a command waits for a stopped run, until that run let the folder go.
   Once it has, the app starts again as this computer's own first mate.
-  Only after a force stop of its own agent's run, and only once it holds the folder's own lock, never a folder move's throwaway one, and its folder and saved data are accepted, does that window let the job go, so the job does not keep starting a run the folder refuses (`app.ts`, `--let-go-job`); the starter's agent stays in place, so a later launch starts the command again as before, and a job the service manager would not stop is said in the window's log while the window goes on as this computer's first mate.
+  Only after a force stop of its own agent's run,
+  or where its service manager would not let the job go for a background start that did not last,
+  and only once it holds the folder's own lock,
+  never a folder move's throwaway one,
+  and its folder and saved data are accepted,
+  does that window let the job go,
+  so the job does not keep starting a run the folder refuses (`app.ts`,
+  `--let-go-job`);
+  the starter's agent stays in place,
+  so a later launch starts the command again as before,
+  and a job the service manager would not stop is said in the window's log while the window goes on as this computer's first mate.
   Where the agent's job started its run again before that window took the folder, or takes it just after, the window opens beside that run as its own, with its starter, and neither starts nor stops it: one reading of the run's note decides both that a run holds the folder and that it is the agent's own, and whether a grant waiting keeps the starter (`keepsStarterBesideGrant`).
   A run notes that it holds the folder in the same step as it takes the app's single-instance lock, clearing its temporary folder only after, so a window refused that lock starts again beside the run once the note is there, and starts again on its own once the lock is let go, as by a run that ended before it noted anything (`lockHolderKind`).
   On Windows, whose lock names no holder, a note that keeps the run's birth is read by it, so a run that ended without taking its note away, its number taken since, is no command holding the folder and never the agent's; a note from an earlier version keeps no birth and is read by its number alone.
@@ -606,7 +618,11 @@ While the first mate is out of reach the window reads the command's own records 
   A stop the starter once saw committed stays committed, its file there or not: the run is waited for until it is gone and called ended.
   Where the run committed to the stop, the starter waits until the run is gone, however long that takes, and only then answers: Restart it keeps the window waiting under its notice and Start it here keeps its own wait, neither offering a button or a join, and on Windows a run that ended so is started again once, as Task Scheduler never does by itself.
   The run is called ended by its stop (`ended`) only where it committed to the stop and is gone; one that ended on its own before it committed, or after declining the stop, is gone (`gone`), which Restart it starts again after as well.
-  Only a force stop that ended the run lets the window starting here retire the job (`--let-go-job`); a run gone before the press or on its own, or a stop withdrawn, leave the job as it is.
+  Over a run that does not answer,
+  only a force stop that ended it lets the window starting here retire the job (`--let-go-job`);
+  a run gone before the press or on its own,
+  or a stop withdrawn,
+  leave the job as it is.
   The attempt's files go once its end is known, and one that cannot be removed changes nothing of what the starter answers.
   A run whose reading or helper cannot make, read or remove its files goes on as before, starting and stopping as it would, with no force stop offered.
   Otherwise the starter ends and starts nothing and answers so (`untouched`), and the window stands as it did before the press: a first mate that answered or welcomed it meanwhile keeps that answer or its own wait, and otherwise the notice comes back, naming the run while it still holds the folder; one that took the folder since is named by nobody's silence, so that notice stops nothing, and while the window is still connected no reading of the records times the run there; a restart that was tried and did not complete (`failed`) keeps its notice as above.

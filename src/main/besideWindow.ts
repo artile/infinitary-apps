@@ -258,7 +258,10 @@ export class BesideWindow {
   private answering: Promise<void> | null = null;
   private welcomed = false;
   private closed = false;
-  /** Start it here is stopping a command that does not answer: nothing else is sent until the app starts again. */
+  /**
+   * Start it here is stopping a command that does not answer, or letting the background job and
+   * its run go: nothing else is sent until the app starts again.
+   */
   private recovering = false;
   /** The notice while Start it here is letting a run or its job go, before the app starts again. */
   private recoveringNotice: CommandNotice = { state: "waiting", ending: "not-answering" };
@@ -1219,13 +1222,20 @@ export class BesideWindow {
     if (this.closed) return;
     // The run named still holds the folder, or the records cannot say it let it go: the window
     // never joins it again in place of starting here, and its notice offers Start it here again.
-    if (target && !this.letGo(this.options.beside.status(), target)) {
-      this.recovering = false;
-      if (this.relaunchAfterRecovery()) return;
-      this.show(this.wanted);
+    this.opensHere(!target || this.letGo(this.options.beside.status(), target), forced);
+  }
+
+  /**
+   * Start it here's end: the app starts again as this computer's own first mate where the folder is
+   * `free`, and otherwise the window goes back to what its last reading of the records asks for.
+   */
+  private opensHere(free: boolean, letGoJob: boolean): void {
+    if (free) {
+      this.options.relaunch({ startHere: true, ...(letGoJob ? { letGoJob: true } : {}) });
       return;
     }
-    this.options.relaunch({ startHere: true, ...(forced ? { letGoJob: true } : {}) });
+    this.recovering = false;
+    if (!this.relaunchAfterRecovery()) this.show(this.wanted);
   }
 
   /**
@@ -1244,6 +1254,9 @@ export class BesideWindow {
       console.warn(`[shell] could not let the background job go: ${(error as Error).message}`);
     });
     // launchd answers before the run it stops has gone, and Task Scheduler stops none.
+    // A run on its way out can have taken its note away and hold the lock still, which reads as
+    // unknown: never as a folder let go.
+    await this.readUntil((read) => read.running !== null);
     const now = status();
     const left = now.running === true ? (ownedRun?.(now) ?? null) : null;
     if (left && stopCommand?.(left)) {
@@ -1252,13 +1265,8 @@ export class BesideWindow {
       if (!this.letGo(status(), left)) await this.released(left);
     }
     if (this.closed) return;
-    if (left && !this.letGo(status(), left)) {
-      this.recovering = false;
-      if (this.relaunchAfterRecovery()) return;
-      this.show(this.wanted);
-      return;
-    }
-    this.options.relaunch({ startHere: true, ...(kept ? { letGoJob: true } : {}) });
+    const last = status();
+    this.opensHere(left ? this.letGo(last, left) : last.running !== null, kept);
   }
 
   /** Whether Restart it or Start it here sent a stop or start that can still act. */
@@ -1300,11 +1308,16 @@ export class BesideWindow {
   }
 
   /** Waits, as long as a command waits for a stopped run, until `run` let the folder go. */
-  private async released(run: OwnedRun): Promise<void> {
+  private released(run: OwnedRun): Promise<void> {
+    return this.readUntil((status) => this.letGo(status, run));
+  }
+
+  /** Reads the records until `done`, for as long as a command waits for a stopped run. */
+  private async readUntil(done: (status: RunStatus) => boolean): Promise<void> {
     const waitMs = this.options.beside.stopWaitMs ?? STOPPED_RUN_WAIT_MS;
     const readings = Math.ceil(waitMs / BESIDE_RUN_READ_MS);
     for (let read = 0; read < readings && !this.closed; read++) {
-      if (this.letGo(this.options.beside.status(), run)) return;
+      if (done(this.options.beside.status())) return;
       await new Promise((resolve) => setTimeout(resolve, BESIDE_RUN_READ_MS));
     }
   }
