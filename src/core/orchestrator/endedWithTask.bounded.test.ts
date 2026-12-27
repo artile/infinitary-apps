@@ -122,12 +122,7 @@ it.each(taskClosedReasonSchema.options)(
         for (const kind of KINDS) {
           const id = `t${closes++}`;
           const at = `${reason}, closed by ${closer.how}, holding ${kind}, ${met}`;
-          const task = seedTask(tasks, {
-            id,
-            title: "Publish the charts",
-            status: "idle",
-            startedAt: 1_000,
-          });
+          const task = seedTask(tasks, { id, title: "Publish the charts", status: "idle" });
           tasks.capture.openAsk({ id: `ask-${id}`, text: "publish the charts" });
           tasks.capture.attachAsk(`ask-${id}`, id, "tool:spawn_crewmate");
           tasks.capture.closeAsk(`ask-${id}`, "closed");
