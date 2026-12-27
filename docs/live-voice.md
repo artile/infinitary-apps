@@ -648,8 +648,23 @@ answers the card in front and shows a section of it ("Moving through the cards",
 "Answering the card in front";
 `docs/live-voice/sections.md`,
 "On a phone").
-`PhoneCall` runs each move it hears, one at a time, through the app's `mover`, and answers on `inf:call:moved`, unless the call ended meanwhile; with no Home drawn it answers that no card is in front.
-Each app runs a move as the person's own chevron, New, minus, card turn, scroll or record tab does (`PhoneVoiceMoves.swift` on iOS, `PhoneVoiceMover` in `PhoneVoiceMoves.kt` on Android), and brings Home forward first.
+`PhoneCall` runs each move it hears,
+one at a time,
+through the app's `mover`,
+and answers on `inf:call:moved`,
+unless the call ended meanwhile;
+with no `mover`,
+which Home gives on iOS once it first draws and the workspace gives on Android,
+it answers that no card is in front.
+Each app runs a move as the person's own chevron,
+New,
+minus,
+card turn,
+scroll or record tab does (`PhoneVoiceMoves.swift` on iOS,
+`PhoneVoiceMover` in `PhoneVoiceMoves.kt` on Android);
+`docs/live-voice/sections.md`,
+"With another tab open on a phone",
+says which moves run from there.
 Its hello lists `call-voice-card-ids` too,
 so Go to a card finds the card by the id the call names,
 or by its whole title from an older home (`PhoneVoiceMoves.goTo` in each kit),

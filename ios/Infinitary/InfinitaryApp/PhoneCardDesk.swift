@@ -87,8 +87,6 @@ enum PhoneCardPart: Int, CaseIterable, Comparable {
 @MainActor final class PhoneVoiceHooks {
     /// How long a move's answer waits for its card to come forward, as the Mac's window waits for a go-to's.
     static let landWait = Duration.seconds(2)
-    /// Home is in the window: a tab that is away leaves it, and what a hook moves is drawn only once it is back.
-    var inWindow = false
     var card: String?
     var scroll: ((Int) -> Bool)?
     var showSection: (@MainActor (PhoneVoiceMove, @escaping @MainActor () -> String?) async -> PhoneVoiceMoved)?

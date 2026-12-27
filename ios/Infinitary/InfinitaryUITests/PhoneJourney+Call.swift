@@ -453,8 +453,14 @@ extension PhoneJourney {
         try await storageFormatComesUp(rows)
         try await appearances("call-section", showing: app.buttons["call-end"])
 
-        // Asked for with another tab open, the section brings Home forward ("On a phone", docs/live-voice/sections.md).
+        // With another tab open no card is in front: a minus puts nothing aside, and the voice goes to the card, which brings
+        // Home forward, before it shows the section ("On a phone", docs/live-voice/sections.md).
         tab("Tasks")
+        try await callReads("The voice hears that no card is in front") { !$0.instructions.contains(cardInFront(plan)) }
+        _ = try await home("call-minimize")
+        try await callReads("A minus from Tasks is refused") { $0.pressed.contains("No card is in front") }
+        XCTAssertTrue(app.buttons["tab-tasks"].isSelected, "A refused move leaves Tasks open")
+        try await voiceGoesTo(plan)
         try await storageFormatComesUp(rows)
         XCTAssertTrue(app.buttons["tab-home"].isSelected, "Home is forward again")
     }

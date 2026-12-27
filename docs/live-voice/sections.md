@@ -68,8 +68,7 @@ built into both apps) finds the section,
 opens the folds holding it,
 lights the phrase and answers where the section stands and how tall the card's body is with its folds open.
 The app then waits for its view to grow that tall and scrolls the card with its own scroller (`showSectionByVoice` in `PhoneCardPane.swift`, `showSection` in `HomeScreen.kt`).
-With another tab open the phone brings Home forward first, as it does for every move on its cards.
-It turns the card to its face, and waits up to two seconds in all for Home to show the card and the card's page to draw.
+The app turns the card to its face and waits up to two seconds for the card's page to draw.
 A card with no room on the screen, as under a keyboard that covers it, scrolls nothing, and the voice hears that it is still drawing.
 It checks that the card at the version the voice read is still in front before it asks the page and after each wait (`PhoneVoiceMoves.sectionRefusal` in each kit);
 otherwise nothing scrolls and the voice hears why,
@@ -80,6 +79,19 @@ on an Android phone that has missed its updates,
 lights no words:
 the section shows from its top,
 and the voice hears that the words are there and could not be lit (`unlit`).
+
+## With another tab open on a phone
+
+With another tab covering Home, or a task's record open beside it, the phone tells the computer that no card is in front, so the computer refuses a section.
+The voice goes to the card first, which brings Home forward, and then shows the section.
+The next, previous and next new card bring Home forward from another tab too.
+Every move on the card in front,
+such as a scroll,
+a turn,
+a minus or a record's tab,
+is refused by the phone while another tab covers Home (`voiceFront` on iOS,
+`front` on Android),
+since it would act on a card the person does not see.
 
 ## What is checked
 
@@ -106,3 +118,6 @@ and that a section it does not draw opens and lights nothing.
 `PhoneCallTests` (iOS) and `PhoneCallTest` (Android) try every pair of two cards and four versions,
 as the one the voice read and the one in front,
 and check that only the same card at the same version is not refused.
+`CallScreensTest` (Android) asks for the moves from Tasks,
+and the call journeys on both phones ask for a minus there,
+then go to the card and show its section.

@@ -338,8 +338,8 @@ struct PhoneSpeechOnItsWay {
 
     /// The phone's sound, given by the app before a call starts.
     @ObservationIgnored public var audio: (any PhoneCallAudio)?
-    /// Runs a voice's move on the cards Home shows, as the captain's own controls would; given by Home while it is
-    /// drawn. Without it a move answers that no card is in front.
+    /// Runs a voice's move on Home's cards, as the captain's own controls would; given by Home once it first draws and
+    /// kept until the workspace goes. Without it a move answers that no card is in front.
     @ObservationIgnored public var mover: (@MainActor (PhoneVoiceMove) async -> PhoneVoiceMoved)?
     @ObservationIgnored weak var link: (any PhoneCallLink)?
     /// The newest moment on the record as the phone knows it, by the home's clock; given by the session.

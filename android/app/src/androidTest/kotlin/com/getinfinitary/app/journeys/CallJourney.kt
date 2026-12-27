@@ -424,10 +424,16 @@ class CallJourney : TalkJourney() {
         picture("call-section-dark")
         night(false)
         requireVisible(By.res("call-row"), "the call's row, back in light")
-        // Asked for with another tab open, the section brings Home forward. A wide window always shows Home.
+        // With another tab open no card is in front: a minus puts nothing aside, and the voice goes to the card, which brings
+        // Home forward, before it shows the section. A wide window always shows Home.
         if (isWide()) return
         requireVisible(PLAN_LINE, "the plan, drawn again in light")
         tab("tasks")
+        callReads("The voice hears that no card is in front") { cardInFront(plan) !in it.instructions }
+        home("call-minimize")
+        callReads("A minus from Tasks is refused") { "No card is in front" in it.pressed }
+        requireVisible(By.res("tab-tasks").checked(true), "Tasks, still open after a refused move")
+        voiceGoesTo(plan)
         storageFormatComesUp(rows)
         requireVisible(By.res("tab-home").checked(true), "Home, forward again")
     }

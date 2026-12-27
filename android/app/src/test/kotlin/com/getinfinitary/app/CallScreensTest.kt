@@ -25,6 +25,7 @@ import com.getinfinitary.kit.StandInComputer
 import com.getinfinitary.kit.get
 import com.getinfinitary.kit.list
 import com.getinfinitary.kit.text
+import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.booleanOrNull
@@ -119,25 +120,31 @@ class CallScreensTest : PhoneScreenFixture() {
     }
 
     /**
-     * "The phone brings Home forward" for a section (`docs/live-voice/sections.md`, "On a phone") and for the moves beside
-     * it: with Tasks open Home is not drawn, so its card is waited for and never answered as no card in front. The page
-     * here draws no sections, so the section is refused as still drawing; `CallJourney` shows one from Tasks.
+     * With another tab open "no card is in front" (docs/live-voice.md, "From a phone"): a section, a scroll, a turn and a
+     * minus are refused and Tasks stays open, while the next new card, going to a card and the next card bring Home forward.
      */
-    @Test fun waitsForHomesCardFromAnotherTab() {
-        val (computer, session) = liveCall()
+    @Test fun actsOnNoCardWithAnotherTabOpen() {
+        val cards = StandInComputer.json(StandInComputer.home.list.map { (it as JsonObject) + mapOf("currentUpdateSeen" to JsonPrimitive(it["id"].text == "c-chart")) })
+        val (computer, session) = liveCall(cards = cards)
         until { session.call.shown.value.stage == PhoneCall.Stage.Live && chartShows() }
-        val section = mapOf("cardId" to "c-chart", "kind" to "heading", "name" to "Soundings", "nth" to 1, "of" to 1)
+        var moves = 0
         fun fromTasks(move: String, vararg fields: Pair<String, Any?>): Map<String, Any?> {
             compose.onNodeWithTag("tab-tasks").performClick()
-            until { !chartShows() }
-            says(computer, "kind" to "move", "moveId" to move, *fields)
-            until { computer.answer(); moved(computer, move) != null }
-            return checkNotNull(moved(computer, move))
+            until { compose.onAllNodesWithTag("card-aside").fetchSemanticsNodes().isEmpty() }
+            val id = "move-${++moves}"
+            says(computer, "kind" to "move", "moveId" to id, "move" to move, *fields)
+            until { computer.answer(); moved(computer, id) != null }
+            return checkNotNull(moved(computer, id))
         }
-        assertEquals(mapOf("ran" to false, "refusal" to PhoneVoiceMoveRefusal.cardStillDrawing),
-            fromTasks("move-1", "move" to "cards.show-section", "section" to section))
+        val section = mapOf("cardId" to "c-chart", "kind" to "heading", "name" to "Soundings", "nth" to 1, "of" to 1)
+        for (move in listOf("cards.show-section", "message.scroll-card-down", "cards.thread", "cards.minimize")) {
+            assertEquals(move, mapOf("ran" to false, "refusal" to PhoneVoiceMoveRefusal.noCard), fromTasks(move, "section" to section))
+            compose.onNodeWithTag("card-aside").assertDoesNotExist()
+        }
+        assertEquals(mapOf("ran" to true, "cardId" to "c-buoys"), fromTasks("cards.next-new"))
+        assertEquals(mapOf("ran" to true, "cardId" to "c-chart"), fromTasks("cards.go-to", "card" to "Chart the northern entrance", "cardId" to "c-chart"))
         assertTrue(chartShows())
-        assertEquals(mapOf("ran" to true, "cardId" to "c-buoys"), fromTasks("move-2", "move" to "cards.minimize"))
+        assertEquals(mapOf("ran" to true, "cardId" to "c-buoys"), fromTasks("cards.next"))
     }
 
     /** The button the voice got ready waits lit for the captain's yes, and goes out when the home puts it out. */
@@ -227,14 +234,15 @@ class CallScreensTest : PhoneScreenFixture() {
         picture("call-older-home-light")
     }
 
-    private fun liveCall(dark: Boolean = false): Pair<StandInComputer, PhoneSession> {
+    private fun liveCall(dark: Boolean = false, cards: JsonElement = StandInComputer.home): Pair<StandInComputer, PhoneSession> {
         phoneCallSound = { _, _ -> Silence }
         val computer = StandInComputer(OFFERS + mapOf(
             PhoneRequest.`liveVoice`.raw to StandInComputer.json(mapOf("state" to "ready")),
             PhoneRequest.`callStart`.raw to StandInComputer.json(mapOf("started" to true, "callId" to CALL)),
             PhoneRequest.`callMoved`.raw to StandInComputer.json(true),
+            PhoneContract.cards to cards,
         ))
-        val session = inReach(computer, dark = dark, changes = listOf(PhoneContract.callsOffered, PhoneContract.callVoiceMoves, PhoneContract.callVoiceHeldPresses))
+        val session = inReach(computer, dark = dark, cards = cards, changes = listOf(PhoneContract.callsOffered, PhoneContract.callVoiceMoves, PhoneContract.callVoiceHeldPresses))
         until { computer.answer(); session.homeOffersCalls.value }
         compose.onNodeWithTag("call-start").performClick()
         until { computer.answer(); computer.invokes.any { it["channel"].text == PhoneRequest.`callStart`.raw } }

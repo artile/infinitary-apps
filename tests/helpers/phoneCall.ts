@@ -164,6 +164,10 @@ function phoneCallControls(core: Core, voice: VoiceStandIn, firstMate: MockProvi
         });
         return state();
       }
+      // The voice puts the card in front aside, or hears why it cannot.
+      case "POST call-minimize":
+        newest = voice.press("cards.minimize");
+        return state();
       // The whole of a request whose first part went at a pause.
       case "POST call-finish":
         voice.askForWork(await body(), true);

@@ -378,7 +378,7 @@ class PhoneCall internal constructor(
     var audio: PhoneCallAudio? = null
 
     /**
-     * Runs a voice's move on the cards Home shows, as the captain's own controls would; given by Home while it is drawn.
+     * Runs a voice's move on Home's cards, as the captain's own controls would; given by the workspace while it is up.
      * Without it a move answers that no card is in front.
      */
     var mover: (suspend (PhoneVoiceMove) -> PhoneVoiceMoved)? = null

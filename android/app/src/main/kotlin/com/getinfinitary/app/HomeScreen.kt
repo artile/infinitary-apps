@@ -570,7 +570,8 @@ internal fun NewCards(count: Int, onPress: () -> Unit) {
     }
 }
 
-/** How long a section the voice asked for waits for the card to grow round its opened folds. */
+/** How long a section the voice asked for waits for its card's body to draw, then for the card to grow round its opened folds. */
+private const val SECTION_DRAW_MS = 2_000L
 private const val SECTION_GROW_MS = 1_000L
 private const val SECTION_POLL_MS = 16L
 
@@ -807,11 +808,11 @@ internal fun CardPage(
     CardTurnKeys.Register(shown && hasBack) { turnOver(!showsBack) }
     // A section the voice asked for comes to the top of the card's face, its folds open (docs/live-voice/sections.md). The
     // refusal is asked again after each wait, so a card or a version that came meanwhile never scrolls.
-    val showSection: ShowsSection = show@{ move, until, refusal ->
+    val showSection: ShowsSection = show@{ move, refusal ->
         val section = move.section ?: return@show PhoneVoiceMoved.Refused(PhoneVoiceMoveRefusal.sayWhichSection)
         turnOver(false)
         fun drawn(): CardBody? = drawnBody.get()?.takeIf { it.answersSections && it.isShown && it.version == section.version && scroll.viewportSize > 0 }
-        withTimeoutOrNull(until - System.currentTimeMillis()) { while (refusal() == null && drawn() == null) delay(SECTION_POLL_MS) }
+        withTimeoutOrNull(SECTION_DRAW_MS) { while (refusal() == null && drawn() == null) delay(SECTION_POLL_MS) }
         refusal()?.let { return@show PhoneVoiceMoved.Refused(it) }
         val body = drawn() ?: return@show PhoneVoiceMoved.Refused(PhoneVoiceMoveRefusal.cardStillDrawing)
         val gap = PhoneTheme.space4.value.toDouble()
