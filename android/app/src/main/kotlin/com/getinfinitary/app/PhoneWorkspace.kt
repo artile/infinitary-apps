@@ -713,7 +713,7 @@ fun PhoneWorkspace(
                         HomeStage(session, homeStage, bodies, scene, focus.focus, Modifier.fillMaxSize(), panels, pagerKeys, frosted, ::openFromScene, keeper, { pastId = null }, typing, fieldPhotos, pagerAside = cardTyping || (imeUp && onItsSide) || (beside && chrome.composerFocused), snug = imeUp && onItsSide,
                             greetingDraft = { words -> draft.put(words) }, swipe = swipe) { card ->
                             inView = card
-                            homeCard = card?.takeIf { it.panelEntryId == null }?.id
+                            if (card != null) homeCard = card.takeIf { it.panelEntryId == null }?.id
                         }
                     }
                     if (!maximized) Box(

@@ -7,7 +7,7 @@ import SwiftUI
 extension PhoneCards {
     /// The card in front, by the id the computer knows; a panel's own card is this phone's alone. With another tab open none
     /// is, as the phone tells the computer (`PhoneMessageContext.cardInFront`), so no move acts on a card out of sight.
-    var voiceFront: String? { messageContext.cardsVisible ? card.flatMap { $0.panelEntryID == nil ? $0.id : nil } : nil }
+    var voiceFront: String? { card.flatMap { $0.panelEntryID == nil ? $0.id : nil } }
 
     func voiceMove(_ move: PhoneVoiceMove) async -> PhoneVoiceMoved {
         typealias No = PhoneVoiceMoveRefusal
