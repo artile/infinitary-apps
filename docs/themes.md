@@ -26,6 +26,7 @@ The built-in themes are Rosé Pine, Rosé Pine Moon, Rosé Pine Dawn, Catppuccin
 ## Your own themes
 
 A person makes a theme of their own by asking the first mate in plain words, such as "an old green terminal".
+A look asked for with no project or screen named is the app's own, even when a listed project draws cards or pages of its own (the core's line on personalization, `src/core/pi/piResources.ts`).
 The first mate's `own-theme` line (`src/shared/themeActions.ts`) saves it under its name with `save` and takes it away with `remove`; the format and its check are `src/shared/ownColorThemes.ts`.
 
 - **The format.**
