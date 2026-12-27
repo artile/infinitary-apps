@@ -1123,6 +1123,7 @@
     <string name="cardFirstmateRefusedMove">Chọn Chuyển sang %1$s sẽ chuyển thuyền phó của bạn sang một mô hình khác của cùng tài khoản, và trả lời tin nhắn của bạn tại đó.</string>
     <string name="cardFirstmateRefusedNoOther">Hiện không có mô hình nào khác của tài khoản này dùng được cho thuyền phó của bạn. Hãy chọn mô hình hoặc tài khoản khác trong Cài đặt, hoặc nhấn Thử lại khi mô hình này dùng được.</string>
     <string name="cardFirstmateRefusedStopped">%2$s lần nào cũng từ chối thuyền phó của bạn trên %1$s với cùng một lý do, nên thuyền phó đã ngừng thử. Tin nhắn của bạn được giữ lại.</string>
+    <string name="cardFirstmateReplyRefusedStopped">Infinitary đã từ chối nội dung %1$s gửi: %2$s. Thuyền phó của bạn đã ngừng thử, và tin nhắn của bạn được giữ lại.</string>
     <string name="cardGateStripHeading">%1$s cho lệnh gọi bị dừng này chạy một lần</string>
     <string name="cardGateStripNote">Không có gì chạy trước khi bạn nhấp. Cùng lệnh gọi đó lần sau cần một lần đồng ý khác.</string>
     <string name="cardGotIt">Đã hiểu</string>
@@ -3012,6 +3013,17 @@
     <plurals name="feedRepairsCapped">
         <item quantity="other">%1$s lần sửa chữa vẫn chưa giúp các kiểm tra đạt – thuyền phó của bạn sẽ hỏi bạn muốn làm gì</item>
     </plurals>
+    <string name="feedReplyCallIdCharacters">mô hình đã gửi id lệnh gọi công cụ có ký tự mà Infinitary không thể gửi lại</string>
+    <string name="feedReplyCallIdEmpty">mô hình đã gửi một lệnh gọi công cụ không có id, điều mà Infinitary không chấp nhận</string>
+    <string name="feedReplyCallIdLong">mô hình đã gửi id lệnh gọi công cụ dài hơn 524.288 ký tự, mức tối đa mà Infinitary chấp nhận</string>
+    <string name="feedReplyCallIdReused">mô hình đã gửi id lệnh gọi công cụ mà nó đã dùng trong cuộc trò chuyện này, điều mà Infinitary không chấp nhận</string>
+    <string name="feedReplyEmpty">mô hình đã kết thúc lượt mà không có lời nào, lệnh gọi công cụ hay suy luận, điều mà Infinitary không chấp nhận</string>
+    <string name="feedReplySecretEcho">phản hồi của máy chủ lặp lại khóa của kết nối hoặc một bí mật khác của kết nối, nên Infinitary không giữ lại phản hồi đó</string>
+    <string name="feedReplyToolNameCharacters">mô hình đã gọi công cụ bằng một tên mà Infinitary không chấp nhận: tên bắt đầu bằng chữ cái hoặc _ và chỉ chứa chữ cái a-z, chữ số, _ và -</string>
+    <string name="feedReplyToolNameEmpty">mô hình đã gọi công cụ mà không nêu tên, điều mà Infinitary không chấp nhận</string>
+    <string name="feedReplyToolNameLong">mô hình đã gọi công cụ bằng một tên dài hơn 64 ký tự, mức tối đa mà Infinitary chấp nhận</string>
+    <string name="feedReplyToolNotOffered">mô hình cứ gọi những công cụ không được cung cấp, dù lần nào cũng được báo</string>
+    <string name="feedReplyToolResults">một lệnh gọi công cụ trong cuộc trò chuyện này không có kết quả tương ứng, nên Infinitary không thể gửi cuộc trò chuyện</string>
     <string name="feedReported">%1$s</string>
     <string name="feedReportedBare">Đã báo cáo</string>
     <string name="feedRepositoryMoved">Đã chuyển sang kho lưu trữ %1$s</string>

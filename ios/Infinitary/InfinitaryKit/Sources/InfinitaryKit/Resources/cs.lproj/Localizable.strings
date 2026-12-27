@@ -952,6 +952,7 @@
 "cardFirstmateRefusedMove" = "„Přepnout na model %1$@“ převede vašeho prvního důstojníka na jiný model stejného účtu a on tam vaše zprávy zodpoví.";
 "cardFirstmateRefusedNoOther" = "Žádný jiný model tohoto účtu teď vašeho prvního důstojníka nemůže obsloužit. Vyberte v Nastavení jiný model nebo účet, nebo stiskněte „Zkusit znovu“, až bude tento model dostupný.";
 "cardFirstmateRefusedStopped" = "%2$@ pokaždé stejně odmítá požadavky vašeho prvního důstojníka na modelu %1$@, takže to přestal zkoušet. Vaše zprávy zůstávají uložené.";
+"cardFirstmateReplyRefusedStopped" = "Infinitary odmítl, co poslal model %1$@: %2$@. Váš první důstojník to přestal zkoušet a vaše zprávy zůstávají uložené.";
 "cardGateStripHeading" = "„%1$@“ nechá toto zastavené volání jednou proběhnout";
 "cardGateStripNote" = "Před vaším kliknutím se nic nespustí. Stejné volání bude příště potřebovat další souhlas.";
 "cardGotIt" = "Rozumím";
@@ -2703,6 +2704,17 @@
 "feedPullOpened" = "Pull request otevřen";
 "feedReleased" = "Vydáno mimo tento úkol";
 "feedRemembered" = "První důstojník · zapamatováno: %1$@";
+"feedReplyCallIdCharacters" = "model poslal id volání nástroje se znakem, který Infinitary neumí poslat zpět";
+"feedReplyCallIdEmpty" = "model poslal volání nástroje bez id, což Infinitary nepřijímá";
+"feedReplyCallIdLong" = "model poslal id volání nástroje delší než 524 288 znaků, což je nejvíc, kolik Infinitary přijímá";
+"feedReplyCallIdReused" = "model poslal id volání nástroje, které už v této konverzaci použil, což Infinitary nepřijímá";
+"feedReplyEmpty" = "model ukončil svůj tah beze slov, volání nástroje i uvažování, což Infinitary nepřijímá";
+"feedReplySecretEcho" = "odpověď serveru zopakovala klíč připojení nebo jiný jeho tajný údaj, takže ji Infinitary neuložil";
+"feedReplyToolNameCharacters" = "model zavolal nástroj názvem, který Infinitary nepřijímá: název začíná písmenem nebo _ a obsahuje jen písmena a-z, číslice, _ a -";
+"feedReplyToolNameEmpty" = "model zavolal nástroj, aniž ho pojmenoval, což Infinitary nepřijímá";
+"feedReplyToolNameLong" = "model zavolal nástroj názvem delším než 64 znaků, což je nejvíc, kolik Infinitary přijímá";
+"feedReplyToolNotOffered" = "model dál volal nástroje, které mu nebyly nabídnuty, i když na to byl pokaždé upozorněn";
+"feedReplyToolResults" = "volání nástroje v této konverzaci nemá odpovídající výsledek, takže Infinitary nemůže konverzaci odeslat";
 "feedReported" = "%1$@";
 "feedReportedBare" = "Nahlášeno";
 "feedRepositoryMoved" = "Přesunuto do repozitáře %1$@";

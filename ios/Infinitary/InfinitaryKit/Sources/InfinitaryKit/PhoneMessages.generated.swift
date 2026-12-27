@@ -1013,6 +1013,7 @@ public enum PhoneMessages {
     public static func `cardFirstmateRefusedMove`(`model`: String) -> String { PhoneWords.format("cardFirstmateRefusedMove", [`model`]) }
     public static func `cardFirstmateRefusedNoOther`() -> String { PhoneWords.format("cardFirstmateRefusedNoOther", []) }
     public static func `cardFirstmateRefusedStopped`(`model`: String, `provider`: String) -> String { PhoneWords.format("cardFirstmateRefusedStopped", [`model`, `provider`]) }
+    public static func `cardFirstmateReplyRefusedStopped`(`model`: String, `problem`: String) -> String { PhoneWords.format("cardFirstmateReplyRefusedStopped", [`model`, `problem`]) }
     public static func `cardGateStripHeading`(`label`: String) -> String { PhoneWords.format("cardGateStripHeading", [`label`]) }
     public static func `cardGateStripNote`() -> String { PhoneWords.format("cardGateStripNote", []) }
     public static func `cardGotIt`() -> String { PhoneWords.format("cardGotIt", []) }
@@ -2810,6 +2811,17 @@ public enum PhoneMessages {
     public static func `feedReleased`() -> String { PhoneWords.format("feedReleased", []) }
     public static func `feedRemembered`(`text`: String) -> String { PhoneWords.format("feedRemembered", [`text`]) }
     public static func `feedRepairsCapped`(`rounds`: Int) -> String { PhoneWords.format("feedRepairsCapped", [`rounds`]) }
+    public static func `feedReplyCallIdCharacters`() -> String { PhoneWords.format("feedReplyCallIdCharacters", []) }
+    public static func `feedReplyCallIdEmpty`() -> String { PhoneWords.format("feedReplyCallIdEmpty", []) }
+    public static func `feedReplyCallIdLong`() -> String { PhoneWords.format("feedReplyCallIdLong", []) }
+    public static func `feedReplyCallIdReused`() -> String { PhoneWords.format("feedReplyCallIdReused", []) }
+    public static func `feedReplyEmpty`() -> String { PhoneWords.format("feedReplyEmpty", []) }
+    public static func `feedReplySecretEcho`() -> String { PhoneWords.format("feedReplySecretEcho", []) }
+    public static func `feedReplyToolNameCharacters`() -> String { PhoneWords.format("feedReplyToolNameCharacters", []) }
+    public static func `feedReplyToolNameEmpty`() -> String { PhoneWords.format("feedReplyToolNameEmpty", []) }
+    public static func `feedReplyToolNameLong`() -> String { PhoneWords.format("feedReplyToolNameLong", []) }
+    public static func `feedReplyToolNotOffered`() -> String { PhoneWords.format("feedReplyToolNotOffered", []) }
+    public static func `feedReplyToolResults`() -> String { PhoneWords.format("feedReplyToolResults", []) }
     public static func `feedReported`(`summary`: String) -> String { PhoneWords.format("feedReported", [`summary`]) }
     public static func `feedReportedBare`() -> String { PhoneWords.format("feedReportedBare", []) }
     public static func `feedRepositoryMoved`(`repository`: String) -> String { PhoneWords.format("feedRepositoryMoved", [`repository`]) }
@@ -11870,6 +11882,7 @@ extension PhoneWords {
         "cardFirstmateRefusedMove": ["model"],
         "cardFirstmateRefusedNoOther": [],
         "cardFirstmateRefusedStopped": ["model", "provider"],
+        "cardFirstmateReplyRefusedStopped": ["model", "problem"],
         "cardGateStripHeading": ["label"],
         "cardGateStripNote": [],
         "cardGotIt": [],
@@ -13667,6 +13680,17 @@ extension PhoneWords {
         "feedReleased": [],
         "feedRemembered": ["text"],
         "feedRepairsCapped": ["rounds"],
+        "feedReplyCallIdCharacters": [],
+        "feedReplyCallIdEmpty": [],
+        "feedReplyCallIdLong": [],
+        "feedReplyCallIdReused": [],
+        "feedReplyEmpty": [],
+        "feedReplySecretEcho": [],
+        "feedReplyToolNameCharacters": [],
+        "feedReplyToolNameEmpty": [],
+        "feedReplyToolNameLong": [],
+        "feedReplyToolNotOffered": [],
+        "feedReplyToolResults": [],
         "feedReported": ["summary"],
         "feedReportedBare": [],
         "feedRepositoryMoved": ["repository"],

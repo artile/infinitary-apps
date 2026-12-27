@@ -395,6 +395,7 @@
   "cardFirstmateRefusedMove": "Pasar a {model} pone a tu primer oficial en otro modelo de la misma cuenta, y ahí responde a tus mensajes.",
   "cardFirstmateRefusedNoOther": "Ningún otro modelo de esta cuenta puede hacer funcionar a tu primer oficial ahora. Elige otro modelo o cuenta en Configuración, o presiona Reintentar cuando este esté disponible.",
   "cardFirstmateRefusedStopped": "{provider} rechaza a tu primer oficial en {model} siempre de la misma forma, así que dejó de intentarlo. Tus mensajes se guardan.",
+  "cardFirstmateReplyRefusedStopped": "Infinitary rechazó lo que envió {model}: {problem}. Tu primer oficial dejó de intentarlo y tus mensajes se guardan.",
   "cardGateStripHeading": "{label} deja que esta llamada detenida se ejecute una vez",
   "cardGateStripNote": "Nada se ejecuta antes de tu clic. La misma llamada otra vez necesita otro sí.",
   "cardGotIt": "Entendido",

@@ -355,6 +355,7 @@
   "cardFirstmateRefusedMove": "Chọn Chuyển sang {model} sẽ chuyển thuyền phó của bạn sang một mô hình khác của cùng tài khoản, và trả lời tin nhắn của bạn tại đó.",
   "cardFirstmateRefusedNoOther": "Hiện không có mô hình nào khác của tài khoản này dùng được cho thuyền phó của bạn. Hãy chọn mô hình hoặc tài khoản khác trong Cài đặt, hoặc nhấn Thử lại khi mô hình này dùng được.",
   "cardFirstmateRefusedStopped": "{provider} lần nào cũng từ chối thuyền phó của bạn trên {model} với cùng một lý do, nên thuyền phó đã ngừng thử. Tin nhắn của bạn được giữ lại.",
+  "cardFirstmateReplyRefusedStopped": "Infinitary đã từ chối nội dung {model} gửi: {problem}. Thuyền phó của bạn đã ngừng thử, và tin nhắn của bạn được giữ lại.",
   "cardGateStripHeading": "{label} cho lệnh gọi bị dừng này chạy một lần",
   "cardGateStripNote": "Không có gì chạy trước khi bạn nhấp. Cùng lệnh gọi đó lần sau cần một lần đồng ý khác.",
   "cardGotIt": "Đã hiểu",

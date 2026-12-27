@@ -1123,6 +1123,7 @@
     <string name="cardFirstmateRefusedMove">改用 %1$s 会让你的大副换到同一账户的另一个模型，并在那里回答你的消息。</string>
     <string name="cardFirstmateRefusedNoOther">这个账户目前没有其他模型可以用作你的大副。请在“设置”中选择其他模型或账户，或等这个模型可用后点按“重试”。</string>
     <string name="cardFirstmateRefusedStopped">%2$s 每次都以同样的理由拒绝你的大副使用 %1$s，所以大副已停止重试。你的消息已保存。</string>
+    <string name="cardFirstmateReplyRefusedStopped">Infinitary 拒绝了 %1$s 发送的内容：%2$s。大副已停止重试，你的消息已保存。</string>
     <string name="cardGateStripHeading">“%1$s”让这个被拦下的调用运行一次</string>
     <string name="cardGateStripNote">点击之前不会运行任何内容。同一调用再次运行需要再次同意。</string>
     <string name="cardGotIt">知道了</string>
@@ -3012,6 +3013,17 @@
     <plurals name="feedRepairsCapped">
         <item quantity="other">%1$s 次修复仍未让检查通过——你的大副会问你接下来怎么办</item>
     </plurals>
+    <string name="feedReplyCallIdCharacters">模型发送的工具调用 ID 中有 Infinitary 无法发回的字符</string>
+    <string name="feedReplyCallIdEmpty">模型发送了没有 ID 的工具调用，Infinitary 不接受这种调用</string>
+    <string name="feedReplyCallIdLong">模型发送的工具调用 ID 超过 524,288 个字符，这是 Infinitary 接受的上限</string>
+    <string name="feedReplyCallIdReused">模型发送了在此对话中已用过的工具调用 ID，Infinitary 不接受重复的 ID</string>
+    <string name="feedReplyEmpty">模型结束回合时没有文字、工具调用或思考内容，Infinitary 不接受这种回复</string>
+    <string name="feedReplySecretEcho">服务器的回复中重复了该连接的密钥或其他机密，因此 Infinitary 没有保留该回复</string>
+    <string name="feedReplyToolNameCharacters">模型用 Infinitary 不接受的名称调用了工具：名称须以字母或 _ 开头，且只能包含字母 a-z、数字、_ 和 -</string>
+    <string name="feedReplyToolNameEmpty">模型调用工具时没有给出名称，Infinitary 不接受这种调用</string>
+    <string name="feedReplyToolNameLong">模型调用工具时用的名称超过 64 个字符，这是 Infinitary 接受的上限</string>
+    <string name="feedReplyToolNotOffered">模型一直调用未提供给它的工具，尽管每次都已告知</string>
+    <string name="feedReplyToolResults">此对话中有一次工具调用没有对应的结果，因此 Infinitary 无法发送该对话</string>
     <string name="feedReported">%1$s</string>
     <string name="feedReportedBare">已汇报</string>
     <string name="feedRepositoryMoved">已移到 %1$s 仓库</string>

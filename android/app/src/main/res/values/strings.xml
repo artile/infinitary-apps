@@ -1179,6 +1179,7 @@
     <string name="cardFirstmateRefusedMove">Move to %1$s puts your first mate on another model of the same account, and it answers your messages there.</string>
     <string name="cardFirstmateRefusedNoOther">No other model of this account can run your first mate now. Choose another model or account in Settings, or press Retry once this one is available.</string>
     <string name="cardFirstmateRefusedStopped">%2$s refused your first mate on %1$s the same way each time, so your first mate stopped trying. Your messages are kept.</string>
+    <string name="cardFirstmateReplyRefusedStopped">Infinitary refused what %1$s sent: %2$s. Your first mate stopped trying, and your messages are kept.</string>
     <string name="cardGateStripHeading">%1$s lets this stopped call run once</string>
     <string name="cardGateStripNote">Nothing runs before your click. The same call again needs another yes.</string>
     <string name="cardGotIt">Got it</string>
@@ -3114,6 +3115,17 @@
         <item quantity="one">%1$s repairs did not get the checks to pass - your first mate will ask you what to do</item>
         <item quantity="other">%1$s repairs did not get the checks to pass - your first mate will ask you what to do</item>
     </plurals>
+    <string name="feedReplyCallIdCharacters">the model sent a tool call id with a character Infinitary cannot send back</string>
+    <string name="feedReplyCallIdEmpty">the model sent a tool call with no id, which Infinitary does not accept</string>
+    <string name="feedReplyCallIdLong">the model sent a tool call id over 524,288 characters, the most Infinitary accepts</string>
+    <string name="feedReplyCallIdReused">the model sent a tool call id it had already used in this conversation, which Infinitary does not accept</string>
+    <string name="feedReplyEmpty">the model ended its turn with no words, tool call or reasoning, which Infinitary does not accept</string>
+    <string name="feedReplySecretEcho">the server\'s reply repeated the connection\'s key or another of its secrets, so Infinitary did not keep it</string>
+    <string name="feedReplyToolNameCharacters">the model called a tool by a name Infinitary does not accept: a name starts with a letter or _ and holds only letters a-z, digits, _ and -</string>
+    <string name="feedReplyToolNameEmpty">the model called a tool without naming it, which Infinitary does not accept</string>
+    <string name="feedReplyToolNameLong">the model called a tool by a name over 64 characters, the most Infinitary accepts</string>
+    <string name="feedReplyToolNotOffered">the model kept calling tools it was not offered, after being told each time</string>
+    <string name="feedReplyToolResults">a tool call in this conversation has no matching result, so Infinitary cannot send the conversation</string>
     <string name="feedReported">%1$s</string>
     <string name="feedReportedBare">Reported</string>
     <string name="feedRepositoryMoved">Moved to the %1$s repository</string>

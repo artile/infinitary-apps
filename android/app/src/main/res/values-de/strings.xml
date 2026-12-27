@@ -1179,6 +1179,7 @@
     <string name="cardFirstmateRefusedMove">Zu %1$s wechseln setzt deinen ersten Offizier auf ein anderes Modell desselben Kontos, und er beantwortet deine Nachrichten dort.</string>
     <string name="cardFirstmateRefusedNoOther">Kein anderes Modell dieses Kontos kann deinen ersten Offizier gerade ausführen. Wähl in den Einstellungen ein anderes Modell oder Konto, oder drück „Erneut versuchen“, sobald dieses verfügbar ist.</string>
     <string name="cardFirstmateRefusedStopped">%2$s lehnt deinen ersten Offizier auf %1$s jedes Mal auf dieselbe Weise ab, deshalb versucht er es nicht weiter. Deine Nachrichten bleiben gespeichert.</string>
+    <string name="cardFirstmateReplyRefusedStopped">Infinitary hat abgelehnt, was %1$s gesendet hat: %2$s. Dein erster Offizier versucht es nicht weiter, und deine Nachrichten bleiben gespeichert.</string>
     <string name="cardGateStripHeading">%1$s lässt diesen gestoppten Aufruf einmal laufen</string>
     <string name="cardGateStripNote">Vor deinem Klick läuft nichts. Derselbe Aufruf braucht beim nächsten Mal erneut ein Ja.</string>
     <string name="cardGotIt">Verstanden</string>
@@ -3114,6 +3115,17 @@
         <item quantity="one">Nach %1$s Reparaturversuch sind die Überprüfungen noch nicht erfolgreich – dein erster Offizier fragt dich, wie es weitergeht</item>
         <item quantity="other">Nach %1$s Reparaturversuchen sind die Überprüfungen noch nicht erfolgreich – dein erster Offizier fragt dich, wie es weitergeht</item>
     </plurals>
+    <string name="feedReplyCallIdCharacters">das Modell hat eine Werkzeugaufruf-ID mit einem Zeichen gesendet, das Infinitary nicht zurücksenden kann</string>
+    <string name="feedReplyCallIdEmpty">das Modell hat einen Werkzeugaufruf ohne ID gesendet, was Infinitary nicht annimmt</string>
+    <string name="feedReplyCallIdLong">das Modell hat eine Werkzeugaufruf-ID mit mehr als 524.288 Zeichen gesendet, mehr nimmt Infinitary nicht an</string>
+    <string name="feedReplyCallIdReused">das Modell hat eine Werkzeugaufruf-ID gesendet, die es in dieser Unterhaltung schon verwendet hatte, was Infinitary nicht annimmt</string>
+    <string name="feedReplyEmpty">das Modell hat seinen Zug ohne Worte, Werkzeugaufruf oder Überlegungen beendet, was Infinitary nicht annimmt</string>
+    <string name="feedReplySecretEcho">die Antwort des Servers enthielt den Schlüssel der Verbindung oder ein anderes ihrer Geheimnisse, deshalb hat Infinitary sie nicht behalten</string>
+    <string name="feedReplyToolNameCharacters">das Modell hat ein Werkzeug mit einem Namen aufgerufen, den Infinitary nicht annimmt: Ein Name beginnt mit einem Buchstaben oder _ und enthält nur Buchstaben a-z, Ziffern, _ und -</string>
+    <string name="feedReplyToolNameEmpty">das Modell hat ein Werkzeug aufgerufen, ohne es zu nennen, was Infinitary nicht annimmt</string>
+    <string name="feedReplyToolNameLong">das Modell hat ein Werkzeug mit einem Namen von mehr als 64 Zeichen aufgerufen, mehr nimmt Infinitary nicht an</string>
+    <string name="feedReplyToolNotOffered">das Modell hat weiter Werkzeuge aufgerufen, die ihm nicht angeboten wurden, obwohl es jedes Mal darauf hingewiesen wurde</string>
+    <string name="feedReplyToolResults">ein Werkzeugaufruf in dieser Unterhaltung hat kein passendes Ergebnis, deshalb kann Infinitary die Unterhaltung nicht senden</string>
     <string name="feedReported">%1$s</string>
     <string name="feedReportedBare">Berichtet</string>
     <string name="feedRepositoryMoved">In das Repository %1$s verschoben</string>

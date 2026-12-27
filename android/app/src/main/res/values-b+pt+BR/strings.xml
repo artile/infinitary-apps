@@ -1235,6 +1235,7 @@
     <string name="cardFirstmateRefusedMove">Mudar para %1$s coloca seu imediato em outro modelo da mesma conta, e ele responde às suas mensagens lá.</string>
     <string name="cardFirstmateRefusedNoOther">Nenhum outro modelo desta conta pode rodar seu imediato agora. Escolha outro modelo ou conta em Ajustes, ou toque em Tentar de novo quando este estiver disponível.</string>
     <string name="cardFirstmateRefusedStopped">%2$s recusou seu imediato em %1$s sempre do mesmo jeito, então ele parou de tentar. Suas mensagens ficam guardadas.</string>
+    <string name="cardFirstmateReplyRefusedStopped">O Infinitary recusou o que %1$s enviou: %2$s. Seu imediato parou de tentar, e suas mensagens ficam guardadas.</string>
     <string name="cardGateStripHeading">%1$s deixa esta chamada interrompida rodar uma vez</string>
     <string name="cardGateStripNote">Nada roda antes do seu clique. A mesma chamada de novo precisa de outro sim.</string>
     <string name="cardGotIt">Entendi</string>
@@ -3216,6 +3217,17 @@
         <item quantity="many">%1$s tentativas de correção não fizeram as verificações passarem - seu imediato vai perguntar o que fazer</item>
         <item quantity="other">%1$s tentativas de correção não fizeram as verificações passarem - seu imediato vai perguntar o que fazer</item>
     </plurals>
+    <string name="feedReplyCallIdCharacters">o modelo enviou um id de chamada de ferramenta com um caractere que o Infinitary não consegue devolver</string>
+    <string name="feedReplyCallIdEmpty">o modelo enviou uma chamada de ferramenta sem id, o que o Infinitary não aceita</string>
+    <string name="feedReplyCallIdLong">o modelo enviou um id de chamada de ferramenta com mais de 524.288 caracteres, o máximo que o Infinitary aceita</string>
+    <string name="feedReplyCallIdReused">o modelo enviou um id de chamada de ferramenta que já tinha usado nesta conversa, o que o Infinitary não aceita</string>
+    <string name="feedReplyEmpty">o modelo terminou o turno sem palavras, chamada de ferramenta nem raciocínio, o que o Infinitary não aceita</string>
+    <string name="feedReplySecretEcho">a resposta do servidor repetiu a chave da conexão ou outro dos segredos dela, então o Infinitary não a guardou</string>
+    <string name="feedReplyToolNameCharacters">o modelo chamou uma ferramenta por um nome que o Infinitary não aceita: um nome começa com uma letra ou _ e só contém letras a-z, dígitos, _ e -</string>
+    <string name="feedReplyToolNameEmpty">o modelo chamou uma ferramenta sem dizer o nome dela, o que o Infinitary não aceita</string>
+    <string name="feedReplyToolNameLong">o modelo chamou uma ferramenta por um nome com mais de 64 caracteres, o máximo que o Infinitary aceita</string>
+    <string name="feedReplyToolNotOffered">o modelo continuou chamando ferramentas que não lhe foram oferecidas, mesmo avisado a cada vez</string>
+    <string name="feedReplyToolResults">uma chamada de ferramenta desta conversa não tem o resultado correspondente, então o Infinitary não pode enviar a conversa</string>
     <string name="feedReported">%1$s</string>
     <string name="feedReportedBare">Relatou</string>
     <string name="feedRepositoryMoved">Movida para o repositório %1$s</string>

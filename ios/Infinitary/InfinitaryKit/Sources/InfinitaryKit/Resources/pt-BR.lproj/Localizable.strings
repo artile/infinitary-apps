@@ -952,6 +952,7 @@
 "cardFirstmateRefusedMove" = "Mudar para %1$@ coloca seu imediato em outro modelo da mesma conta, e ele responde às suas mensagens lá.";
 "cardFirstmateRefusedNoOther" = "Nenhum outro modelo desta conta pode rodar seu imediato agora. Escolha outro modelo ou conta em Ajustes, ou toque em Tentar de novo quando este estiver disponível.";
 "cardFirstmateRefusedStopped" = "%2$@ recusou seu imediato em %1$@ sempre do mesmo jeito, então ele parou de tentar. Suas mensagens ficam guardadas.";
+"cardFirstmateReplyRefusedStopped" = "O Infinitary recusou o que %1$@ enviou: %2$@. Seu imediato parou de tentar, e suas mensagens ficam guardadas.";
 "cardGateStripHeading" = "%1$@ deixa esta chamada interrompida rodar uma vez";
 "cardGateStripNote" = "Nada roda antes do seu clique. A mesma chamada de novo precisa de outro sim.";
 "cardGotIt" = "Entendi";
@@ -2703,6 +2704,17 @@
 "feedPullOpened" = "Abriu uma solicitação de pull";
 "feedReleased" = "Publicada fora desta tarefa";
 "feedRemembered" = "Imediato · lembrou: %1$@";
+"feedReplyCallIdCharacters" = "o modelo enviou um id de chamada de ferramenta com um caractere que o Infinitary não consegue devolver";
+"feedReplyCallIdEmpty" = "o modelo enviou uma chamada de ferramenta sem id, o que o Infinitary não aceita";
+"feedReplyCallIdLong" = "o modelo enviou um id de chamada de ferramenta com mais de 524.288 caracteres, o máximo que o Infinitary aceita";
+"feedReplyCallIdReused" = "o modelo enviou um id de chamada de ferramenta que já tinha usado nesta conversa, o que o Infinitary não aceita";
+"feedReplyEmpty" = "o modelo terminou o turno sem palavras, chamada de ferramenta nem raciocínio, o que o Infinitary não aceita";
+"feedReplySecretEcho" = "a resposta do servidor repetiu a chave da conexão ou outro dos segredos dela, então o Infinitary não a guardou";
+"feedReplyToolNameCharacters" = "o modelo chamou uma ferramenta por um nome que o Infinitary não aceita: um nome começa com uma letra ou _ e só contém letras a-z, dígitos, _ e -";
+"feedReplyToolNameEmpty" = "o modelo chamou uma ferramenta sem dizer o nome dela, o que o Infinitary não aceita";
+"feedReplyToolNameLong" = "o modelo chamou uma ferramenta por um nome com mais de 64 caracteres, o máximo que o Infinitary aceita";
+"feedReplyToolNotOffered" = "o modelo continuou chamando ferramentas que não lhe foram oferecidas, mesmo avisado a cada vez";
+"feedReplyToolResults" = "uma chamada de ferramenta desta conversa não tem o resultado correspondente, então o Infinitary não pode enviar a conversa";
 "feedReported" = "%1$@";
 "feedReportedBare" = "Relatou";
 "feedRepositoryMoved" = "Movida para o repositório %1$@";

@@ -1619,9 +1619,14 @@ export class FirstmateAgent {
         this.options.settings.setFirstmateAntigravitySession(null);
       } else this.options.settings.setFirstmateSessionFile(null);
       const recent = digestFor(this.options.settings.getFirstmateSeatDigest(), "");
+      const refused = end.failure?.replyRefused;
+      const spent = refused
+        ? // i18n-exempt: served to the first mate model, not shown to a person
+          `The previous conversation held something its custom connection's rules refuse (${refused.rule}), so no more could be sent in it.`
+        : "The previous conversation reached the model's context limit.";
       this.options.inbox.enqueue(
         FIRSTMATE_RECIPIENT,
-        `[fm-op] The previous conversation reached the model's context limit. A fresh conversation starts with this bounded recent-turn digest. Check the task records before repeating any action.\n${JSON.stringify(recent)}`,
+        `[fm-op] ${spent} A fresh conversation starts with this bounded recent-turn digest. Check the task records before repeating any action.\n${JSON.stringify(recent)}`,
         "context-recovery",
         "agent",
       );
@@ -1629,7 +1634,9 @@ export class FirstmateAgent {
       this.options.inbox.endOutage(FIRSTMATE_RECIPIENT);
       this.options.broadcastEvent({
         type: "firstmate_note",
-        text: "Your first mate reached the conversation limit and is continuing with recent context in a new conversation.",
+        text: refused
+          ? "Your first mate could not send its conversation any more and is continuing with recent context in a new conversation."
+          : "Your first mate reached the conversation limit and is continuing with recent context in a new conversation.",
       });
     }
     this.settleTurn(
@@ -1673,7 +1680,9 @@ export class FirstmateAgent {
       failed
         ? plainProblem(
             end.failure?.error,
-            cutOff ? { cutOff, ...(access ? { access } : {}) } : undefined,
+            cutOff
+              ? { cutOff, ...(access ? { access } : {}) }
+              : end.failure?.replyRefused && { replyRefused: end.failure.replyRefused },
           )
         : undefined,
     );

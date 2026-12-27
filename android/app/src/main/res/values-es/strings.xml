@@ -1235,6 +1235,7 @@
     <string name="cardFirstmateRefusedMove">Pasar a %1$s pone a tu primer oficial en otro modelo de la misma cuenta, y ahí responde a tus mensajes.</string>
     <string name="cardFirstmateRefusedNoOther">Ningún otro modelo de esta cuenta puede hacer funcionar a tu primer oficial ahora. Elige otro modelo o cuenta en Configuración, o presiona Reintentar cuando este esté disponible.</string>
     <string name="cardFirstmateRefusedStopped">%2$s rechaza a tu primer oficial en %1$s siempre de la misma forma, así que dejó de intentarlo. Tus mensajes se guardan.</string>
+    <string name="cardFirstmateReplyRefusedStopped">Infinitary rechazó lo que envió %1$s: %2$s. Tu primer oficial dejó de intentarlo y tus mensajes se guardan.</string>
     <string name="cardGateStripHeading">%1$s deja que esta llamada detenida se ejecute una vez</string>
     <string name="cardGateStripNote">Nada se ejecuta antes de tu clic. La misma llamada otra vez necesita otro sí.</string>
     <string name="cardGotIt">Entendido</string>
@@ -3216,6 +3217,17 @@
         <item quantity="many">%1$s de reparaciones no lograron que se superaran las comprobaciones: tu primer oficial te preguntará qué hacer</item>
         <item quantity="other">%1$s reparaciones no lograron que se superaran las comprobaciones: tu primer oficial te preguntará qué hacer</item>
     </plurals>
+    <string name="feedReplyCallIdCharacters">el modelo envió un id de llamada a herramienta con un carácter que Infinitary no puede devolver</string>
+    <string name="feedReplyCallIdEmpty">el modelo envió una llamada a herramienta sin id, algo que Infinitary no acepta</string>
+    <string name="feedReplyCallIdLong">el modelo envió un id de llamada a herramienta de más de 524.288 caracteres, el máximo que Infinitary acepta</string>
+    <string name="feedReplyCallIdReused">el modelo envió un id de llamada a herramienta que ya había usado en esta conversación, algo que Infinitary no acepta</string>
+    <string name="feedReplyEmpty">el modelo terminó su turno sin palabras, llamada a herramienta ni razonamiento, algo que Infinitary no acepta</string>
+    <string name="feedReplySecretEcho">la respuesta del servidor repitió la clave de la conexión u otro de sus secretos, así que Infinitary no la guardó</string>
+    <string name="feedReplyToolNameCharacters">el modelo llamó a una herramienta con un nombre que Infinitary no acepta: un nombre empieza por una letra o _ y solo contiene letras a-z, dígitos, _ y -</string>
+    <string name="feedReplyToolNameEmpty">el modelo llamó a una herramienta sin nombrarla, algo que Infinitary no acepta</string>
+    <string name="feedReplyToolNameLong">el modelo llamó a una herramienta con un nombre de más de 64 caracteres, el máximo que Infinitary acepta</string>
+    <string name="feedReplyToolNotOffered">el modelo siguió llamando a herramientas que no se le ofrecieron, aunque se le avisó cada vez</string>
+    <string name="feedReplyToolResults">una llamada a herramienta de esta conversación no tiene su resultado, así que Infinitary no puede enviar la conversación</string>
     <string name="feedReported">%1$s</string>
     <string name="feedReportedBare">Informó</string>
     <string name="feedRepositoryMoved">Se movió al repositorio %1$s</string>

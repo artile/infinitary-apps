@@ -952,6 +952,7 @@
 "cardFirstmateRefusedMove" = "الانتقال إلى %1$@ يضع نائب القبطان على نموذج آخر من الحساب نفسه، فيجيب عن رسائلك هناك.";
 "cardFirstmateRefusedNoOther" = "لا يستطيع أي نموذج آخر من هذا الحساب تشغيل نائب القبطان الآن. اختر نموذجًا أو حسابًا آخر في الإعدادات، أو اضغط «إعادة المحاولة» حين يصبح هذا النموذج متاحًا.";
 "cardFirstmateRefusedStopped" = "يرفض %2$@ طلبات نائب القبطان على %1$@ بالطريقة نفسها كل مرة، فتوقف عن المحاولة. رسائلك محفوظة.";
+"cardFirstmateReplyRefusedStopped" = "رفض Infinitary ما أرسله %1$@: %2$@. توقف نائب القبطان عن المحاولة، ورسائلك محفوظة.";
 "cardGateStripHeading" = "%1$@ يسمح بتشغيل هذا الاستدعاء الموقوف مرة واحدة";
 "cardGateStripNote" = "لا يعمل شيء قبل نقرتك. ويحتاج الاستدعاء نفسه مرة أخرى إلى موافقة أخرى.";
 "cardGotIt" = "فهمت";
@@ -2703,6 +2704,17 @@
 "feedPullOpened" = "فُتح طلب سحب";
 "feedReleased" = "أُصدرت خارج هذه المهمة";
 "feedRemembered" = "نائب القبطان · تذكّر: %1$@";
+"feedReplyCallIdCharacters" = "أرسل النموذج معرّف استدعاء أداة فيه حرف لا يستطيع Infinitary إعادة إرساله";
+"feedReplyCallIdEmpty" = "أرسل النموذج استدعاء أداة بلا معرّف، وهو ما لا يقبله Infinitary";
+"feedReplyCallIdLong" = "أرسل النموذج معرّف استدعاء أداة يزيد على 524,288 حرفًا، وهو أقصى ما يقبله Infinitary";
+"feedReplyCallIdReused" = "أرسل النموذج معرّف استدعاء أداة سبق أن استخدمه في هذه المحادثة، وهو ما لا يقبله Infinitary";
+"feedReplyEmpty" = "أنهى النموذج دوره بلا كلمات ولا استدعاء أداة ولا تفكير، وهو ما لا يقبله Infinitary";
+"feedReplySecretEcho" = "كرّر رد الخادم مفتاح الاتصال أو سرًّا آخر من أسراره، فلم يحتفظ به Infinitary";
+"feedReplyToolNameCharacters" = "استدعى النموذج أداة باسم لا يقبله Infinitary: يبدأ الاسم بحرف أو _ ولا يحوي إلا الحروف a-z والأرقام و_ و-";
+"feedReplyToolNameEmpty" = "استدعى النموذج أداة دون أن يسمّيها، وهو ما لا يقبله Infinitary";
+"feedReplyToolNameLong" = "استدعى النموذج أداة باسم يزيد على 64 حرفًا، وهو أقصى ما يقبله Infinitary";
+"feedReplyToolNotOffered" = "ظل النموذج يستدعي أدوات لم تُعرض عليه، رغم تنبيهه في كل مرة";
+"feedReplyToolResults" = "استدعاء أداة في هذه المحادثة ليست له نتيجة مطابقة، لذا لا يستطيع Infinitary إرسال المحادثة";
 "feedReported" = "%1$@";
 "feedReportedBare" = "أُرسل تقرير";
 "feedRepositoryMoved" = "نُقلت إلى المستودع %1$@";

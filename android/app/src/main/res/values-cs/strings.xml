@@ -1291,6 +1291,7 @@
     <string name="cardFirstmateRefusedMove">„Přepnout na model %1$s“ převede vašeho prvního důstojníka na jiný model stejného účtu a on tam vaše zprávy zodpoví.</string>
     <string name="cardFirstmateRefusedNoOther">Žádný jiný model tohoto účtu teď vašeho prvního důstojníka nemůže obsloužit. Vyberte v Nastavení jiný model nebo účet, nebo stiskněte „Zkusit znovu“, až bude tento model dostupný.</string>
     <string name="cardFirstmateRefusedStopped">%2$s pokaždé stejně odmítá požadavky vašeho prvního důstojníka na modelu %1$s, takže to přestal zkoušet. Vaše zprávy zůstávají uložené.</string>
+    <string name="cardFirstmateReplyRefusedStopped">Infinitary odmítl, co poslal model %1$s: %2$s. Váš první důstojník to přestal zkoušet a vaše zprávy zůstávají uložené.</string>
     <string name="cardGateStripHeading">„%1$s“ nechá toto zastavené volání jednou proběhnout</string>
     <string name="cardGateStripNote">Před vaším kliknutím se nic nespustí. Stejné volání bude příště potřebovat další souhlas.</string>
     <string name="cardGotIt">Rozumím</string>
@@ -3318,6 +3319,17 @@
         <item quantity="many">Po %1$s pokusu o opravu kontroly stále neprošly – váš první důstojník se vás zeptá, co dál</item>
         <item quantity="other">Po %1$s pokusech o opravu kontroly stále neprošly – váš první důstojník se vás zeptá, co dál</item>
     </plurals>
+    <string name="feedReplyCallIdCharacters">model poslal id volání nástroje se znakem, který Infinitary neumí poslat zpět</string>
+    <string name="feedReplyCallIdEmpty">model poslal volání nástroje bez id, což Infinitary nepřijímá</string>
+    <string name="feedReplyCallIdLong">model poslal id volání nástroje delší než 524 288 znaků, což je nejvíc, kolik Infinitary přijímá</string>
+    <string name="feedReplyCallIdReused">model poslal id volání nástroje, které už v této konverzaci použil, což Infinitary nepřijímá</string>
+    <string name="feedReplyEmpty">model ukončil svůj tah beze slov, volání nástroje i uvažování, což Infinitary nepřijímá</string>
+    <string name="feedReplySecretEcho">odpověď serveru zopakovala klíč připojení nebo jiný jeho tajný údaj, takže ji Infinitary neuložil</string>
+    <string name="feedReplyToolNameCharacters">model zavolal nástroj názvem, který Infinitary nepřijímá: název začíná písmenem nebo _ a obsahuje jen písmena a-z, číslice, _ a -</string>
+    <string name="feedReplyToolNameEmpty">model zavolal nástroj, aniž ho pojmenoval, což Infinitary nepřijímá</string>
+    <string name="feedReplyToolNameLong">model zavolal nástroj názvem delším než 64 znaků, což je nejvíc, kolik Infinitary přijímá</string>
+    <string name="feedReplyToolNotOffered">model dál volal nástroje, které mu nebyly nabídnuty, i když na to byl pokaždé upozorněn</string>
+    <string name="feedReplyToolResults">volání nástroje v této konverzaci nemá odpovídající výsledek, takže Infinitary nemůže konverzaci odeslat</string>
     <string name="feedReported">%1$s</string>
     <string name="feedReportedBare">Nahlášeno</string>
     <string name="feedRepositoryMoved">Přesunuto do repozitáře %1$s</string>

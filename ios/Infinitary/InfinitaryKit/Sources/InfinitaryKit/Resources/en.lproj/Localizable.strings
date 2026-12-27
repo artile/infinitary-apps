@@ -952,6 +952,7 @@
 "cardFirstmateRefusedMove" = "Move to %1$@ puts your first mate on another model of the same account, and it answers your messages there.";
 "cardFirstmateRefusedNoOther" = "No other model of this account can run your first mate now. Choose another model or account in Settings, or press Retry once this one is available.";
 "cardFirstmateRefusedStopped" = "%2$@ refused your first mate on %1$@ the same way each time, so your first mate stopped trying. Your messages are kept.";
+"cardFirstmateReplyRefusedStopped" = "Infinitary refused what %1$@ sent: %2$@. Your first mate stopped trying, and your messages are kept.";
 "cardGateStripHeading" = "%1$@ lets this stopped call run once";
 "cardGateStripNote" = "Nothing runs before your click. The same call again needs another yes.";
 "cardGotIt" = "Got it";
@@ -2703,6 +2704,17 @@
 "feedPullOpened" = "Opened a pull request";
 "feedReleased" = "Released outside this task";
 "feedRemembered" = "First mate · remembered: %1$@";
+"feedReplyCallIdCharacters" = "the model sent a tool call id with a character Infinitary cannot send back";
+"feedReplyCallIdEmpty" = "the model sent a tool call with no id, which Infinitary does not accept";
+"feedReplyCallIdLong" = "the model sent a tool call id over 524,288 characters, the most Infinitary accepts";
+"feedReplyCallIdReused" = "the model sent a tool call id it had already used in this conversation, which Infinitary does not accept";
+"feedReplyEmpty" = "the model ended its turn with no words, tool call or reasoning, which Infinitary does not accept";
+"feedReplySecretEcho" = "the server's reply repeated the connection's key or another of its secrets, so Infinitary did not keep it";
+"feedReplyToolNameCharacters" = "the model called a tool by a name Infinitary does not accept: a name starts with a letter or _ and holds only letters a-z, digits, _ and -";
+"feedReplyToolNameEmpty" = "the model called a tool without naming it, which Infinitary does not accept";
+"feedReplyToolNameLong" = "the model called a tool by a name over 64 characters, the most Infinitary accepts";
+"feedReplyToolNotOffered" = "the model kept calling tools it was not offered, after being told each time";
+"feedReplyToolResults" = "a tool call in this conversation has no matching result, so Infinitary cannot send the conversation";
 "feedReported" = "%1$@";
 "feedReportedBare" = "Reported";
 "feedRepositoryMoved" = "Moved to the %1$@ repository";

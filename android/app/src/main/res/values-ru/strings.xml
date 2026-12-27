@@ -1291,6 +1291,7 @@
     <string name="cardFirstmateRefusedMove">«Перейти на %1$s» переводит вашего старпома на другую модель того же аккаунта, и он ответит на ваши сообщения уже там.</string>
     <string name="cardFirstmateRefusedNoOther">Сейчас ни одна другая модель этого аккаунта не может работать старпомом. Выберите другую модель или аккаунт в Настройках либо нажмите «Повторить», когда эта модель станет доступна.</string>
     <string name="cardFirstmateRefusedStopped">%2$s каждый раз одинаково отклоняет запросы вашего старпома на модели %1$s, поэтому он прекратил попытки. Ваши сообщения сохранены.</string>
+    <string name="cardFirstmateReplyRefusedStopped">Infinitary отклонил то, что прислала модель %1$s: %2$s. Ваш старпом прекратил попытки, а ваши сообщения сохранены.</string>
     <string name="cardGateStripHeading">«%1$s» разрешает один раз выполнить этот остановленный вызов</string>
     <string name="cardGateStripNote">До вашего нажатия ничего не выполняется. Для повторного такого же вызова нужно новое согласие.</string>
     <string name="cardGotIt">Понятно</string>
@@ -3318,6 +3319,17 @@
         <item quantity="many">%1$s попыток исправления не помогли пройти проверки — ваш старпом спросит вас, что делать</item>
         <item quantity="other">%1$s попытки исправления не помогли пройти проверки — ваш старпом спросит вас, что делать</item>
     </plurals>
+    <string name="feedReplyCallIdCharacters">модель прислала идентификатор вызова инструмента с символом, который Infinitary не может отправить обратно</string>
+    <string name="feedReplyCallIdEmpty">модель прислала вызов инструмента без идентификатора, а Infinitary такого не принимает</string>
+    <string name="feedReplyCallIdLong">модель прислала идентификатор вызова инструмента длиннее 524 288 символов, а больше Infinitary не принимает</string>
+    <string name="feedReplyCallIdReused">модель прислала идентификатор вызова инструмента, который уже использовала в этом разговоре, а Infinitary такого не принимает</string>
+    <string name="feedReplyEmpty">модель закончила ход без слов, вызова инструмента и рассуждений, а Infinitary такого не принимает</string>
+    <string name="feedReplySecretEcho">ответ сервера повторил ключ подключения или другой его секрет, поэтому Infinitary его не сохранил</string>
+    <string name="feedReplyToolNameCharacters">модель вызвала инструмент именем, которое Infinitary не принимает: имя начинается с буквы или _ и содержит только буквы a-z, цифры, _ и -</string>
+    <string name="feedReplyToolNameEmpty">модель вызвала инструмент, не назвав его, а Infinitary такого не принимает</string>
+    <string name="feedReplyToolNameLong">модель вызвала инструмент именем длиннее 64 символов, а больше Infinitary не принимает</string>
+    <string name="feedReplyToolNotOffered">модель продолжала вызывать инструменты, которые ей не предлагали, хотя каждый раз получала об этом сообщение</string>
+    <string name="feedReplyToolResults">у вызова инструмента в этом разговоре нет соответствующего результата, поэтому Infinitary не может отправить разговор</string>
     <string name="feedReported">%1$s</string>
     <string name="feedReportedBare">Отчёт отправлен</string>
     <string name="feedRepositoryMoved">Перенесена в репозиторий %1$s</string>

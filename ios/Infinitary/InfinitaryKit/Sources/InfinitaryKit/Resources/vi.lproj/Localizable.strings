@@ -952,6 +952,7 @@
 "cardFirstmateRefusedMove" = "Chọn Chuyển sang %1$@ sẽ chuyển thuyền phó của bạn sang một mô hình khác của cùng tài khoản, và trả lời tin nhắn của bạn tại đó.";
 "cardFirstmateRefusedNoOther" = "Hiện không có mô hình nào khác của tài khoản này dùng được cho thuyền phó của bạn. Hãy chọn mô hình hoặc tài khoản khác trong Cài đặt, hoặc nhấn Thử lại khi mô hình này dùng được.";
 "cardFirstmateRefusedStopped" = "%2$@ lần nào cũng từ chối thuyền phó của bạn trên %1$@ với cùng một lý do, nên thuyền phó đã ngừng thử. Tin nhắn của bạn được giữ lại.";
+"cardFirstmateReplyRefusedStopped" = "Infinitary đã từ chối nội dung %1$@ gửi: %2$@. Thuyền phó của bạn đã ngừng thử, và tin nhắn của bạn được giữ lại.";
 "cardGateStripHeading" = "%1$@ cho lệnh gọi bị dừng này chạy một lần";
 "cardGateStripNote" = "Không có gì chạy trước khi bạn nhấp. Cùng lệnh gọi đó lần sau cần một lần đồng ý khác.";
 "cardGotIt" = "Đã hiểu";
@@ -2703,6 +2704,17 @@
 "feedPullOpened" = "Đã mở một pull request";
 "feedReleased" = "Đã phát hành bên ngoài tác vụ này";
 "feedRemembered" = "Thuyền phó · đã ghi nhớ: %1$@";
+"feedReplyCallIdCharacters" = "mô hình đã gửi id lệnh gọi công cụ có ký tự mà Infinitary không thể gửi lại";
+"feedReplyCallIdEmpty" = "mô hình đã gửi một lệnh gọi công cụ không có id, điều mà Infinitary không chấp nhận";
+"feedReplyCallIdLong" = "mô hình đã gửi id lệnh gọi công cụ dài hơn 524.288 ký tự, mức tối đa mà Infinitary chấp nhận";
+"feedReplyCallIdReused" = "mô hình đã gửi id lệnh gọi công cụ mà nó đã dùng trong cuộc trò chuyện này, điều mà Infinitary không chấp nhận";
+"feedReplyEmpty" = "mô hình đã kết thúc lượt mà không có lời nào, lệnh gọi công cụ hay suy luận, điều mà Infinitary không chấp nhận";
+"feedReplySecretEcho" = "phản hồi của máy chủ lặp lại khóa của kết nối hoặc một bí mật khác của kết nối, nên Infinitary không giữ lại phản hồi đó";
+"feedReplyToolNameCharacters" = "mô hình đã gọi công cụ bằng một tên mà Infinitary không chấp nhận: tên bắt đầu bằng chữ cái hoặc _ và chỉ chứa chữ cái a-z, chữ số, _ và -";
+"feedReplyToolNameEmpty" = "mô hình đã gọi công cụ mà không nêu tên, điều mà Infinitary không chấp nhận";
+"feedReplyToolNameLong" = "mô hình đã gọi công cụ bằng một tên dài hơn 64 ký tự, mức tối đa mà Infinitary chấp nhận";
+"feedReplyToolNotOffered" = "mô hình cứ gọi những công cụ không được cung cấp, dù lần nào cũng được báo";
+"feedReplyToolResults" = "một lệnh gọi công cụ trong cuộc trò chuyện này không có kết quả tương ứng, nên Infinitary không thể gửi cuộc trò chuyện";
 "feedReported" = "%1$@";
 "feedReportedBare" = "Đã báo cáo";
 "feedRepositoryMoved" = "Đã chuyển sang kho lưu trữ %1$@";

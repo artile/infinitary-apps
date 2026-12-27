@@ -1403,6 +1403,7 @@
     <string name="cardFirstmateRefusedMove">الانتقال إلى %1$s يضع نائب القبطان على نموذج آخر من الحساب نفسه، فيجيب عن رسائلك هناك.</string>
     <string name="cardFirstmateRefusedNoOther">لا يستطيع أي نموذج آخر من هذا الحساب تشغيل نائب القبطان الآن. اختر نموذجًا أو حسابًا آخر في الإعدادات، أو اضغط «إعادة المحاولة» حين يصبح هذا النموذج متاحًا.</string>
     <string name="cardFirstmateRefusedStopped">يرفض %2$s طلبات نائب القبطان على %1$s بالطريقة نفسها كل مرة، فتوقف عن المحاولة. رسائلك محفوظة.</string>
+    <string name="cardFirstmateReplyRefusedStopped">رفض Infinitary ما أرسله %1$s: %2$s. توقف نائب القبطان عن المحاولة، ورسائلك محفوظة.</string>
     <string name="cardGateStripHeading">%1$s يسمح بتشغيل هذا الاستدعاء الموقوف مرة واحدة</string>
     <string name="cardGateStripNote">لا يعمل شيء قبل نقرتك. ويحتاج الاستدعاء نفسه مرة أخرى إلى موافقة أخرى.</string>
     <string name="cardGotIt">فهمت</string>
@@ -3522,6 +3523,17 @@
         <item quantity="many">بعد %1$s محاولةً للإصلاح لم تنجح الفحوصات - سيسألك نائب القبطان عمّا تريد فعله</item>
         <item quantity="other">بعد %1$s محاولة إصلاح لم تنجح الفحوصات - سيسألك نائب القبطان عمّا تريد فعله</item>
     </plurals>
+    <string name="feedReplyCallIdCharacters">أرسل النموذج معرّف استدعاء أداة فيه حرف لا يستطيع Infinitary إعادة إرساله</string>
+    <string name="feedReplyCallIdEmpty">أرسل النموذج استدعاء أداة بلا معرّف، وهو ما لا يقبله Infinitary</string>
+    <string name="feedReplyCallIdLong">أرسل النموذج معرّف استدعاء أداة يزيد على 524,288 حرفًا، وهو أقصى ما يقبله Infinitary</string>
+    <string name="feedReplyCallIdReused">أرسل النموذج معرّف استدعاء أداة سبق أن استخدمه في هذه المحادثة، وهو ما لا يقبله Infinitary</string>
+    <string name="feedReplyEmpty">أنهى النموذج دوره بلا كلمات ولا استدعاء أداة ولا تفكير، وهو ما لا يقبله Infinitary</string>
+    <string name="feedReplySecretEcho">كرّر رد الخادم مفتاح الاتصال أو سرًّا آخر من أسراره، فلم يحتفظ به Infinitary</string>
+    <string name="feedReplyToolNameCharacters">استدعى النموذج أداة باسم لا يقبله Infinitary: يبدأ الاسم بحرف أو _ ولا يحوي إلا الحروف a-z والأرقام و_ و-</string>
+    <string name="feedReplyToolNameEmpty">استدعى النموذج أداة دون أن يسمّيها، وهو ما لا يقبله Infinitary</string>
+    <string name="feedReplyToolNameLong">استدعى النموذج أداة باسم يزيد على 64 حرفًا، وهو أقصى ما يقبله Infinitary</string>
+    <string name="feedReplyToolNotOffered">ظل النموذج يستدعي أدوات لم تُعرض عليه، رغم تنبيهه في كل مرة</string>
+    <string name="feedReplyToolResults">استدعاء أداة في هذه المحادثة ليست له نتيجة مطابقة، لذا لا يستطيع Infinitary إرسال المحادثة</string>
     <string name="feedReported">%1$s</string>
     <string name="feedReportedBare">أُرسل تقرير</string>
     <string name="feedRepositoryMoved">نُقلت إلى المستودع %1$s</string>

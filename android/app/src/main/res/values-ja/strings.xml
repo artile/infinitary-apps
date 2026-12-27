@@ -1123,6 +1123,7 @@
     <string name="cardFirstmateRefusedMove">%1$s に移動すると、一等航海士は同じアカウントの別のモデルに切り替わり、そこでメッセージに答えます。</string>
     <string name="cardFirstmateRefusedNoOther">このアカウントには、いま一等航海士として使えるほかのモデルがありません。設定で別のモデルかアカウントを選ぶか、このモデルが使えるようになってから「再試行」を押してください。</string>
     <string name="cardFirstmateRefusedStopped">%2$s が %1$s での一等航海士のリクエストを毎回同じ理由で拒否したため、一等航海士は再試行を止めました。メッセージは保存されています。</string>
+    <string name="cardFirstmateReplyRefusedStopped">Infinitary は %1$s が送った内容を拒否しました: %2$s。一等航海士は再試行を止めました。メッセージは保存されています。</string>
     <string name="cardGateStripHeading">%1$s で、止められたこの呼び出しを一度だけ実行します</string>
     <string name="cardGateStripNote">クリックするまで何も実行されません。同じ呼び出しをもう一度行うには、改めて許可が必要です。</string>
     <string name="cardGotIt">了解</string>
@@ -3012,6 +3013,17 @@
     <plurals name="feedRepairsCapped">
         <item quantity="other">%1$s回修正してもチェックに合格しませんでした - どうするかは一等航海士がお尋ねします</item>
     </plurals>
+    <string name="feedReplyCallIdCharacters">モデルが送ったツール呼び出し ID に、Infinitary が送り返せない文字が含まれています</string>
+    <string name="feedReplyCallIdEmpty">モデルが ID のないツール呼び出しを送りました。Infinitary はこれを受け付けません</string>
+    <string name="feedReplyCallIdLong">モデルが送ったツール呼び出し ID が、Infinitary の上限である 524,288 文字を超えています</string>
+    <string name="feedReplyCallIdReused">モデルが、この会話ですでに使ったツール呼び出し ID を送りました。Infinitary はこれを受け付けません</string>
+    <string name="feedReplyEmpty">モデルが、言葉もツール呼び出しも思考もないままターンを終えました。Infinitary はこれを受け付けません</string>
+    <string name="feedReplySecretEcho">サーバーの返信に接続のキーまたはほかの秘密情報が含まれていたため、Infinitary は返信を保存しませんでした</string>
+    <string name="feedReplyToolNameCharacters">モデルが、Infinitary が受け付けない名前でツールを呼び出しました。名前は英字または _ で始まり、a-z の英字、数字、_、- だけを使えます</string>
+    <string name="feedReplyToolNameEmpty">モデルが名前のないツールを呼び出しました。Infinitary はこれを受け付けません</string>
+    <string name="feedReplyToolNameLong">モデルが、Infinitary の上限である 64 文字を超える名前でツールを呼び出しました</string>
+    <string name="feedReplyToolNotOffered">モデルが、毎回知らされたにもかかわらず、提供されていないツールを呼び出し続けました</string>
+    <string name="feedReplyToolResults">この会話のツール呼び出しに対応する結果がないため、Infinitary は会話を送信できません</string>
     <string name="feedReported">%1$s</string>
     <string name="feedReportedBare">報告</string>
     <string name="feedRepositoryMoved">%1$s リポジトリに移動</string>
