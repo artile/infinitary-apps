@@ -7,7 +7,6 @@ import type { ActionName } from "@shared/actions";
 import type { AttachmentRef } from "@shared/attachments";
 import { AUTOMATIC_EMOTE_WORDS, type HostReplyEmote } from "@shared/emotes";
 import { isFeedbackRequest } from "@shared/feedback";
-import { said, saidLine } from "@shared/i18n/said";
 import type { LastTurnReply } from "@shared/lastTurn";
 import { ridingAndMore } from "@shared/pictureSets";
 import { plainProblem } from "@shared/plainProblem";
@@ -55,6 +54,7 @@ import {
   type FirstmateTurn,
   keptTurn,
   type LateTurn,
+  spentConversationWords,
   type TurnEnd,
   turnFailureReason,
   unreadSteerAsks,
@@ -1620,14 +1620,10 @@ export class FirstmateAgent {
         this.options.settings.setFirstmateAntigravitySession(null);
       } else this.options.settings.setFirstmateSessionFile(null);
       const recent = digestFor(this.options.settings.getFirstmateSeatDigest(), "");
-      const refused = end.failure?.replyRefused;
-      // i18n-exempt: served to the first mate model, not shown to a person
-      const spent = refused
-        ? `The previous conversation held something its custom connection's rules refuse (${refused.rule}), so no more could be sent in it.`
-        : "The previous conversation reached the model's context limit.";
+      const spent = spentConversationWords(end.failure?.replyRefused);
       this.options.inbox.enqueue(
         FIRSTMATE_RECIPIENT,
-        `[fm-op] ${spent} A fresh conversation starts with this bounded recent-turn digest. Check the task records before repeating any action.\n${JSON.stringify(recent)}`,
+        `[fm-op] ${spent.told} A fresh conversation starts with this bounded recent-turn digest. Check the task records before repeating any action.\n${JSON.stringify(recent)}`,
         "context-recovery",
         "agent",
       );
@@ -1635,11 +1631,9 @@ export class FirstmateAgent {
       this.options.inbox.endOutage(FIRSTMATE_RECIPIENT);
       this.options.broadcastEvent({
         type: "firstmate_note",
-        ...(refused
-          ? saidLine(said("feedFirstMateConversationUnsendable"))
-          : {
-              text: "Your first mate reached the conversation limit and is continuing with recent context in a new conversation.",
-            }),
+        ...(spent.line ?? {
+          text: "Your first mate reached the conversation limit and is continuing with recent context in a new conversation.",
+        }),
       });
     }
     this.settleTurn(

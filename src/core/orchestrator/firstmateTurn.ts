@@ -2,6 +2,7 @@ import type { AttachmentRef } from "@shared/attachments";
 import { type CutOff, isAuthFailureMessage } from "@shared/authFailure";
 import type { ReplyRefused } from "@shared/customReplyRules";
 import type { TurnFailureReason } from "@shared/diagnostics";
+import { said, saidLine } from "@shared/i18n/said";
 import { commandWaitedOn, isRunawayProviderError } from "@shared/plainProblem";
 import type { CaptainInputPlace } from "../devices/captainPlaces";
 import type { TurnOrigin } from "./askCapture";
@@ -147,6 +148,17 @@ export function conversationSpent(
   turn: Pick<FirstmateTurn, "contextOverflow" | "replyRefused">,
 ): boolean {
   return turn.contextOverflow || turn.replyRefused?.conversation === true;
+}
+
+/** Why a fresh conversation takes over a spent one: what the first mate is told, and the feed's line for a refused one. */
+export function spentConversationWords(refused: ReplyRefused | undefined) {
+  // i18n-exempt: served to the first mate model, not shown to a person
+  if (!refused) return { told: "The previous conversation reached the model's context limit." };
+  return {
+    // i18n-exempt: served to the first mate model, not shown to a person
+    told: `The previous conversation held something its custom connection's rules refuse (${refused.rule}), so no more could be sent in it.`,
+    line: saidLine(said("feedFirstMateConversationUnsendable")),
+  };
 }
 
 export function endedTurn(
