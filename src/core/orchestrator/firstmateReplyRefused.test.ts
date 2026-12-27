@@ -60,6 +60,11 @@ describe("the first mate on a custom connection whose replies the app refuses", 
       "custom connection's rules refuse (call-id-reused)",
     );
     expect(t.last().prompts.join("\n")).not.toContain("context limit");
+    expect(
+      t.events.flatMap((event) => (event.type === "firstmate_note" ? [event.text] : [])),
+    ).toContain(
+      "Your first mate's conversation can no longer be sent, so it carries on in a new conversation.",
+    );
     expect(t.card()).toBeUndefined();
     await t.answer("Two are open.");
     expect(t.rows()).toEqual([]);
