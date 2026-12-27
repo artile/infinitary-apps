@@ -72,6 +72,7 @@ import {
 import {
   bindCloneRemote,
   bringTaskBranch,
+  checkOutClone,
   forgetTaskClone,
   giveToClone,
   makeTaskClone,
@@ -817,8 +818,7 @@ export class WorkspaceService {
       // file it shares again (`shareFiles`), where `reset --keep` refuses it
       // unread (INF-17839). It also refuses an edit that raced the clean check
       // in `worktreePlace`, and takes the branch along from a detached HEAD.
-      if (place.moveTo) await git(cwd, ["checkout", "--quiet", "-B", branch, place.moveTo]);
-      else if (place.attach) await git(cwd, ["checkout", "--quiet", branch]);
+      if (place.moveTo || place.attach) await checkOutClone(cwd, branch, place.moveTo);
       if (remote) await inheritWorktreeRemotes(repo, cwd, remote);
       await bindCloneRemote(cwd, remote, branch);
       await syncTaskClone(cwd);
