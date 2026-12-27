@@ -29,7 +29,7 @@ class PhoneAskListTest {
         val asks = PhoneTaskAsks.read(fixture["asks"]!!)
         val board = PhoneBoard.read(fixture["board"]!!)
         val readings = fixture["readings"].list
-        assertEquals(10, readings.size)
+        assertEquals(11, readings.size)
         for (reading in readings) {
             val name = reading["name"].text
             val rows = reading["rows"].list

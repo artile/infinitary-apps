@@ -29,7 +29,7 @@ struct PhoneAskRows: View {
     /// Nothing until the computer's answer and the board's closed rows are both read.
     let list: PhoneAskList?
     let narrowed: Bool
-    let titleLines: Int
+    let titleLines: (PhoneTask) -> Int
     let toggle: (String) -> Void
     let open: (PhoneTask) -> Void
 
@@ -51,7 +51,7 @@ struct PhoneAskRows: View {
 private struct PhoneAskRow: View {
     let row: PhoneAskList.Row
     let last: Bool
-    let titleLines: Int
+    let titleLines: (PhoneTask) -> Int
     let toggle: (String) -> Void
     let open: (PhoneTask) -> Void
 
@@ -82,7 +82,7 @@ private struct PhoneAskRow: View {
 
 private struct PhoneAskTask: View {
     let line: PhoneAskList.TaskLine
-    let titleLines: Int
+    let titleLines: (PhoneTask) -> Int
     let open: (PhoneTask) -> Void
 
     var body: some View {
@@ -93,9 +93,9 @@ private struct PhoneAskTask: View {
                     .frame(width: 12)
                 VStack(alignment: .leading, spacing: 4) {
                     (Text("\(task.key) ").font(PhoneFont.mono).foregroundStyle(PhoneTheme.muted)
-                        + Text(task.title).font(PhoneFont.body)
+                        + Text(task.shortTitle ?? task.title).font(PhoneFont.body)
                         .foregroundStyle(task.group == .waiting ? PhoneTheme.text : PhoneTheme.secondary))
-                        .lineLimit(titleLines)
+                        .lineLimit(titleLines(task))
                     Text(line.note).font(PhoneFont.mono).foregroundStyle(PhoneTheme.muted)
                         .fixedSize(horizontal: false, vertical: true)
                 }.frame(maxWidth: .infinity, alignment: .leading)

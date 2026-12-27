@@ -32,7 +32,7 @@ struct PhoneAskListTests {
     @Test func yourAsksReadsAsTheMacsBoard() throws {
         let url = try #require(Bundle.module.url(forResource: "PhoneAskList.generated", withExtension: "json", subdirectory: "Fixtures"))
         let fixture = try JSONDecoder().decode(Fixture.self, from: Data(contentsOf: url))
-        #expect(fixture.readings.count == 10)
+        #expect(fixture.readings.count == 11)
         for reading in fixture.readings {
             let list = PhoneAskList(read: fixture.asks, board: fixture.board, query: reading.query, tag: reading.tag,
                                     project: reading.project, open: Set(reading.open), now: fixture.now)

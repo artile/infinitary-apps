@@ -1524,14 +1524,14 @@ with You asked and the time,
 how many of its tasks are done,
 its words on up to three lines,
 then its tasks.
-Each task's line has its status mark, key and title, and under them its state, what it waits for and where that stops, then its release.
+Each task's line has its status mark, key and short name, or its title without one, and under them its state, what it waits for and where that stops, then its release.
 Done work folds into one "N done" line naming its keys, which a tap opens and closes; a merged task whose change is not in the captain's app yet keeps a line of its own.
 A tap on a task opens its record, never its card, and a line has no long press.
 The project filter,
 a pressed tag and the search narrow both sides together:
 a message stays while one of its tasks passes the project and the tag,
 and the words are in the message,
-or in the key or title of a task that passes.
+or in the key, title or short name of a task that passes.
 `PhoneAskList` holds these rules, and `PhoneAskListTests` replays the Mac board's own reading of one answer (`boardAsksOf`), recorded by `scripts/generate-phone-scene.ts`.
 
 The phone reads `inf:tasks:asks` only while Your asks shows (`ReadOnlySession.followAsks`):

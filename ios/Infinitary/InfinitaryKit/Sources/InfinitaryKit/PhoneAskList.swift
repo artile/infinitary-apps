@@ -101,7 +101,7 @@ public struct PhoneAskList: Sendable {
             let tasks = ask.taskIds.compactMap { byID[$0] }.filter { $0.status != "dropped" }
             let passing = tasks.filter(passes)
             if passing.isEmpty { return nil }
-            if !words.isEmpty, !says(ask.words), !passing.contains(where: { says($0.title) || says($0.key) }) { return nil }
+            if !words.isEmpty, !says(ask.words), !passing.contains(where: { says($0.title) || says($0.shortTitle ?? "") || says($0.key) }) { return nil }
             func folds(_ task: PhoneTask) -> Bool { task.group == .landed && read.releases[task.id]?.awaited != true }
             // What waits on the captain first, then work moving, queued and the backlog, each oldest first.
             func order(_ task: PhoneTask) -> Int {

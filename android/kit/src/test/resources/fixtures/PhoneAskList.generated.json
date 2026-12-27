@@ -172,7 +172,8 @@
         "createdAt": 1793990640000,
         "updatedAt": 1793984340000,
         "startedAt": null,
-        "closedAt": null
+        "closedAt": null,
+        "shortTitle": "Free room"
       },
       {
         "id": "t-3105",
@@ -1057,6 +1058,47 @@
               "fold": 1,
               "open": false,
               "keys": "INF-3103 Plan the working hours"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "a task's short name",
+      "query": "free room",
+      "project": null,
+      "tag": null,
+      "open": [],
+      "rows": [
+        {
+          "id": "ask-rows",
+          "words": "I want the computers panel’s rows redrawn, with disk space…",
+          "done": 0,
+          "total": 4,
+          "lines": [
+            {
+              "key": "INF-3105",
+              "mark": "waiting",
+              "folded": false,
+              "note": "Waiting on you · A decision card is ready"
+            },
+            {
+              "key": "INF-3106",
+              "mark": "working",
+              "folded": false,
+              "note": "Working"
+            },
+            {
+              "key": "INF-3107",
+              "mark": "idle",
+              "folded": false,
+              "note": "Idle · Waiting on INF-3108 · it waits for an app update"
+            },
+            {
+              "key": "INF-3104",
+              "mark": "backlog",
+              "folded": false,
+              "note": "Backlog · Starts when you press Start"
             }
           ]
         }

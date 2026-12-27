@@ -122,7 +122,7 @@ class PhoneAskList(
             val tasks = ask.taskIds.mapNotNull { byId[it] }.filter { it.status != "dropped" }
             val passing = tasks.filter { (focus == null || it.projectId == focus) && PhoneTaskList.carries(it, tag) }
             if (passing.isEmpty()) return@mapNotNull null
-            if (words.isNotEmpty() && !says(ask.words) && passing.none { says(it.title) || says(it.key) }) return@mapNotNull null
+            if (words.isNotEmpty() && !says(ask.words) && passing.none { says(it.title) || says(it.shortTitle.orEmpty()) || says(it.key) }) return@mapNotNull null
             val (finished, live) = tasks.partition { it.group == PhoneTaskGroup.landed && read.releases[it.id]?.awaited != true }
             val own = live.sortedWith(compareBy(::order).thenBy { it.createdAt })
             val closed = finished.sortedByDescending { it.closedAt ?: 0.0 }

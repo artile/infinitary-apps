@@ -5,6 +5,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
@@ -96,6 +97,13 @@ class YourAsksTest : PhoneScreenFixture() {
         compose.onNodeWithTag("ask-ask-rows").assertIsDisplayed()
         compose.onNodeWithTag("ask-ask-secrets").assertDoesNotExist()
         picture("your-asks-search")
+    }
+
+    /** docs/task-board.md: a task row reads its short name in its title's place, on this list as on Tasks. */
+    @Test fun aTaskReadsItsShortName() {
+        yourAsks()
+        compose.onNodeWithTag("asks-list").performScrollToNode(hasTestTag("ask-ask-rows"))
+        compose.onNodeWithText("INF-3104 Free room", useUnmergedTree = true).assertExists()
     }
 
     @Test fun aComputerWithoutTheReadShowsNoSwitch() {
