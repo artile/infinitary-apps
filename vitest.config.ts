@@ -338,6 +338,8 @@ const isolatedUnit = [
   // It loads the Claude SDK through the eval runner's Claude session factory.
   "tests/before-after-pictures-eval.test.ts",
   // It loads the Claude SDK through the eval runner's Claude session factory.
+  "tests/own-build-eval.test.ts",
+  // It loads the Claude SDK through the eval runner's Claude session factory.
   "tests/tool-arm-eval.test.ts",
   // It loads the Claude SDK through claudeAuth.ts, which reads the account folder record it seeds.
   "tests/bench-crew-login.test.ts",

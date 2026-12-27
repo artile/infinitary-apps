@@ -3072,12 +3072,15 @@ Both come from `known()` on the home's update checker (`InstalledUpdateChecker`,
 which reads only what the checker already holds,
 so building a context never asks the release source.
 `offered` is absent when nothing is newer and also before the checker has an answer, such as just after a start or a channel change, so its absence never says the copy is up to date.
-On a Mac whose first mate a command started, the window beside it makes its own checks, so the first mate names an offer only once its own checker has read the channel.
+On a Mac whose first mate a command started, the window beside it makes its own checks, so the home keeps the window's last answer for `known()` (`followWindowUpdates`,
+`src/core/update/homeUpdateWiring.ts`).
+It asks the window as it opens, each hour and within a minute of a channel changed there, never while building a context.
+An answer about another channel than the one now followed is not named.
 A copy run from source follows a branch and carries neither.
 `own_build_note` (`OWN_BUILD_NOTE`,
 `src/core/orchestrator/contextComputerRules.ts`) goes with the versions:
 it tells the first mate to answer an ask for something its build does not offer,
-or one naming a page,
+or one naming an Infinitary page,
 release or version,
 from that line.
 
